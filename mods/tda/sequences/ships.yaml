@@ -8,6 +8,14 @@ gunboat:
 	icon: boaticnh.tem
 		AddExtension: False
 
+gunboatx:
+	idle:
+		Facings: -32
+	primary: gunboat_t
+		Facings: -32
+	icon: boaticnh.tem
+		AddExtension: False
+
 ss:
 	idle:
 		Facings: 16

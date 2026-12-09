@@ -337,24 +337,28 @@ TowerMissle:
 
 SAMMissile:
 	Inherits@2: ^Rocket
+	ReloadDelay: 150
+	Burst: 6
+	BurstDelays: 25
 	Range: 10c0
+	MinRange: 2c896
 	Report: rocketnewfire4.aud
 	ValidTargets: Air
-	Burst: 3
-	BurstDelays: 26
 	Projectile: Missile
-		Arm: 0
+		Arm: 25
 		Blockable: false
 		Image: MISSILE
 		HorizontalRateOfTurn: 80
-		Speed: 426
-		RangeLimit: 11c614
+		Speed: 200
+		RangeLimit: 21c614
 		TrailImage: smokey
 		ContrailLength: 8
+		Shadow: true
+		ExplodeWhenEmpty: True
 	Warhead@1Dam: SpreadDamage
 		Spread: 682
 		ValidTargets: Air
-		Damage: 41
+		Damage: 750
 		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
 	Warhead@3Eff: CreateEffect
 		Explosions: small_building

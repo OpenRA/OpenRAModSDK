@@ -660,6 +660,38 @@ tmpl:
 		AddExtension: False
 		Offset: 0,0
 
+mslo:
+	Defaults:
+		UseTilesetExtension: false
+	idle:
+	damaged-idle:
+		Start: 8
+	make: mslomake
+		Length: *
+	active:
+		Start: 1
+		Length: 7
+		Tick: 80
+	damaged-active:
+		Start: 9
+		Length: 7
+	icon: chemstrikeicon
+		UseTilesetExtension: false
+	idle-overlay: mslo_overlay
+	damaged-idle-overlay: mslo_overlay
+		Start: 8
+	active-overlay: mslo_overlay
+		Start: 1
+		Length: 7
+		Tick: 80
+		ZOffset: -1c511
+		BlendMode: Additive
+	damaged-active-overlay: mslo_overlay
+		Start: 9
+		Length: 7
+		ZOffset: -1c511
+		BlendMode: Additive
+
 obli:
 	Defaults:
 		Offset: 0,-12

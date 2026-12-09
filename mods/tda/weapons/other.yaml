@@ -129,6 +129,30 @@ Laser:
 		SmudgeType: Scorch
 		InvalidTargets: Vehicle, Structure, Wall, Husk, Trees, Creep
 
+LaserS:
+	Inherits@2: Laser
+	ReloadDelay: 70
+	Range: 10c0
+	Report: lasers.wav
+	Projectile: LaserZap
+		Width: 43
+		ZOffset: 2048
+		Color: FF0000A0
+		Duration: 10
+		SecondaryBeamWidth: 200
+		SecondaryBeamColor: FF000048
+		SecondaryBeamZOffset: 2048
+		HitAnim: explosion
+		HitAnimSequence: flash3
+		HitAnimPalette: alpha
+	Warhead@1Dam: SpreadDamage
+		Spread: 42
+		Damage: 500
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath
+	Warhead@2Smu: LeaveSmudge
+		SmudgeType: Scorch
+		InvalidTargets: Vehicle, Structure, Wall, Husk, Trees, Creep
+
 DemoTruckTargeting:
 	ValidTargets: DetonateAttack
 	Range: 2c0

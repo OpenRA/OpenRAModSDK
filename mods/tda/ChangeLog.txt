@@ -1,5 +1,18 @@
 Strap your nuts and lets go
 
+release-20210321-BETA-2:
+Fixed: repair values for hospitals and machine shops, also repair values for buildings and units (now its faster).
+Fixed: service depot to accept units.
+Fixed: economy values of tiberium (1400 for full load of green, 1400x2blue, 1400x3red).
+Balanced: Turbo Tiberium mode, harvesters now drop resources faster and move faster too.
+Fixed: and balanced sam sites including damage, build speed, rate of fire, range, min range, missile rate of decay,build cost.
+balanced: flame turrets build speed and build cost.
+Fixed: Mobile outpost vehicle (MOV) vision range to 7 from 14 lol.
+Fixed: Orca and apache reload on hpad issues.
+Balanced: Repair values, now repairing units wont cost anything (to balance the free repair from the mechanic unit)
+Balanced: Orca and apache have 4 missiles.
+Added: Support Power Reset ability for nuke and ion cannon to spec ops (nod spy)
+
 release-20210321-BETA:
 	Engine: Update to release-20210321 
 	(Big thanks to Penev92 for taking upon himself the big burden of updating the engine!!! I can't stretch enough how important for the project was his huge contribution!!!)
@@ -75,6 +88,10 @@ TODO:
 THIS IS A TO DO LIST, MANY OF THE THINGS YOU READ WILL NOT MAKE SENCE, THIS LIST IS FOR ME MOSTLY BUT I SHARE IT WITH YOU SO YOU CAN HAVE AN IDEA WHAT IS GOING TO BE ADDED OR CHANGED OR DROPED.
 
 Finish RA compatibility map patch
+
+Add new gameplay mechanic for spies:
+	add new upgrade item for all factions: unit GPS (it will allow defenses to distinguish friends from foes by giving portable gps to units, thus making spies detectable).
+	add new upgrade for ion cannon: gps hack (will make ion cannon sat to detect enemy player units that have gps installed)
 
 add landing sound to f22
 add take off sound to f22

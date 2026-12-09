@@ -55,7 +55,7 @@ Packages:
 	tda|tilesets/snow
 	tda|tilesets/temperat
 	tda|tilesets/jungle
-
+	tda|data/experiments
 
 MapFolders:
 	tda|maps: System

@@ -355,6 +355,106 @@ sniper:
 	Defaults:
 		UseTilesetExtension: true
 
+atsniper:
+	stand:
+		Facings: 8
+	stand2:
+		Start: 8
+		Facings: 8
+	run:
+		Start: 16
+		Length: 6
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 64
+		Length: 8
+		Facings: 8
+	liedown:
+		Start: 64
+		Length: 2
+		Facings: 8
+	standup:
+		Start: 64
+		Length: 2
+		Facings: 8
+	prone-stand:
+		Start: 84
+		Length: 1
+		Facings: 1
+	prone-stand2:
+		Start: 88
+		Length: 1
+		Facings: 1
+	prone-stand3:
+		Start: 96
+		Length: 1
+		Facings: 1
+	prone-stand4:
+		Start: 100
+		Length: 1
+		Facings: 1
+	prone-stand5:
+		Start: 106
+		Length: 1
+		Facings: 1
+	prone-stand6:
+		Start: 108
+		Length: 1
+		Facings: 1
+	prone-stand2:
+		Start: 80
+		Stride: 4
+		Facings: 8
+	prone-run:
+		Start: 80
+		Length: 4
+		Facings: 8
+		Tick: 100
+	prone-shoot:
+		Start: 128
+		Length: 5
+		Facings: 8
+	idle1:
+		Start: 168
+		Length: 12
+		Tick: 120
+	idle2:
+		Start: 184
+		Length: 14
+		Tick: 120
+	die1:
+		Start: 294
+		Length: 9
+		Tick: 80
+	die2:
+		Start: 302
+		Length: 8
+		Tick: 80
+	die3:
+		Start: 310
+		Length: 8
+		Tick: 80
+	die4:
+		Start: 318
+		Length: 12
+		Tick: 80
+	die5:
+		Start: 330
+		Length: 18
+		Tick: 80
+	die6:
+		Start: 285
+		Length: 11
+		Tick: 80
+	die-crushed: e3rot
+		Start: 16
+		Length: 4
+		Tick: 8000
+		ZOffset: -511
+	icon: e1icnh.tem
+		AddExtension: False
+
 pvice:
 	Inherits: vice
 

@@ -87,6 +87,31 @@ Atomic:
 		Duration: 20
 		FlashType: Nuke
 
+Chemstrike:
+	ValidTargets: Ground
+	Report: icbm2stereo.aud
+	GrantExternalConditionWarhead@EffectTank:
+		Condition: chemstriked
+		Range: 8c0
+		ValidTargets: Ground
+		AffectsParent: true
+		Delay: 25
+	Warhead@1Dam_impact: SpreadDamage
+		Spread: 8c0
+		Damage: 1000
+		Falloff: 1000, 368, 135, 50, 18, 7, 0
+		ValidTargets: Ground
+		Versus:
+			None: 1
+			Wood: 100
+			Light: 1
+			Heavy: 1
+		DamageTypes: Prone50Percent, TriggerProne, TiberiumDeath
+	Warhead@2Eff_impact: CreateEffect
+		Explosions: nuke_explosion
+		ImpactSounds: nukexplo.aud
+		ExplosionPalette: flashyeffect
+
 IonCannon:
 	ValidTargets: Ground, Air, Trees
 	Warhead@1Dam_impact: SpreadDamage

@@ -182,7 +182,7 @@
 		TerrainType: Tiberium
 		Sequences: ti1,ti2,ti3,ti4,ti5,ti6,ti7,ti8,ti9,ti10,ti11,ti12
 		MaxDensity: 12
-		ValuePerUnit: 35
+		ValuePerUnit: 70
 		Name: Tiberium
 		AllowedTerrainTypes: Clear
 		AllowUnderActors: true
@@ -193,7 +193,7 @@
 		TerrainType: BlueTiberium
 		Sequences: bti1,bti2,bti3,bti4,bti5,bti6,bti7,bti8,bti9,bti10,bti11,bti12
 		MaxDensity: 12
-		ValuePerUnit: 60
+		ValuePerUnit: 140
 		Name: Blue Tiberium
 		AllowedTerrainTypes: Clear
 		AllowUnderActors: true
@@ -204,7 +204,7 @@
 		TerrainType: RedTiberium
 		Sequences: bti1,bti2,bti3,bti4,bti5,bti6,bti7,bti8,bti9,bti10,bti11,bti12
 		MaxDensity: 12
-		ValuePerUnit: 100
+		ValuePerUnit: 280
 		Name: Red Tiberium
 		AllowedTerrainTypes: Clear
 		AllowUnderActors: true
@@ -460,7 +460,7 @@ Player:
 
 ^Palettes:
 	GlobalLightingPaletteEffect:
-		ExcludePalettes: ra2foricamos, flashyeffectra, flashyeffect, effect, effectra, alpha, chrome, lights_Red_Pal, lights_Red_50, lights_Red_05, lights_Blue_Pal, lights_Blue_50, lights_Blue_05, lights_Green_Pal, lights_Green_50, lights_Green_05, lights_Gray_Pal, lights_Gray_50, lights_Gray_05, PlayerColorLights, PlayerColorLights_RA
+		ExcludePalettes: ra2foricamos, flashyeffectra, flashyeffect, effect, effectra, alpha, chrome, lights_Red_Pal, lights_Red_50, lights_Red_05, lights_Blue_Pal, lights_Blue_50, lights_Blue_05, lights_Green_Pal, lights_Green_50, lights_Green_05, lights_Gray_Pal, lights_Gray_50, lights_Gray_05, PlayerColorLights, PlayerColorLights_RA, multicolor_white_icons
 	FlashPaletteEffect:
 	#LIGHTS PALETTES-------------------------------------------------------------------------------------------------------------------------------------------------
 	#GRAY
@@ -514,7 +514,7 @@ Player:
 	PaletteFromPaletteWithAlpha@lights_Green_05:
 		Name: lights_Green_05
 		BasePalette: lights_Green_Pal
-		Alpha: 0.05
+		Alpha: 0.10
 	#PLAYER COLORED PALETTES***************************************************************************************************************************************
 	PlayerColorPalette@PlayerColorLights:
 		BaseName: PlayerColorLights
@@ -619,6 +619,16 @@ Player:
 		Name: ra2foricamos
 		Filename: ra2foricamos.pal
 		ShadowIndex: 3
+		AllowModifiers: false
+	PaletteFromFile@multicolor_black:
+		Name: multicolor_black
+		Filename: multicolor_black.pal
+		ShadowIndex: 255
+		AllowModifiers: false
+	PaletteFromFile@multicolor_white_icons:
+		Name: multicolor_white_icons
+		Filename: multicolor_white.pal
+		ShadowIndex: 255
 		AllowModifiers: false
 	PaletteFromFile@chrome:
 		Name: chrome
@@ -730,33 +740,33 @@ Player:
 	RotationPaletteEffect:
 		ExcludeTilesets: JUNGLE, TEMPERAT, SNOW, WINTER, DESERT
 	RotationPaletteEffect@water:
-		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player
+		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player, multicolor_white_icons
 		RotationBase: 32
 		RotationRange: 7
 		RotationStep: 0.20
 		ExcludeTilesets: SNOW
 	RotationPaletteEffect@ocean:
-		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player
+		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player, multicolor_white_icons
 		RotationBase: 224
 		RotationRange: 2
 		RotationStep: 0.10
 		ExcludeTilesets: SNOW
 	RotationPaletteEffect@waterRA:
-		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player
+		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player, multicolor_white_icons
 		Palettes: snowRA
 		RotationBase: 96
 		RotationRange: 7
 		RotationStep: 0.20
 		ExcludeTilesets: JUNGLE, TEMPERAT, WINTER, DESERT
 	RotationPaletteEffect@UnitsRA:
-		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player
+		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player, multicolor_white_icons
 		Palettes: playerRA
 		RotationBase: 230
 		RotationRange: 10
 		RotationStep: 0.20
 		ExcludeTilesets: JUNGLE, TEMPERAT, WINTER, DESERT
 	RotationPaletteEffect@shipyard:
-		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player
+		ExcludePalettes: flashyeffectra, flashyeffect, effect, effectra, staticterrain, staticdesert, staticplayer, chrome, alpha, ra2foricamos, NoTerrain, player, multicolor_white_icons
 		Palettes: shipyard
 		RotationBase: 32
 		RotationRange: 7
@@ -1379,8 +1389,8 @@ FLAG_STARTING_UNITS:
 		Condition: damaged
 		ValidDamageStates: Light, Medium, Heavy, Critical
 	ChangesHealth@MACHINE_SHOP:
-		Step: 1
-		Delay: 5
+		Step: 50
+		Delay: 25
 		StartIfBelow: 100
 		DamageCooldown: 125
 		RequiresCondition: machine_shop_repair && damaged
@@ -1397,7 +1407,7 @@ FLAG_STARTING_UNITS:
 		ValidDamageStates: Light, Medium, Heavy, Critical
 	ChangesHealth@HOSPITAL:
 		Step: 5
-		Delay: 100
+		Delay: 25
 		StartIfBelow: 100
 		DamageCooldown: 125
 		RequiresCondition: hospitalheal
@@ -1412,7 +1422,11 @@ FLAG_STARTING_UNITS:
 		Condition: HitByTiberium
 		SourceCap: 0
 		TotalCap: 0
-
+	ExternalCondition@ChemStriked:
+		Condition: chemstriked
+		SourceCap: 0
+		TotalCap: 0
+	
 ^ArtilleryUnit:
 	RevealOnFire:
 		ArmamentNames: primary
@@ -1906,6 +1920,8 @@ FLAG_STARTING_UNITS:
 	Inherits@2: ^GainsExperience
 	Inherits@3: ^SpriteActor
 	Inherits@handicaps: ^PlayerHandicaps
+	Repairable:
+		RepairActors: hpad, fix, fix_gdi, fix_nod
 	Sellable:
 		RefundPercent: 30
 		RequiresCondition: OnPad
@@ -1931,6 +1947,7 @@ FLAG_STARTING_UNITS:
 		TakeOffOnResupply: False
 		VTOL: True
 		TakeOffOnCreation: False
+		CanSlide: True
 	ActorLostNotification:
 	Explodes:
 		Weapon: HeliExplode
@@ -2268,9 +2285,11 @@ FLAG_STARTING_UNITS:
 	MustBeDestroyed:
 		RequiredForShortGame: true
 	RepairableBuilding:
-		RepairPercent: 40
-		RepairStep: 14
-		PlayerExperience: 15
+		RepairPercent: 50
+		RepairInterval: 25
+		RepairStep: 50
+		RepairBonuses: 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150
+		PlayerExperience: 0
 	GivesBuildableArea:
 		AreaTypes: building
 	SpawnActorsOnSell:
@@ -3129,7 +3148,6 @@ EG_DATA:
 
 ^UpgradeBasic:
 	Buildable:
-		Queue: PowerPlantUpgrade.Nod, PowerPlantUpgrade.Nodda, PowerPlantUpgrade.GDI
 		BuildPaletteOrder: 1
 		Prerequisites: anyhq
 		Description: Description unavailable
@@ -3479,7 +3497,7 @@ OUTPOST:
 	Health:
 		HP: 2300
 	RevealsShroud:
-		Range: 10c0
+		Range: 9c0
 	BaseBuilding:
 	BaseProvider:
 		InitialDelay: 750
@@ -4389,6 +4407,8 @@ HQ:
 	DetectCloaked:
 		Range: 6c0
 	InfiltrateForExploration:
+		InfiltratedTextNotification: Side mission failed: Protect our GPS and GIS data!
+		InfiltrationTextNotification: Side mission complete: Steal enemy GPS and GIS data!
 		Types: SpyInfiltrate
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagHQ
@@ -4588,9 +4608,9 @@ HQ_NOD_GW:
 FIX:
 	Inherits: ^BaseBuilding
 	HitShape:
-		Type: Rectangle
-			TopLeft: -1536, -683
-			BottomRight: 1536, 768
+		TargetableOffsets: 840,0,0, 598,-640,0, 598,640,0, -1060,0,0, -768,-640,0, -768,640,0
+		Type: Polygon
+			Points: -1536,-256, -341,-940, 341,-940, 1536,-256, 1536,341, 341,1110, -341,1110, -1536,341
 	HitShape@TOPANDBOTTOM:
 		TargetableOffsets: 840,0,0, -1060,0,0
 		Type: Rectangle
@@ -4613,7 +4633,7 @@ FIX:
 	ProvidesPrerequisite:
 		Prerequisite: anyfix
 	Building:
-		Footprint: _X_ xxx _X_
+		Footprint: _+_ +++ _+_
 		Dimensions: 3,3
 	Selectable:
 		Bounds: 64,34,0,3
@@ -4627,8 +4647,12 @@ FIX:
 		HasMinibib: True
 	Reservable:
 	RepairsUnits:
+		HpPerStep: 100
 		Interval: 15
 		PlayerExperience: 0
+		ValuePercentage: 0
+		StartRepairingNotification: Repairing
+		StartRepairingTextNotification: Repairing.
 	RallyPoint:
 	WithResupplyAnimation:
 		RequiresCondition: !build-incomplete
@@ -4818,6 +4842,11 @@ HPAD:
 	RallyPoint:
 	WithResupplyAnimation:
 		RequiresCondition: !build-incomplete
+	RepairsUnits:
+		HpPerStep: 100
+		Interval: 15
+		ValuePercentage: 0
+		PlayerExperience: 0
 	ProductionQueue@GDI:
 		Type: Aircraft.GDI
 		Factions: gdi
@@ -5035,6 +5064,13 @@ EYE:
 		Amount: -20
 	ProvidesPrerequisite@buildingname:
 	InfiltrateForExploration:
+		InfiltratedTextNotification: Side mission failed: Protect our GPS and GIS data!
+		InfiltrationTextNotification: Side mission complete: Steal enemy GPS and GIS data!
+		Types: SpyInfiltrate
+	InfiltrateForSupportPowerReset:
+		InfiltratedTextNotification: Side mission failed: Protect our ion cannon access codes!
+		InfiltrationTextNotification: Side mission complete: Scramble enemy ion cannon access codes!
+		Types: SpyInfiltrate
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagSuperWeapon
 	AmbientSound:
@@ -5113,6 +5149,10 @@ TMPL:
 		CameraRelationships: Ally
 		CameraSpawnAdvance: 25
 		RevealGeneratedShroud: True
+	InfiltrateForSupportPowerReset:
+		InfiltratedTextNotification: Side mission failed: Protect our nuclear launch codes!
+		InfiltrationTextNotification: Side mission complete: Scramble enemy nuclear launch codes!
+		Types: SpyInfiltrate
 	RevealsShroud@Ally:
 		Range: 6c0
 		ValidRelationships: Ally
@@ -5153,6 +5193,96 @@ TMPL:
 		AllowRespawn: True
 		EditorFreeActorDisplayOrder: 4
 		RequiresCondition: renegadeout
+
+MSLO:
+	Inherits: ^BaseBuilding
+	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
+	Inherits@shape: ^2x1Shape
+	Valued:
+		Cost: 5000
+	Tooltip:
+		Name: Missile Silo
+	Buildable:
+		BuildPaletteOrder: 100
+		Prerequisites: ~disabled, ~anytech, ~techlevel.high
+		Queue: Defence.Nod, Defence.Nodda
+		Description: Provides Chemical Strike support power.\nRequires power to operate.
+		BuildLimit: 1
+		BuildDuration: 1500
+		IconPalette: multicolor_white_icons
+	WithIdleOverlay:
+		Sequence: idle-overlay
+		RequiresCondition: !build-incomplete
+	WithDamageOverlay:
+		IdleSequence: damaged-idle-overlay
+		RequiresCondition: !build-incomplete
+	WithSupportPowerActivationOverlay:
+		Sequence: active-overlay
+		RequiresCondition: !build-incomplete
+	Building:
+		Footprint: xx
+		Dimensions: 2,1
+	Health:
+		HP: 20000
+	RevealsShroud@Ally:
+		Range: 6c0
+		ValidRelationships: Ally
+	RevealsShroud@Enemy:
+		Range: 2c0
+		ValidRelationships: Enemy
+		Type: CenterPosition
+		MaxHeightDelta: 2
+	NukePower:
+		PauseOnCondition: disabled
+		Prerequisites: ~techlevel.superweapons
+		Icon: abomb
+		Cursor: nuke
+		ChargeInterval: 15000
+		Description: Chemical Strike
+		LongDesc: Launch a tactical nuclear warhead.\nApplies heavy damage over a large area.
+		EndChargeSpeechNotification: NuclearWeaponAvailable
+		SelectTargetSpeechNotification: SelectTarget
+		InsufficientPowerSpeechNotification: InsufficientPower
+		LaunchSpeechNotification: NuclearWeaponLaunched
+		IncomingSpeechNotification: EnemyNuke
+		MissileWeapon: chemstrike
+		DisplayBeacon: True
+		BeaconPoster: atomic
+		BeaconPosterPalette: beaconposter
+		DisplayRadarPing: True
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		CameraRange: 10c0
+		ArrowSequence: arrow
+		CircleSequence: circles
+		ClockSequence: clock
+		AllowMultiple: True
+		CameraRemoveDelay: 30
+		CameraRelationships: Ally
+		CameraSpawnAdvance: 25
+		RevealGeneratedShroud: True
+	InfiltrateForSupportPowerReset:
+		InfiltratedTextNotification: Side mission failed: Protect our bio launch codes!
+		InfiltrationTextNotification: Side mission complete: Scramble enemy bio launch codes!
+		Types: SpyInfiltrate
+	HiddenUnderFog:
+		AlwaysVisibleRelationships: Ally, Enemy
+		Type: CenterPosition
+	-FrozenUnderFog:
+	SupportPowerChargeBar:
+	Power:
+		Amount: -20
+	ProvidesPrerequisite@buildingname:
+	Targetable:
+		TargetTypes: Ground, C4, Structure, DetonateAttack, AItagSuperWeapon
+	WithDecoration@POWERDOWN:
+		Image: poweroff
+		Sequence: offline
+		Palette: chrome
+		RequiresCondition: powerdown
+		Position: Center
+	PowerMultiplier@POWERDOWN:
+		RequiresCondition: powerdown
+		Modifier: 0
 
 #############################################################################################################
 #											Defences														#
@@ -5359,7 +5489,7 @@ SAM:
 			TopLeft: -768,-512
 			BottomRight: 768,512
 	Valued:
-		Cost: 200
+		Cost: 800
 	Tooltip:
 		Name: SAM Site
 	Buildable:
@@ -5367,12 +5497,12 @@ SAM:
 		Prerequisites: ~anyhq
 		Queue: Defence.Nod, Defence.Nodda
 		Description: Anti-Aircraft base defense.\n  Strong vs Aircraft\n  Cannot target Ground units.
-		BuildDuration: 60
+		BuildDuration: 180
 	Building:
 		Footprint: xx
 		Dimensions: 2,1
 	Health:
-		HP: 2750
+		HP: 8000
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
@@ -5384,10 +5514,6 @@ SAM:
 	Armament:
 		Weapon: SAMMissile
 		MuzzleSequence: muzzle
-	AmmoPool:
-		Ammo: 1
-	ReloadAmmoPool@1:
-		Delay: 60
 	AttackPopupTurreted:
 		RequiresCondition: !build-incomplete
 		ClosedDamageMultiplier: 40
@@ -5395,7 +5521,7 @@ SAM:
 	WithMuzzleOverlay:
 	-RenderDetectionCircle:
 	Power:
-		Amount: -2
+		Amount: -6
 	Targetable:
 		TargetTypes: Ground, C4, Structure, DetonateAttack, Defense, AItagAvoid
 	Selectable:
@@ -5434,7 +5560,7 @@ FTUR:
 	BodyOrientation:
 		QuantizedFacings: 8
 	Power:
-		Amount: -10
+		Amount: -6
 	DetectCloaked:
 		Range: 5c0
 	GrantConditionOnPrerequisite:
@@ -5475,9 +5601,9 @@ CTUR:
 		Prerequisites: ~barracks, ~research_bio_nod
 		Queue: Defence.Nodda
 		Description: Anti-Infantry base defense.\nCan detect cloaked units.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
-		BuildDuration: 360
+		BuildDuration: 180
 	Valued:
-		Cost: 1200
+		Cost: 600
 	Tooltip:
 		Name: Chem Tower
 	Building:
@@ -5499,7 +5625,7 @@ CTUR:
 	BodyOrientation:
 		QuantizedFacings: 8
 	Power:
-		Amount: -10
+		Amount: -6
 	DetectCloaked:
 		Range: 5c0
 	Explodes:
@@ -5522,7 +5648,7 @@ PBOX:
 	Valued:
 		Cost: 600
 	Health:
-		HP: 2400
+		HP: 4600
 	RevealsShroud:
 		Range: 6c0
 	WithBuildingBib:
@@ -5958,7 +6084,7 @@ MOV:
 	Armor:
 		Type: AT-4
 	RevealsShroud:
-		Range: 14c0
+		Range: 7c0
 	Transforms:
 		IntoActor: outpost
 		Facing: 432
@@ -6153,11 +6279,14 @@ HARV_BOOST_ON:
 		Image: harv
 	Harvester:
 		Resources: Tiberium, BlueTiberium, RedTiberium
-		Capacity: 20
+		Capacity: 24
 		BaleLoadDelay: 12
 		BaleUnloadDelay: 1
+		BaleUnloadAmount: 6
 		SearchFromProcRadius: 25
 		SearchFromHarvesterRadius: 15
+	Mobile:
+		Speed: 85
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~proc, ~turbo_tiberium
@@ -7485,9 +7614,14 @@ HELI:
 		TurnSpeed: 16
 		Speed: 180
 		TurnToLand: True
-		IdleBehavior: None
+		IdleBehavior: ReturnToBase
 		# TakeoffSound: 
 		# LandingSound: 
+	AttackAircraft:
+		FacingTolerance: 80
+		OpportunityFire: false
+		PersistentTargeting: false
+		AttackType: Hover
 	Rearmable:
 		RearmActors: hpad
 		AmmoPools: primary, secondary
@@ -7499,28 +7633,27 @@ HELI:
 		Range: 10c0
 		Type: CenterPosition
 	Armament@PRIMARY:
+		Name: primary
 		Weapon: HeliAGGun
 		LocalOffset: 128,-213,-85, 128,213,-85
 		MuzzleSequence: muzzle
-		PauseOnCondition: !ammoG
+		PauseOnCondition: !ammog
 	Armament@SECONDARY:
 		Name: secondary
 		Weapon: HeliMissiles
 		LocalOffset: 128,-213,-85, 128,213,-85
 		MuzzleSequence: muzzle
-		PauseOnCondition: !ammoM
+		PauseOnCondition: !ammom
 	AmmoPool@HeliAGGunA:
-		Name: HeliAGGunA
+		Name: primary
 		Ammo: 20
 		ReloadCount: 1
-		AmmoCondition: ammoG
+		AmmoCondition: ammog
 	AmmoPool@HeliMissilesA:
-		Name: HeliMissilesA
-		Ammo: 8
-		ReloadCount: 8
-		AmmoCondition: ammoM
-	AttackAircraft:
-		FacingTolerance: 80
+		Name: secondary
+		Ammo: 4
+		ReloadCount: 4
+		AmmoCondition: ammom
 	WithIdleOverlay@ROTORAIR:
 		Offset: 0,0,85
 		Sequence: rotor
@@ -7533,6 +7666,8 @@ HELI:
 	SpawnActorOnDeath:
 		Actor: HELI.Husk
 	AutoTarget:
+		InitialStance: HoldFire
+		InitialStanceAI: HoldFire
 	Explodes:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
@@ -7577,7 +7712,12 @@ ORCA:
 		TurnSpeed: 16
 		Speed: 175
 		TurnToLand: True
-		IdleBehavior: None
+		IdleBehavior: ReturnToBase
+	AttackAircraft:
+		FacingTolerance: 80
+		OpportunityFire: false
+		PersistentTargeting: false
+		AttackType: Hover
 	Health:
 		HP: 1800
 	Armor:
@@ -7593,11 +7733,9 @@ ORCA:
 		Weapon: OrcaAAMissiles
 		LocalOffset: 427,-171,-213, 427,171,-213
 		PauseOnCondition: !ammo
-	AttackAircraft:
-		FacingTolerance: 80
 	AmmoPool:
-		Ammo: 8
-		ReloadCount: 2
+		Ammo: 4
+		ReloadCount: 4
 		AmmoCondition: ammo
 	Rearmable:
 		RearmActors: hpad
@@ -7605,6 +7743,8 @@ ORCA:
 	SpawnActorOnDeath:
 		Actor: ORCA.Husk
 	AutoTarget:
+		InitialStance: HoldFire
+		InitialStanceAI: HoldFire
 	Explodes:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
@@ -8158,7 +8298,7 @@ PT:
 	Selectable:
 		DecorationBounds: 36,36
 
-DD:
+GUNBOATX:
 	Inherits: ^Ship
 	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
 	Buildable:
@@ -8189,21 +8329,9 @@ DD:
 	Turreted@PRIMARY:
 		Turret: primary
 		TurnSpeed: 28
-		Offset: -900,0,128
-	Turreted@SECONDARY:
-		Turret: secondary
-		TurnSpeed: 28
-		Offset: 900,0,128
+		Offset: 1500,0,256
 	Armament@PRIMARY:
 		Weapon: Stinger
-		LocalOffset: 0,-100,0, 0,100,0
-		LocalYaw: 64, -64
-	Armament@SECONDARY:
-		Weapon: DepthCharge
-		LocalOffset: 0,-100,0, 0,100,0
-		LocalYaw: 80, -80
-	Armament@TERTIARY:
-		Weapon: StingerAA
 		LocalOffset: 0,-100,0, 0,100,0
 		LocalYaw: 64, -64
 	AttackTurreted:
@@ -8211,15 +8339,14 @@ DD:
 	WithSpriteTurret@PRIMARY:
 		Turret: primary
 		Sequence: primary
-	WithSpriteTurret@SECONDARY:
-		Turret: secondary
-		Sequence: secondary
 	DetectCloaked:
 		CloakTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
 	Selectable:
 		DecorationBounds: 38,38
+	RenderSprites:
+		PlayerPalette: playerRA
 
 CA:
 	Inherits: ^Ship
@@ -8899,6 +9026,46 @@ E5:
 		MuzzleSequence: muzzle
 	SoundOnDamageTransition:
 		DamagedSounds: inftakingfire1.wav, inftakingfire2.wav, inftakingfire3.wav, inftakingfire4.wav
+
+ATSNIPER:
+	Inherits: ^Soldier
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Valued:
+		Cost: 250
+	Tooltip:
+		Name: AT Sniper
+	Buildable:
+		Prerequisites: ~disabled
+		BuildPaletteOrder: 10
+		Queue: Infantry.Nod
+		Description: Anti-Tank infantry.\n  Strong vs Tanks\n  Weak vs Anti-Infantry
+		BuildDuration: 90
+	Mobile:
+		Speed: 40
+	Health:
+		HP: 300
+	Armor:
+		Type: AT-13
+	Armament:
+		Name: primary
+		Weapon: LaserS
+	AttackFrontal:
+	WithInfantryBody:
+		IdleSequences: prone-stand2,prone-stand3,prone-stand4,prone-stand5,prone-stand6
+		AttackSequences:
+			primary: prone-shoot
+	WithDeathAnimation:
+		DeathSequencePalette: playerRA
+	Armament@PILLBOX:
+		Name: pillbox
+		Weapon: LaserS
+	Armament@GUARDTOWER:
+		Name: guardtower
+		Weapon: LaserS
+	SoundOnDamageTransition:
+		DamagedSounds: inftakingfire1.wav, inftakingfire2.wav, inftakingfire3.wav, inftakingfire4.wav
+	RenderSprites:
+		PlayerPalette: playerRA
 
 SPECOPS:
 	Inherits: ^Infantry
