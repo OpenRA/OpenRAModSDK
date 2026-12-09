@@ -1,21 +1,20 @@
 Container@ASSETBROWSER_PANEL:
 	Logic: AssetBrowserLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 695
 	Height: 435
 	Children:
 		LogicTicker@ANIMATION_TICKER:
-		ColorPreviewManager@COLOR_MANAGER:
 		Label@ASSETBROWSER_TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 			Text: Asset Browser
 		Background@bg:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 435
 			Background: panel-black
 			Children:
@@ -42,7 +41,7 @@ Container@ASSETBROWSER_PANEL:
 					CollapseHiddenChildren: True
 					Children:
 						ScrollItem@ASSET_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 25
 							X: 2
 							Y: 0
@@ -51,7 +50,7 @@ Container@ASSETBROWSER_PANEL:
 							Children:
 								LabelWithTooltip@TITLE:
 									X: 10
-									Width: PARENT_RIGHT - 15
+									Width: PARENT_WIDTH - 15
 									Height: 25
 									TooltipContainer: TOOLTIP_CONTAINER
 									TooltipTemplate: SIMPLE_TOOLTIP
@@ -70,7 +69,7 @@ Container@ASSETBROWSER_PANEL:
 					Height: 25
 					Type: Filename
 				Label@PALETTE_DESC:
-					X: PARENT_RIGHT - WIDTH - 270
+					X: PARENT_WIDTH - WIDTH - 270
 					Y: 31
 					Width: 150
 					Height: 25
@@ -78,13 +77,13 @@ Container@ASSETBROWSER_PANEL:
 					Align: Right
 					Text: Palette:
 				DropDownButton@PALETTE_SELECTOR:
-					X: PARENT_RIGHT - WIDTH - 110
+					X: PARENT_WIDTH - WIDTH - 110
 					Y: 30
 					Width: 150
 					Height: 25
 					Font: Bold
 				DropDownButton@COLOR:
-					X: PARENT_RIGHT - WIDTH - 15
+					X: PARENT_WIDTH - WIDTH - 15
 					Y: 30
 					Width: 80
 					Height: 25
@@ -92,8 +91,8 @@ Container@ASSETBROWSER_PANEL:
 						ColorBlock@COLORBLOCK:
 							X: 5
 							Y: 6
-							Width: PARENT_RIGHT - 35
-							Height: PARENT_BOTTOM - 12
+							Width: PARENT_WIDTH - 35
+							Height: PARENT_HEIGHT - 12
 				Background@SPRITE_BG:
 					X: 190
 					Y: 65
@@ -102,11 +101,11 @@ Container@ASSETBROWSER_PANEL:
 					Background: scrollpanel-bg
 					Children:
 						Sprite@SPRITE:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
-						VqaPlayer@PLAYER:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
+						VideoPlayer@PLAYER:
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							AspectRatio: 1
 						Label@ERROR:
 							X: 5

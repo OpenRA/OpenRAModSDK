@@ -14,6 +14,7 @@ lobby-bits:
 		admin-anonymous: 464,112,16,16
 		player-registered: 480,112,16,16
 		player-anonymous: 496,112,16,16
+		bot: 496,112,16,16
 		authentication: 418,97,12,13
 		authentication-disabled: 418,113,12,13
 
@@ -698,3 +699,198 @@ chrome-radar-gdi:
 	Inherits: ^Chrome
 	Regions:
 		logo: 644, 320, 132, 132
+
+textfield-nod:
+	Inherits: button-nod
+
+textfield-nod-hover:
+	Inherits: button-nod-hover
+
+textfield-nod-disabled:
+	Inherits: button-nod-disabled
+
+textfield-nod-focused:
+	Inherits: button-nod-pressed
+
+textfield-gdi:
+	Inherits: button-gdi
+
+textfield-gdi-hover:
+	Inherits: button-gdi-hover
+
+textfield-gdi-disabled:
+	Inherits: button-gdi-disabled
+
+textfield-gdi-focused:
+	Inherits: button-gdi-pressed
+
+#
+# Progress bar
+# ===
+#
+
+scrollpanel-bg-nod:
+	Inherits: panel-gray-nod
+
+scrollpanel-button-nod:
+	Inherits: button-nod
+
+scrollpanel-button-nod-hover:
+	Inherits: button-nod-hover
+
+scrollpanel-button-nod-disabled:
+	Inherits: button-nod-disabled
+
+scrollpanel-button-nod-pressed:
+	Inherits: button-nod-pressed
+
+scrollpanel-bg-gdi:
+	Inherits: panel-gray-gdi
+
+scrollpanel-button-gdi:
+	Inherits: button-gdi
+
+scrollpanel-button-gdi-hover:
+	Inherits: button-gdi-hover
+
+scrollpanel-button-gdi-disabled:
+	Inherits: button-gdi-disabled
+
+scrollpanel-button-gdi-pressed:
+	Inherits: button-gdi-pressed
+
+scrollitem:
+
+scrollitem-pressed:
+	Inherits: button-hover
+
+scrollitem-highlighted:
+	Inherits: button-pressed
+
+scrollitem-highlighted-hover:
+	Inherits: button-highlighted-pressed
+
+scrollitem-highlighted-pressed:
+	Inherits: button-highlighted-pressed
+
+scrollitem-nohover-highlighted:
+
+scrollheader:
+	Inherits: button
+
+scrollheader-highlighted:
+	Inherits: button
+
+#
+# Slider
+# ===
+#
+
+checkbox-highlighted-pressed:
+	Inherits: button-highlighted-pressed
+
+checkbox-toggle:
+
+checkbox-toggle-hover:
+	Inherits: checkbox
+
+checkbox-toggle-pressed:
+	Inherits: checkbox-pressed
+
+checkbox-toggle-highlighted:
+
+checkbox-toggle-highlighted-hover:
+	Inherits: checkbox-highlighted
+
+checkbox-toggle-highlighted-pressed:
+	Inherits: checkbox-highlighted-pressed
+
+#
+# Panels
+# ===
+#
+
+checkmark-tick:
+	Inherits: ^Chrome
+	Regions:
+		checked: 972, 17, 16, 16
+		checked-pressed: 989, 17, 16, 16
+		checked-disabled: 989, 17, 16, 16
+		unchecked: 0, 0, 0, 0
+		unchecked-pressed: 989, 17, 16, 16
+
+checkmark-tick-highlighted:
+	Inherits: checkmark-tick
+
+checkmark-cross:
+	Inherits: ^Chrome
+	Regions:
+		checked: 972, 0, 16, 16
+		checked-pressed: 989, 0, 16, 16
+		checked-disabled: 989, 0, 16, 16
+		unchecked: 0, 0, 0, 0
+		unchecked-pressed: 989, 0, 16, 16
+
+checkmark-cross-highlighted:
+	Inherits: checkmark-cross
+
+checkmark-mute:
+	Inherits: ^Chrome
+	Regions:
+		unchecked: 989, 34, 16, 16
+		unchecked-pressed: 1006, 34, 16, 16
+		checked: 1006, 34, 16, 16
+		checked-pressed: 989, 34, 16, 16
+
+checkmark-mute-highlighted:
+	Inherits: checkmark-mute
+
+scrollpanel-decorations-nod:
+	Inherits: scrollpanel-decorations
+
+scrollpanel-decorations-gdi:
+	Inherits: scrollpanel-decorations
+
+separator:
+	Inherits: button
+
+#
+# Common chrome
+# ===
+#
+
+stance-icons-highlighted:
+	Inherits: stance-icons
+	Regions:
+		attack-anything: 768, 153, 16, 16
+		defend: 785, 153, 16, 16
+		return-fire: 802, 153, 16, 16
+		hold-fire: 819, 153, 16, 16
+
+command-icons-highlighted:
+	Inherits: command-icons
+	Regions:
+		attack-move: 768, 296, 24, 24
+		force-move: 793, 296, 24, 24
+		force-attack: 818, 296, 24, 24
+		guard: 843, 296, 24, 24
+		deploy: 868, 296, 24, 24
+		scatter: 893, 296, 24, 24
+		stop: 918, 296, 24, 24
+		queue-orders: 943, 296, 24, 24
+
+#
+# NOD chrome
+# ===
+#
+
+editor:
+	Image: editor.png
+	Regions:
+		select: 0, 0, 16, 16
+		tiles: 16, 0, 16, 16
+		overlays: 32, 0, 16, 16
+		actors: 48, 0, 16, 16
+		tools: 64, 0, 16, 16
+		history: 80, 0, 16, 16
+		erase: 96, 0, 16, 16

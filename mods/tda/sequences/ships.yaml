@@ -1,54 +1,75 @@
 gunboat:
 	idle:
+		Filename: gunboat.shp
 		Facings: 32
-	turret: gunboatgun
+	turret:
+		Filename: gunboatgun.shp
 		Facings: 32
-	muzzle: gunfire2
+	muzzle:
+		Filename: gunfire2.shp
 		Length: *
-	icon: boaticnh.tem
-		AddExtension: False
+	icon:
+		Filename: boaticnh.tem
 
 gunboatx:
 	idle:
+		Filename: gunboatx.shp
 		Facings: -32
-	primary: gunboat_t
+	primary:
+		Filename: gunboat_t.shp
 		Facings: -32
-	icon: boaticnh.tem
-		AddExtension: False
+	icon:
+		Filename: boaticnh.tem
 
 ss:
 	idle:
+		Filename: ss.shp
 		Facings: 16
-	icon: ssicon
+	icon:
+		Filename: ssicon.shp
 
 ca:
 	idle:
+		Filename: ca.shp
 		Facings: 16
-	turret: turr
+	turret:
+		Filename: turr.shp
 		Facings: 32
-	muzzle: gunfire2
+	muzzle:
+		Filename: gunfire2.shp
 		Length: 5
-	icon: caicon
+	icon:
+		Filename: caicon.shp
 
 dd:
 	idle:
+		Filename: dd.shp
 		Facings: 16
-	primary: ssam
+	primary:
+		Filename: ssam.shp
 		Facings: 32
-	secondary: mgun
+	secondary:
+		Filename: mgun.shp
 		Facings: 32
-	icon: ddicon
+	icon:
+		Filename: ddicon.shp
 
 pt:
 	idle:
+		Filename: pt.shp
 		Facings: 16
-	turret: mgun
+	turret:
+		Filename: mgun.shp
 		Facings: 32
-	muzzle: gunfire2
+	muzzle:
+		Filename: gunfire2.shp
 		Length: 5
-	icon: pticon
+	icon:
+		Filename: pticon.shp
 
 lstra:
+	Defaults:
+		Filename: lstra.shp
 	idle:
 	open:
 		Start: 1
@@ -61,9 +82,12 @@ lstra:
 	unload:
 		Start: 4
 		ZOffset: -511
-	icon: lsticon
+	icon:
+		Filename: lsticon.shp
 
 msub:
 	idle:
+		Filename: msub.shp
 		Facings: 16
-	icon: msubicon
+	icon:
+		Filename: msubicon.shp

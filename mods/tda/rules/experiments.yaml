@@ -14,7 +14,7 @@ FTNKV:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anyhq, ~techlevel.medium, ~disabled
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Heavily armored flame-throwing vehicle.\n  Strong vs Infantry, Buildings and Vehicles\n  Weak vs Tanks
+		Description: tda-desc-ftnkv
 	Mobile:
 		TurnSpeed: 7
 		Speed: 99

@@ -1,27 +1,27 @@
 Container@REPLAYBROWSER_PANEL:
 	Logic: ReplayBrowserLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 780
 	Height: 500
 	Children:
 		Label@TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 			Text: Replay Viewer
 		Background@bg:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Background: panel-black
 			Children:
 				Container@FILTER_AND_MANAGE_CONTAINER:
 					X: 20
 					Y: 20
 					Width: 280
-					Height: PARENT_BOTTOM - 40
+					Height: PARENT_HEIGHT - 40
 					Children:
 						Container@FILTERS:
 							Width: 280
@@ -29,7 +29,7 @@ Container@REPLAYBROWSER_PANEL:
 							Children:
 								Label@FILTERS_TITLE:
 									X: 85
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Font: Bold
 									Align: Center
@@ -44,7 +44,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_GAMETYPE_DROPDOWNBUTTON:
 									X: 85
 									Y: 30
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Label@FLT_DATE_DESC:
@@ -57,7 +57,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_DATE_DROPDOWNBUTTON:
 									X: 85
 									Y: 60
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Label@FLT_DURATION_DESC:
@@ -70,7 +70,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_DURATION_DROPDOWNBUTTON:
 									X: 85
 									Y: 90
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Label@FLT_MAPNAME_DESC:
@@ -83,7 +83,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_MAPNAME_DROPDOWNBUTTON:
 									X: 85
 									Y: 120
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Label@FLT_PLAYER_DESC:
@@ -96,7 +96,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_PLAYER_DROPDOWNBUTTON:
 									X: 85
 									Y: 150
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Anyone
 								Label@FLT_OUTCOME_DESC:
@@ -109,7 +109,7 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_OUTCOME_DROPDOWNBUTTON:
 									X: 85
 									Y: 180
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Label@FLT_FACTION_DESC:
@@ -122,46 +122,46 @@ Container@REPLAYBROWSER_PANEL:
 								DropDownButton@FLT_FACTION_DROPDOWNBUTTON:
 									X: 85
 									Y: 210
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Any
 								Button@FLT_RESET_BUTTON:
 									X: 85
 									Y: 250
-									Width: PARENT_RIGHT - 85
+									Width: PARENT_WIDTH - 85
 									Height: 25
 									Text: Reset Filters
 									Font: Bold
 						Container@MANAGEMENT:
 							X: 85
-							Y: PARENT_BOTTOM - 115
-							Width: PARENT_RIGHT - 85
+							Y: PARENT_HEIGHT - 115
+							Width: PARENT_WIDTH - 85
 							Height: 115
 							Children:
 								Label@MANAGE_TITLE:
 									Y: 1
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 25
 									Font: Bold
 									Align: Center
 									Text: Manage
 								Button@MNG_RENSEL_BUTTON:
 									Y: 30
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 25
 									Text: Rename
 									Font: Bold
 									Key: F2
 								Button@MNG_DELSEL_BUTTON:
 									Y: 60
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 25
 									Text: Delete
 									Font: Bold
 									Key: Delete
 								Button@MNG_DELALL_BUTTON:
 									Y: 90
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 25
 									Text: Delete All
 									Font: Bold
@@ -169,11 +169,11 @@ Container@REPLAYBROWSER_PANEL:
 					X: 310
 					Y: 20
 					Width: 250
-					Height: PARENT_BOTTOM - 20 - 20
+					Height: PARENT_HEIGHT - 20 - 20
 					Children:
 						Label@REPLAYBROWSER_LABEL_TITLE:
 							Y: 1
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Text: Choose Replay
 							Align: Center
@@ -181,12 +181,12 @@ Container@REPLAYBROWSER_PANEL:
 						ScrollPanel@REPLAY_LIST:
 							X: 0
 							Y: 30
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM - 30
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT - 30
 							CollapseHiddenChildren: True
 							Children:
 								ScrollItem@REPLAY_TEMPLATE:
-									Width: PARENT_RIGHT - 27
+									Width: PARENT_WIDTH - 27
 									Height: 25
 									X: 2
 									Visible: false
@@ -194,35 +194,35 @@ Container@REPLAYBROWSER_PANEL:
 									Children:
 										LabelWithTooltip@TITLE:
 											X: 10
-											Width: PARENT_RIGHT - 20
+											Width: PARENT_WIDTH - 20
 											Height: 25
 											TooltipContainer: TOOLTIP_CONTAINER
 											TooltipTemplate: SIMPLE_TOOLTIP
 				Container@MAP_PREVIEW_ROOT:
-					X: PARENT_RIGHT - WIDTH - 20
+					X: PARENT_WIDTH - WIDTH - 20
 					Y: 50
 					Width: 194
 					Height: 250
 				Container@REPLAY_INFO:
-					X: PARENT_RIGHT - WIDTH - 20
+					X: PARENT_WIDTH - WIDTH - 20
 					Y: 250
 					Width: 194
-					Height: PARENT_BOTTOM - 260
+					Height: PARENT_HEIGHT - 260
 					Children:
 						Label@DURATION:
 							Y: 21
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 15
 							Font: Tiny
 							Align: Center
 						ScrollPanel@PLAYER_LIST:
 							Y: 40
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM - 50
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT - 50
 							IgnoreChildMouseOver: true
 							Children:
 								ScrollItem@HEADER:
-									Width: PARENT_RIGHT - 27
+									Width: PARENT_WIDTH - 27
 									Height: 13
 									X: 2
 									Y: 0
@@ -230,11 +230,11 @@ Container@REPLAYBROWSER_PANEL:
 									Children:
 										Label@LABEL:
 											Font: TinyBold
-											Width: PARENT_RIGHT
+											Width: PARENT_WIDTH
 											Height: 13
 											Align: Center
 								ScrollItem@TEMPLATE:
-									Width: PARENT_RIGHT - 27
+									Width: PARENT_WIDTH - 27
 									Height: 25
 									X: 2
 									Y: 0
@@ -247,24 +247,24 @@ Container@REPLAYBROWSER_PANEL:
 											Height: 16
 										Label@LABEL:
 											X: 40
-											Width: PARENT_RIGHT - 50
+											Width: PARENT_WIDTH - 50
 											Height: 25
 											Shadow: True
 										Label@NOFLAG_LABEL:
 											X: 5
-											Width: PARENT_RIGHT
+											Width: PARENT_WIDTH
 											Height: 25
 				Button@CANCEL_BUTTON:
 					Key: escape
 					X: 0
-					Y: PARENT_BOTTOM - 1
+					Y: PARENT_HEIGHT - 1
 					Width: 140
 					Height: 35
 					Text: Back
 				Button@WATCH_BUTTON:
 					Key: return
-					X: PARENT_RIGHT - 140
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - 140
+					Y: PARENT_HEIGHT - 1
 					Width: 140
 					Height: 35
 					Text: Watch

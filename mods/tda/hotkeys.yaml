@@ -1,31 +1,49 @@
+NextProductionTab: PAGEDOWN
+	Description: hotkey-description-nextproductiontab
+	Types: Production
+	Contexts: player
+
+PreviousProductionTab: PAGEUP
+	Description: hotkey-description-previousproductiontab
+	Types: Production
+	Contexts: player
+
 ProductionTypeBuilding: E
-	Description: Building Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypebuilding
+	Types: Production
+	Contexts: player
 
 ProductionTypeDefense: R
-	Description: Defense Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypedefense
+	Types: Production
+	Contexts: player
 
 ProductionTypeInfantry: T
-	Description: Infantry Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypeinfantry
+	Types: Production
+	Contexts: player
 
 ProductionTypeVehicle: Y
-	Description: Vehicle Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypevehicle
+	Types: Production
+	Contexts: player
 
 ProductionTypeAircraft: U
-	Description: Aircraft Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypeaircraft
+	Types: Production
+	Contexts: player
 
 ProductionTypeNaval: N
-	Description: Naval Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypenaval
+	Types: Production
+	Contexts: player
 
 ProductionTypeUpgrade: I
-	Description: Upgrade Tab
-	Types: Production, Player
+	Description: hotkey-description-productiontypeupgrade
+	Types: Production
+	Contexts: player
 
 PowerDown: X
-	Description: Power-down mode
-	Types: OrderGenerator, Player
+	Description: hotkey-description-powerdown
+	Types: OrderGenerator
+	Contexts: player

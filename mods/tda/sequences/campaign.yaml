@@ -1,14 +1,21 @@
 lst:
-	idle: lstnew
+	idle:
+		Filename: lstnew.shp
+		Scale: 0.8
 		UseClassicFacings: True
 		Facings: 32
-	roof: lstnew2
+	roof:
+		Filename: lstnew2.shp
+		Scale: 0.8
+		ZOffset: 1024
 		UseClassicFacings: True
 		Facings: 32
-	icon: lsticnh.tem
-		AddExtension: False
+	icon:
+		Filename: lsticnh.tem
 
 boat:
+	Defaults:
+		Filename: boat.shp
 	left:
 		Facings: 32
 	damaged-left:
@@ -17,7 +24,8 @@ boat:
 	critical-left:
 		Start: 64
 		Facings: 32
-	wake-left: wake
+	wake-left:
+		Filename: wake.shp
 		Start: 6
 		Length: 6
 		Offset: 1,2
@@ -31,9 +39,10 @@ boat:
 	critical-right:
 		Start: 160
 		Facings: 32
-	wake-right: wake
+	wake-right:
+		Filename: wake.shp
 		Length: 6
 		Offset: -1,2
 		Tick: 120
-	icon: boaticnh.tem
-		AddExtension: False
+	icon:
+		Filename: boaticnh.tem

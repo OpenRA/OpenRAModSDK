@@ -1,7 +1,7 @@
 Container@MUSIC_PANEL:
 	Logic: MusicPlayerLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - 400) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - 400) / 2
 	Width: 360
 	Height: 435
 	Children:
@@ -25,7 +25,7 @@ Container@MUSIC_PANEL:
 					Height: 275
 					Children:
 						ScrollItem@MUSIC_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 25
 							X: 2
 							Y: 0
@@ -34,13 +34,13 @@ Container@MUSIC_PANEL:
 							Children:
 								LabelWithTooltip@TITLE:
 									X: 10
-									Width: PARENT_RIGHT - 50
+									Width: PARENT_WIDTH - 50
 									Height: 25
 									TooltipContainer: TOOLTIP_CONTAINER
 									TooltipTemplate: SIMPLE_TOOLTIP
 								Label@LENGTH:
 									Width: 50
-									X: PARENT_RIGHT - 60
+									X: PARENT_WIDTH - 60
 									Align: Right
 									Height: 25
 				Container@LABEL_CONTAINER:
@@ -55,7 +55,7 @@ Container@MUSIC_PANEL:
 							Align: Center
 							Font: Bold
 						Label@TYPE:
-							X: PARENT_RIGHT - 85
+							X: PARENT_WIDTH - 85
 							Height: 25
 							Width: 50
 							Text: Length
@@ -63,7 +63,7 @@ Container@MUSIC_PANEL:
 							Font: Bold
 				Container@BUTTONS:
 					X: 15
-					Y: PARENT_BOTTOM - HEIGHT - 40
+					Y: PARENT_HEIGHT - HEIGHT - 40
 					Width: 170
 					Children:
 						Button@BUTTON_PREV:
@@ -138,7 +138,7 @@ Container@MUSIC_PANEL:
 							Height: 20
 							Ticks: 7
 				Label@TIME_LABEL:
-					X: (PARENT_RIGHT - WIDTH) / 2
+					X: (PARENT_WIDTH - WIDTH) / 2
 					Y: 317
 					Width: 140
 					Height: 25
@@ -151,7 +151,7 @@ Container@MUSIC_PANEL:
 					Font: Regular
 					Text: Shuffle
 				Checkbox@REPEAT:
-					X: PARENT_RIGHT - 15 - WIDTH
+					X: PARENT_WIDTH - 15 - WIDTH
 					Y: 320
 					Width: 70
 					Height: 20
@@ -165,20 +165,20 @@ Container@MUSIC_PANEL:
 					Visible: false
 					Children:
 						Label@TITLE:
-							Width: PARENT_RIGHT - 24
+							Width: PARENT_WIDTH - 24
 							Height: 25
 							Font: Bold
 							Align: Center
 							Text: Music Not Installed
 						Label@DESCA:
 							Y: 20
-							Width: PARENT_RIGHT - 24
+							Width: PARENT_WIDTH - 24
 							Height: 25
 							Align: Center
 							Text: The game music can be installed
 						Label@DESCB:
 							Y: 40
-							Width: PARENT_RIGHT - 24
+							Width: PARENT_WIDTH - 24
 							Height: 25
 							Align: Center
 							Text: from the "Manage Content" menu.

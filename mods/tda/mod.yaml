@@ -1,8 +1,9 @@
 Metadata:
-	Title: Tiberian Dawn Apolyton
-	Version: release-20210321-BETA
+	Title: mod-title
+	Version: release-20250330
 	Website: https://www.moddb.com/mods/tiberian-dawn-apolyton
 	WebIcon32: https://raw.githubusercontent.com/KOYK/OpenRA-Tiberian-Dawn-Apolyton/master/mods/tda/icon.png
+	WindowTitle: mod-windowtitle
 
 ModCredits:
 	ModTabTitle: TDA
@@ -10,56 +11,59 @@ ModCredits:
 
 PackageFormats: Mix
 
-Packages:
-	~^SupportDir|Content/cnc
-	~^SupportDir|Content/cnc/movies
-	^EngineDir
-	$tda: tda
-	^EngineDir|mods/d2k: d2k
-	^EngineDir|mods/common: common
-	~conquer.mix
-	~sounds.mix
-	~tempicnh.mix
-	~temperat.mix
-	~winter.mix
-	~movies.mix
-	~scores.mix
-	~scores2.mix
-	~scores-covertops.mix
-	~transit.mix
-	tda|data/apolyton.mix #to freeloaders, have fun trying to unlock this, no more asset stealing from you.
-	tda|uibits
-	tda|data
-	tda|data/civ
-	tda|data/ss
-	tda|data/destroyed
-	tda|data/icon
-	tda|data/palettes
-	tda|data/fonts
-	tda|data/videos
-	tda|data/sounds
-	tda|data/sounds/weapons/impact
-	tda|data/sounds/weapons/fire
-	tda|data/sounds/weapons/reload
-	tda|data/sounds/superweapons
-	tda|data/sounds/ambient
-	tda|data/sounds/interface
-	tda|data/sounds/interface/eva/eva.mix
-	tda|data/sounds/interface/selection
-	tda|data/sounds/death
-	tda|data/music
-	tda|tilesets/desert
-	tda|tilesets/desert/desert.mix
-	tda|tilesets/winter
-	tda|tilesets/winter/winter.mix
-	tda|tilesets/snow
-	tda|tilesets/temperat
-	tda|tilesets/jungle
-	tda|data/experiments
+FileSystem: ContentInstallerFileSystem
+	SystemPackages:
+		^EngineDir
+		$tda: tda
+		^EngineDir|mods/d2k: d2k
+		^EngineDir|mods/common: common
+		~^SupportDir|Content/cnc: content
+		common|scripts
+		tda|uibits
+	ContentPackages:
+		~content|conquer.mix
+		~content|sounds.mix
+		~content|tempicnh.mix
+		~content|temperat.mix
+		~content|winter.mix
+		~content|movies
+		~content|scores.mix
+		~content|scores2.mix
+		~content|scores-covertops.mix
+		~content|transit.mix
+		tda|data/apolyton.mix #to freeloaders, have fun trying to unlock this, no more asset stealing from you.
+		tda|data
+		tda|data/civ
+		tda|data/ss
+		tda|data/destroyed
+		tda|data/icon
+		tda|data/palettes
+		tda|data/fonts
+		tda|data/videos
+		tda|data/sounds
+		tda|data/sounds/weapons/impact
+		tda|data/sounds/weapons/fire
+		tda|data/sounds/weapons/reload
+		tda|data/sounds/superweapons
+		tda|data/sounds/ambient
+		tda|data/sounds/interface
+		tda|data/sounds/interface/eva/eva.mix
+		tda|data/sounds/interface/selection
+		tda|data/sounds/death
+		tda|data/music
+		tda|tilesets/desert
+		tda|tilesets/desert/desert.mix
+		tda|tilesets/winter
+		tda|tilesets/winter/winter.mix
+		tda|tilesets/snow
+		tda|tilesets/temperat
+		tda|tilesets/jungle
+		tda|data/experiments
+	ContentInstallerMod: tda-content
 
 MapFolders:
 	tda|maps: System
-	~^maps/tda/all versions: User
+	~^SupportDir|maps/tda/all versions: User
 
 Rules:
 	tda|lobby_options.yaml
@@ -104,9 +108,6 @@ Sequences:
 	tda|sequences/research.yaml
 	tda|sequences/compatibility.yaml
 	tda|sequences/voxel_icons.yaml
-ModelSequences:
-	tda|sequences/voxels.yaml
-
 TileSets:
 	tda|tilesets/desert.yaml
 	tda|tilesets/winter.yaml
@@ -120,10 +121,7 @@ Cursors:
 Chrome:
 	tda|chrome.yaml
 
-Assemblies:
-	^BinDir|OpenRA.Mods.Common.dll
-	^BinDir|OpenRA.Mods.Cnc.dll
-	^BinDir|OpenRA.Mods.D2k.dll
+Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.D2k.dll
 
 ChromeLayout:
 	tda|chrome/mainmenu.yaml
@@ -148,23 +146,32 @@ ChromeLayout:
 	tda|chrome/gamesave-loading.yaml
 	tda|chrome/ingame.yaml
 	tda|chrome/ingame-chat.yaml
+	common|chrome/ingame-transients.yaml
 	tda|chrome/ingame-menu.yaml
 	tda|chrome/ingame-debug.yaml
+	common|chrome/ingame-debug-hpf.yaml
 	tda|chrome/ingame-infochat.yaml
 	tda|chrome/ingame-info.yaml
 	tda|chrome/ingame-infobriefing.yaml
 	tda|chrome/ingame-infoscripterror.yaml
 	tda|chrome/ingame-infoobjectives.yaml
 	tda|chrome/ingame-infostats.yaml
+	common|chrome/ingame-info-lobby-options.yaml
 	tda|chrome/ingame-debuginfo.yaml
 	tda|chrome/music.yaml
-	tda|chrome/settings.yaml
+	common|chrome/settings.yaml
+	common|chrome/settings-display.yaml
+	common|chrome/settings-audio.yaml
+	common|chrome/settings-input.yaml
+	common|chrome/settings-hotkeys.yaml
+	common|chrome/settings-advanced.yaml
 	tda|chrome/credits.yaml
 	tda|chrome/dialogs.yaml
 	tda|chrome/tooltips.yaml
 	tda|chrome/assetbrowser.yaml
 	tda|chrome/missionbrowser.yaml
 	tda|chrome/editor.yaml
+	common|chrome/text-notifications.yaml
 
 Voices:
 	tda|audio/voices.yaml
@@ -175,16 +182,24 @@ Notifications:
 Music:
 	tda|audio/music.yaml
 
-Translations:
-	tda|languages/english.yaml
+FluentMessages:
+	common|fluent/common.ftl
+	common|fluent/chrome.ftl
+	common|fluent/hotkeys.ftl
+	common|fluent/rules.ftl
+	tda|fluent/tda.ftl
+	tda|fluent/chrome.ftl
+	tda|fluent/hotkeys.ftl
 
 Hotkeys:
 	common|hotkeys/game.yaml
 	common|hotkeys/observer.yaml
 	common|hotkeys/production-common.yaml
-	common|hotkeys/production-peractor.yaml
 	common|hotkeys/supportpowers.yaml
 	common|hotkeys/viewport.yaml
+	common|hotkeys/chat.yaml
+	common|hotkeys/editor.yaml
+	common|hotkeys/control-groups.yaml
 	tda|hotkeys.yaml
 
 LoadScreen: CncLoadScreen
@@ -193,6 +208,7 @@ LoadScreen: CncLoadScreen
 
 ServerTraits:
 	LobbyCommands
+	SkirmishLogic
 	PlayerPinger
 	MasterServerPinger
 	LobbySettingsNotification
@@ -250,85 +266,53 @@ Fonts:
 MapGrid:
 	TileSize: 24,24
 	Type: Rectangular
-SupportsMapsFrom: cnc, tda, tdo, ra
 
-AssetBrowser:
-	SupportedExtensions: .shp, .tem, .des, .sno, .jun, .vqa
+DefaultOrderGenerator: UnitOrderGenerator
+
+SupportsMapsFrom: cnc, tda, tdo, ra
 
 SoundFormats: Aud, Wav
 
 SpriteFormats: ShpTD, TmpTD, ShpTS, TmpRA
 
-SpriteSequenceFormat: TilesetSpecificSpriteSequence
-	TilesetExtensions:
-		TEMPERAT: .tem
-		WINTER: .win
-		SNOW: .sno
-		DESERT: .des
-		JUNGLE: .jun
+VideoFormats: Vqa, Wsa
 
-ModelSequenceFormat: VoxelModelSequence
+TerrainFormat: DefaultTerrain
+
+SpriteSequenceFormat: ClassicTilesetSpecificSpriteSequence
+
+AssetBrowser:
+	SpriteExtensions: .shp, .tem, .win, .sno, .des, .jun
+	AudioExtensions: .aud, .wav
+	VideoExtensions: .vqa, .wsa
 
 GameSpeeds:
-	slower:
-		Name: Slower -1
-		Timestep: 60
-		OrderLatency: 3
-	default:
-		Name: Normal 0
-		Timestep: 50
-		OrderLatency: 3
-	fast:
-		Name: Fast +1
-		Timestep: 40
-		OrderLatency: 4
-	faster:
-		Name: Faster +2
-		Timestep: 30
-		OrderLatency: 4
-	fastest:
-		Name: Fastest +3
-		Timestep: 20
-		OrderLatency: 7
-	ftl:
-		Name: FTL +4
-		Timestep: 10
-		OrderLatency: 7
-
-ColorValidator:
-	TeamColorPresets: f70606, ff7a22, f8d3b3, f8e947, b6f706, f335a0, a64d6c, ce08f9, f5b2db, 12b572, 380135, 1d06f7, 328dff, 78dbf8, cef6b1, 000000
-
-ModContent:
-	InstallPromptMessage: Tiberian Dawn requires artwork and audio from the original game.\n\nQuick Install will automatically download this content (without music\nor videos) from a mirror of the 2007 C&C Gold freeware release.\n\nAdvanced Install includes options for downloading the music and for\ncopying the videos and other content from an original game disc.
-	QuickDownload: basefiles
-	HeaderMessage: Game content may be extracted from the original game discs or an\nexisting digital install. OpenRA can also download the base game\nfiles from an online mirror of the 2007 freeware release of C&C.
-	Packages:
-		base: Base Game Files
-			TestFiles: ^SupportDir|Content/cnc/conquer.mix, ^SupportDir|Content/cnc/desert.mix, ^SupportDir|Content/cnc/sounds.mix, ^SupportDir|Content/cnc/speech.mix, ^SupportDir|Content/cnc/temperat.mix, ^SupportDir|Content/cnc/tempicnh.mix, ^SupportDir|Content/cnc/winter.mix
-			Sources: gdi95, gdi95-linux, nod95, nod95-linux, tfd, origin
-			Required: true
-			Download: basefiles
-		music: Base Game Music
-			TestFiles: ^SupportDir|Content/cnc/scores.mix
-			Sources: gdi95, gdi95-linux, nod95, nod95-linux, tfd, origin
-			Download: music
-		movies-gdi: GDI Campaign Briefings
-			TestFiles: ^SupportDir|Content/cnc/movies/visor.vqa, ^SupportDir|Content/cnc/movies/turtkill.vqa, ^SupportDir|Content/cnc/movies/trailer.vqa, ^SupportDir|Content/cnc/movies/tbrinfo3.vqa, ^SupportDir|Content/cnc/movies/tbrinfo2.vqa, ^SupportDir|Content/cnc/movies/tbrinfo1.vqa, ^SupportDir|Content/cnc/movies/seige.vqa, ^SupportDir|Content/cnc/movies/samsite.vqa, ^SupportDir|Content/cnc/movies/samdie.vqa, ^SupportDir|Content/cnc/movies/sabotage.vqa, ^SupportDir|Content/cnc/movies/retro.vqa, ^SupportDir|Content/cnc/movies/podium.vqa, ^SupportDir|Content/cnc/movies/planecra.vqa, ^SupportDir|Content/cnc/movies/pintle.vqa, ^SupportDir|Content/cnc/movies/paratrop.vqa, ^SupportDir|Content/cnc/movies/nodsweep.vqa, ^SupportDir|Content/cnc/movies/nodlose.vqa, ^SupportDir|Content/cnc/movies/nodflees.vqa, ^SupportDir|Content/cnc/movies/nod1.vqa, ^SupportDir|Content/cnc/movies/nitejump.vqa, ^SupportDir|Content/cnc/movies/napalm.vqa, ^SupportDir|Content/cnc/movies/logo.vqa, ^SupportDir|Content/cnc/movies/landing.vqa, ^SupportDir|Content/cnc/movies/intro2.vqa, ^SupportDir|Content/cnc/movies/hellvaly.vqa, ^SupportDir|Content/cnc/movies/gunboat.vqa, ^SupportDir|Content/cnc/movies/generic.vqa, ^SupportDir|Content/cnc/movies/gdilose.vqa, ^SupportDir|Content/cnc/movies/gdifinb.vqa, ^SupportDir|Content/cnc/movies/gdifina.vqa, ^SupportDir|Content/cnc/movies/gdiend2.vqa, ^SupportDir|Content/cnc/movies/gdiend1.vqa, ^SupportDir|Content/cnc/movies/gdi9.vqa, ^SupportDir|Content/cnc/movies/gdi8b.vqa, ^SupportDir|Content/cnc/movies/gdi8a.vqa, ^SupportDir|Content/cnc/movies/gdi7.vqa, ^SupportDir|Content/cnc/movies/gdi6.vqa, ^SupportDir|Content/cnc/movies/gdi5.vqa, ^SupportDir|Content/cnc/movies/gdi4b.vqa, ^SupportDir|Content/cnc/movies/gdi4a.vqa, ^SupportDir|Content/cnc/movies/gdi3lose.vqa, ^SupportDir|Content/cnc/movies/gdi3.vqa, ^SupportDir|Content/cnc/movies/gdi2.vqa, ^SupportDir|Content/cnc/movies/gdi15.vqa, ^SupportDir|Content/cnc/movies/gdi14.vqa, ^SupportDir|Content/cnc/movies/gdi13.vqa, ^SupportDir|Content/cnc/movies/gdi12.vqa, ^SupportDir|Content/cnc/movies/gdi11.vqa, ^SupportDir|Content/cnc/movies/gdi10.vqa, ^SupportDir|Content/cnc/movies/gdi1.vqa, ^SupportDir|Content/cnc/movies/gameover.vqa, ^SupportDir|Content/cnc/movies/forestkl.vqa, ^SupportDir|Content/cnc/movies/flyy.vqa, ^SupportDir|Content/cnc/movies/flag.vqa, ^SupportDir|Content/cnc/movies/dino.vqa, ^SupportDir|Content/cnc/movies/desolat.vqa, ^SupportDir|Content/cnc/movies/consyard.vqa, ^SupportDir|Content/cnc/movies/cc2tease.vqa, ^SupportDir|Content/cnc/movies/burdet2.vqa, ^SupportDir|Content/cnc/movies/burdet1.vqa, ^SupportDir|Content/cnc/movies/bombflee.vqa, ^SupportDir|Content/cnc/movies/bombaway.vqa, ^SupportDir|Content/cnc/movies/bkground.vqa, ^SupportDir|Content/cnc/movies/bcanyon.vqa, ^SupportDir|Content/cnc/movies/banner.vqa
-			Sources: gdi95, gdi95-linux, tfd, origin
-		movies-nod: Nod Campaign Briefings
-			TestFiles: ^SupportDir|Content/cnc/movies/visor.vqa, ^SupportDir|Content/cnc/movies/trtkil_d.vqa, ^SupportDir|Content/cnc/movies/trailer.vqa, ^SupportDir|Content/cnc/movies/tiberfx.vqa, ^SupportDir|Content/cnc/movies/tankkill.vqa, ^SupportDir|Content/cnc/movies/tankgo.vqa, ^SupportDir|Content/cnc/movies/sundial.vqa, ^SupportDir|Content/cnc/movies/stealth.vqa, ^SupportDir|Content/cnc/movies/spycrash.vqa, ^SupportDir|Content/cnc/movies/sethpre.vqa, ^SupportDir|Content/cnc/movies/seige.vqa, ^SupportDir|Content/cnc/movies/samsite.vqa, ^SupportDir|Content/cnc/movies/retro.vqa, ^SupportDir|Content/cnc/movies/refint.vqa, ^SupportDir|Content/cnc/movies/obel.vqa, ^SupportDir|Content/cnc/movies/nuke.vqa, ^SupportDir|Content/cnc/movies/nodlose.vqa, ^SupportDir|Content/cnc/movies/nodfinal.vqa, ^SupportDir|Content/cnc/movies/nodend4.vqa, ^SupportDir|Content/cnc/movies/nodend3.vqa, ^SupportDir|Content/cnc/movies/nodend2.vqa, ^SupportDir|Content/cnc/movies/nodend1.vqa, ^SupportDir|Content/cnc/movies/nod9.vqa, ^SupportDir|Content/cnc/movies/nod8.vqa, ^SupportDir|Content/cnc/movies/nod7b.vqa, ^SupportDir|Content/cnc/movies/nod7a.vqa, ^SupportDir|Content/cnc/movies/nod6.vqa, ^SupportDir|Content/cnc/movies/nod5.vqa, ^SupportDir|Content/cnc/movies/nod4b.vqa, ^SupportDir|Content/cnc/movies/nod4a.vqa, ^SupportDir|Content/cnc/movies/nod3.vqa, ^SupportDir|Content/cnc/movies/nod2.vqa, ^SupportDir|Content/cnc/movies/nod1pre.vqa, ^SupportDir|Content/cnc/movies/nod13.vqa, ^SupportDir|Content/cnc/movies/nod12.vqa, ^SupportDir|Content/cnc/movies/nod11.vqa, ^SupportDir|Content/cnc/movies/nod10b.vqa, ^SupportDir|Content/cnc/movies/nod10a.vqa, ^SupportDir|Content/cnc/movies/nod1.vqa, ^SupportDir|Content/cnc/movies/logo.vqa, ^SupportDir|Content/cnc/movies/landing.vqa, ^SupportDir|Content/cnc/movies/kanepre.vqa, ^SupportDir|Content/cnc/movies/intro2.vqa, ^SupportDir|Content/cnc/movies/insites.vqa, ^SupportDir|Content/cnc/movies/generic.vqa, ^SupportDir|Content/cnc/movies/gdi1.vqa, ^SupportDir|Content/cnc/movies/gameover.vqa, ^SupportDir|Content/cnc/movies/forestkl.vqa, ^SupportDir|Content/cnc/movies/flag.vqa, ^SupportDir|Content/cnc/movies/dino.vqa, ^SupportDir|Content/cnc/movies/dessweep.vqa, ^SupportDir|Content/cnc/movies/deskill.vqa, ^SupportDir|Content/cnc/movies/desflees.vqa, ^SupportDir|Content/cnc/movies/consyard.vqa, ^SupportDir|Content/cnc/movies/cc2tease.vqa, ^SupportDir|Content/cnc/movies/bombflee.vqa, ^SupportDir|Content/cnc/movies/bombaway.vqa, ^SupportDir|Content/cnc/movies/bcanyon.vqa, ^SupportDir|Content/cnc/movies/banner.vqa, ^SupportDir|Content/cnc/movies/akira.vqa, ^SupportDir|Content/cnc/movies/airstrk.vqa
-			Sources: nod95, nod95-linux, tfd, origin
-		music-covertops: Covert Operations Music
-			TestFiles: ^SupportDir|Content/cnc/scores-covertops.mix
-			Sources: covertops, covertops-linux, tfd, origin
-	Downloads:
-		tda|installer/downloads.yaml
-	Sources:
-		tda|installer/covertops.yaml
-		tda|installer/firstdecade.yaml
-		tda|installer/gdi95.yaml
-		tda|installer/nod95.yaml
-		tda|installer/origin.yaml
+	DefaultSpeed: default
+	Speeds:
+		slower:
+			Name: tda-game-speed-slower
+			Timestep: 60
+			OrderLatency: 3
+		default:
+			Name: tda-game-speed-normal
+			Timestep: 50
+			OrderLatency: 3
+		fast:
+			Name: tda-game-speed-fast
+			Timestep: 40
+			OrderLatency: 4
+		faster:
+			Name: tda-game-speed-faster
+			Timestep: 30
+			OrderLatency: 4
+		fastest:
+			Name: tda-game-speed-fastest
+			Timestep: 20
+			OrderLatency: 7
+		ftl:
+			Name: tda-game-speed-ftl
+			Timestep: 10
+			OrderLatency: 7
 
 DiscordService:
 	ApplicationId: 989134715317522432

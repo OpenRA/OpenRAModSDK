@@ -1,23 +1,23 @@
 Container@LOBBY_OPTIONS_BIN:
-	Width: PARENT_RIGHT
-	Height: PARENT_BOTTOM
+	Width: PARENT_WIDTH
+	Height: PARENT_HEIGHT
 	Children:
 		Label@TITLE:
 			Y: 0 - 24
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 25
 			Font: Bold
 			Align: Center
 			Text: Map Options
 		ScrollPanel:
 			Logic: LobbyOptionsLogic
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Children:
 				Container@LOBBY_OPTIONS:
 					X: 18
 					Y: 9
-					Width: PARENT_RIGHT - 24 - 18
+					Width: PARENT_WIDTH - 24 - 18
 					Children:
 						Container@CHECKBOX_ROW_TEMPLATE:
 							Height: 34
@@ -44,7 +44,7 @@ Container@LOBBY_OPTIONS_BIN:
 									TooltipContainer: TOOLTIP_CONTAINER
 						Container@DROPDOWN_ROW_TEMPLATE:
 							Height: 34
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Children:
 								Label@A_DESC:
 									Width: 80
@@ -59,13 +59,13 @@ Container@LOBBY_OPTIONS_BIN:
 									Visible: False
 									TooltipContainer: TOOLTIP_CONTAINER
 								Label@B_DESC:
-									X: PARENT_RIGHT - WIDTH - 183
+									X: PARENT_WIDTH - WIDTH - 183
 									Width: 160
 									Height: 25
 									Align: Right
 									Visible: False
 								DropDownButton@B:
-									X: PARENT_RIGHT - WIDTH - 18
+									X: PARENT_WIDTH - WIDTH - 18
 									Width: 160
 									Height: 25
 									Font: Regular

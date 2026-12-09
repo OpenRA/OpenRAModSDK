@@ -258,7 +258,7 @@ E6A:
 	Buildable:
 		BuildPaletteOrder: 99
 		Queue: Infantry.GDI, Infantry.Nod
-		Description: Captures ally structures and vehicles.\n  Unarmed
+		Description: tda-desc-e6a
 	Mobile:
 		Speed: 56
 	Health:
@@ -283,7 +283,7 @@ TRUK:
 		Queue: Vehicle.GDI, Vehicle.Nod
 		BuildPaletteOrder: 20
 		Prerequisites: ~techlevel.low
-		Description: Transports cash to other players.\n  Unarmed
+		Description: tda-desc-truk
 	Valued:
 		Cost: 500
 	Tooltip:

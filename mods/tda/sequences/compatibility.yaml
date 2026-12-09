@@ -1,40 +1,42 @@
 v19.husk:
-	idle: v19
+	idle:
+		Filename: v19.shp
 		Start: 28
-	fire-start: flmspt
+	fire-start:
+		Filename: flmspt.shp
 		Length: *
 		Offset: 7,-15
 		ZOffset: 1
-	fire-loop: flmspt
+	fire-loop:
+		Filename: flmspt.shp
 		Start: 50
 		Length: *
 		Offset: 7,-15
 		ZOffset: 1
 
 hosp.husk:
-	idle: hosp
+	idle:
+		Filename: hosp.shp
 		Start: 8
-	bib: mbHOSP
-		UseTilesetExtension: true
-		TilesetOverrides:
-			WINTER: TEMPERAT
-			JUNGLE: TEMPERAT
-			SNOW: TEMPERAT
+	bib:
+		Filename: mbHOSP.tem
+		TilesetFilenames:
+			DESERT: mbHOSP.des
 		Length: *
 		Offset: 0,1
 
 bio.husk:
-	idle: bio
+	idle:
+		Filename: bio.shp
 		Start: 2
 
 miss.husk:
-	idle: miss
+	idle:
+		Filename: miss.shp
 		Start: 2
-	bib: mbMISS
-		UseTilesetExtension: true
-		TilesetOverrides:
-			WINTER: TEMPERAT
-			JUNGLE: TEMPERAT
-			SNOW: TEMPERAT
+	bib:
+		Filename: mbMISS.tem
+		TilesetFilenames:
+			DESERT: mbMISS.des
 		Length: *
 		Offset: 0,1

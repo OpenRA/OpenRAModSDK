@@ -55,25 +55,34 @@
 		Bots: 4
 
 HARV:
-	HarvesterResourceMultiplier@FreeCreditsBot_7:
+	GrantConditionOnBotOwner@All:
+		Condition: enable-all-bot
+		Bots: 1,2,3,4,5,6,7
+	ProvidesPrerequisite@BotOwner:
+		RequiresCondition: enable-all-bot
+		Prerequisite: BotOwner
+		ResetOnOwnerChange: True
+
+PROC:
+	ResourceValueMultiplier@FreeCreditsBot_7:
 		RequiresCondition: enable-7-bot
 		Modifier: 200
-	HarvesterResourceMultiplier@FreeCreditsBot_6:
+	ResourceValueMultiplier@FreeCreditsBot_6:
 		RequiresCondition: enable-6-bot
 		Modifier: 160
-	HarvesterResourceMultiplier@FreeCreditsBot_5:
+	ResourceValueMultiplier@FreeCreditsBot_5:
 		RequiresCondition: enable-5-bot
 		Modifier: 140
-	HarvesterResourceMultiplier@FreeCreditsBot_4:
+	ResourceValueMultiplier@FreeCreditsBot_4:
 		RequiresCondition: enable-4-bot
 		Modifier: 120
-	HarvesterResourceMultiplier@FreeCreditsBot_3:
+	ResourceValueMultiplier@FreeCreditsBot_3:
 		RequiresCondition: enable-3-bot
 		Modifier: 100
-	HarvesterResourceMultiplier@FreeCreditsBot_2:
+	ResourceValueMultiplier@FreeCreditsBot_2:
 		RequiresCondition: enable-2-bot
 		Modifier: 80
-	HarvesterResourceMultiplier@FreeCreditsBot_1:
+	ResourceValueMultiplier@FreeCreditsBot_1:
 		RequiresCondition: enable-1-bot
 		Modifier: 60
 	GrantConditionOnBotOwner@7:
@@ -97,10 +106,3 @@ HARV:
 	GrantConditionOnBotOwner@1:
 		Condition: enable-1-bot
 		Bots: 1
-	GrantConditionOnBotOwner@All:
-		Condition: enable-all-bot
-		Bots: 1,2,3,4,5,6,7
-	ProvidesPrerequisite@BotOwner:
-		RequiresCondition: enable-all-bot
-		Prerequisite: BotOwner
-		ResetOnOwnerChange: True

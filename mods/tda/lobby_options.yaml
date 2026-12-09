@@ -108,6 +108,6 @@ World:
 		CrateActors: crate, crateheal, crateunit, cratewood
 		CrateActorShares: 70, 20, 30, 1
 		CheckboxDisplayOrder: 1
-	SpawnMPUnits:
+	SpawnStartingUnits:
 		StartingUnitsClass: 4
 		DropdownDisplayOrder: 1

@@ -1,24 +1,24 @@
 Container@MAPCHOOSER_PANEL:
 	Logic: MapChooserLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - 560) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - 560) / 2
 	Width: 800
 	Height: 575
 	Children:
 		Label@TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 			Text: Select Map
 		Background@bg:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 540
 			Background: panel-black
 			Children:
 				Label@FILTER_DESC:
-					X: PARENT_RIGHT - WIDTH - 401
+					X: PARENT_WIDTH - WIDTH - 401
 					Y: 16
 					Width: 60
 					Height: 25
@@ -26,12 +26,12 @@ Container@MAPCHOOSER_PANEL:
 					Align: Right
 					Text: Filter:
 				TextField@MAPFILTER_INPUT:
-					X: PARENT_RIGHT - WIDTH - 245
+					X: PARENT_WIDTH - WIDTH - 245
 					Y: 15
 					Width: 150
 					Height: 25
 				Label@FILTER_DESC_JOINER:
-					X: PARENT_RIGHT - WIDTH - 215
+					X: PARENT_WIDTH - WIDTH - 215
 					Y: 16
 					Width: 30
 					Height: 25
@@ -39,7 +39,7 @@ Container@MAPCHOOSER_PANEL:
 					Align: Center
 					Text: in
 				DropDownButton@GAMEMODE_FILTER:
-					X: PARENT_RIGHT - WIDTH - 15
+					X: PARENT_WIDTH - WIDTH - 15
 					Y: 15
 					Width: 200
 					Height: 25
@@ -55,25 +55,41 @@ Container@MAPCHOOSER_PANEL:
 					Height: 31
 					Width: 135
 					Text: Custom Maps
+				Button@REMOTE_MAPS_TAB_BUTTON:
+					X: 15
+					Y: 15
+					Height: 31
+					Width: 135
+					Text: Remote Maps
 				Container@SYSTEM_MAPS_TAB:
 					X: 15
 					Y: 45
-					Width: PARENT_RIGHT - 30
-					Height: PARENT_BOTTOM - 60
+					Width: PARENT_WIDTH - 30
+					Height: PARENT_HEIGHT - 60
 					Children:
 						ScrollPanel@MAP_LIST:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							Children:
 				Container@USER_MAPS_TAB:
 					X: 15
 					Y: 45
-					Width: PARENT_RIGHT - 30
-					Height: PARENT_BOTTOM - 60
+					Width: PARENT_WIDTH - 30
+					Height: PARENT_HEIGHT - 60
 					Children:
 						ScrollPanel@MAP_LIST:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
+							Children:
+				Container@REMOTE_MAPS_TAB:
+					X: 15
+					Y: 45
+					Width: PARENT_WIDTH - 30
+					Height: PARENT_HEIGHT - 60
+					Children:
+						ScrollPanel@MAP_LIST:
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							Children:
 				ScrollItem@MAP_TEMPLATE:
 					Width: 183
@@ -82,33 +98,37 @@ Container@MAPCHOOSER_PANEL:
 					Visible: false
 					Children:
 						MapPreview@PREVIEW:
-							X: (PARENT_RIGHT - WIDTH) / 2
+							X: (PARENT_WIDTH - WIDTH) / 2
 							Y: 4
 							Width: 173
 							Height: 173
 							IgnoreMouseOver: true
 							IgnoreMouseInput: true
-						Label@TITLE:
+						LabelWithTooltip@TITLE:
 							X: 4
-							Y: PARENT_BOTTOM - 46
-							Width: PARENT_RIGHT - 8
+							Y: PARENT_HEIGHT - 46
+							Width: PARENT_WIDTH - 8
 							Align: Center
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@DETAILS:
-							Width: PARENT_RIGHT - 8
+							Width: PARENT_WIDTH - 8
 							X: 4
-							Y: PARENT_BOTTOM - 32
+							Y: PARENT_HEIGHT - 32
 							Align: Center
 							Font: Tiny
-						Label@AUTHOR:
-							Width: PARENT_RIGHT - 8
+						LabelWithTooltip@AUTHOR:
+							Width: PARENT_WIDTH - 8
 							X: 4
-							Y: PARENT_BOTTOM - 20
+							Y: PARENT_HEIGHT - 20
 							Align: Center
 							Font: Tiny
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@SIZE:
-							Width: PARENT_RIGHT - 8
+							Width: PARENT_WIDTH - 8
 							X: 4
-							Y: PARENT_BOTTOM - 8
+							Y: PARENT_HEIGHT - 8
 							Align: Center
 							Font: Tiny
 				Button@BUTTON_CANCEL:
@@ -119,27 +139,34 @@ Container@MAPCHOOSER_PANEL:
 					Text: Back
 				Button@RANDOMMAP_BUTTON:
 					Key: space
-					X: PARENT_RIGHT - 150 - WIDTH
+					X: PARENT_WIDTH - 150 - WIDTH
 					Y: 539
 					Width: 140
 					Height: 35
 					Text: Random
 				Button@DELETE_MAP_BUTTON:
-					X: PARENT_RIGHT - 300 - WIDTH
+					X: PARENT_WIDTH - 300 - WIDTH
 					Y: 539
 					Width: 140
 					Height: 35
 					Text: Delete Map
 				Button@DELETE_ALL_MAPS_BUTTON:
-					X: PARENT_RIGHT - 450 - WIDTH
+					X: PARENT_WIDTH - 450 - WIDTH
 					Y: 539
 					Width: 140
 					Height: 35
 					Text: Delete All Maps
 				Button@BUTTON_OK:
 					Key: return
-					X: PARENT_RIGHT - WIDTH
+					X: PARENT_WIDTH - WIDTH
 					Y: 539
 					Width: 140
 					Height: 35
 					Text: Ok
+		Label@REMOTE_MAP_LABEL:
+			X: 140
+			Y: PARENT_HEIGHT - HEIGHT - 20
+			Width: PARENT_WIDTH - 410
+			Height: 25
+			Align: Center
+			Font: Bold

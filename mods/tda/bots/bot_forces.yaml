@@ -96,6 +96,7 @@ Player:
 			tmpl: 0
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@1:
 		RequiresCondition: enable-1-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -164,6 +165,8 @@ Player:
 		RequiresCondition: enable-1-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 1000
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -264,6 +267,7 @@ Player:
 			tmpl: 0
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@2:
 		RequiresCondition: enable-2-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -334,6 +338,8 @@ Player:
 		RequiresCondition: enable-2-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 5
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -434,6 +440,7 @@ Player:
 			tmpl: 0
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@3:
 		RequiresCondition: enable-3-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -506,6 +513,8 @@ Player:
 		RequiresCondition: enable-3-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 15
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -606,6 +615,7 @@ Player:
 			tmpl: 1
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@4:
 		RequiresCondition: enable-4-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -655,6 +665,8 @@ Player:
 		RequiresCondition: enable-4-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 50
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -755,6 +767,7 @@ Player:
 			tmpl: 1
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@5:
 		RequiresCondition: enable-5-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -831,6 +844,8 @@ Player:
 		RequiresCondition: enable-5-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 70
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -931,6 +946,7 @@ Player:
 			tmpl: 1
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@6:
 		RequiresCondition: enable-6-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -1011,6 +1027,8 @@ Player:
 		RequiresCondition: enable-6-bot
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mhq
 		SquadSize: 90
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr
 	#=====================================================================================================================================
 	#[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 	#=====================================================================================================================================
@@ -1117,6 +1135,7 @@ Player:
 			hgate.bot: 1000
 		BuildingDelays:
 			tgd: 1500
+		DefenseTypes: atwr, obli, gtwr, gun, sam, ftur, ctur, pbox
 	UnitBuilderBotModule@7:
 		RequiresCondition: enable-7-bot
 		UnitQueues: Vehicle.Nod,Vehicle.Nodda,Vehicle.GDI,Infantry.Nod,Infantry.Nodda,Infantry.GDI,Aircraft.Nod, Aircraft.GDI,Aircraft.Nodda,Research.Nod,Research.GDI
@@ -1202,3 +1221,5 @@ Player:
 		ExcludeFromSquadsTypes: mcv, harv, harv_boost_on, harv_boost_off, mov, e6, mech, medi, specops, truk, mrj
 		SquadSize: 2
 		SquadSizeRandomBonus: 3
+		AirUnitsTypes: f22, heli, orca
+		ProtectionTypes: fact, fact.gdi, fact.nod, fact.nodda, outpost, nuke_nod, nuk2_nod, nuke_gdi, nuk2_gdi, proc, ref_turbo_on, ref_turbo_off, silo, pyle, hand, weap, afld, shipyard_gdi, shipyard_nod, hq_gdi, hq_nod_da, hq_nod_gw, fix_gdi, fix_nod, miss_gdi, miss_nod, hpad, afldra, eye, tmpl, mslo, atwr, obli, gtwr, gun, sam, ftur, ctur, pbox, vgate, hgate, tgd, mcv, mov, harv, harv_boost_on, harv_boost_off, miss, barr

@@ -1,12 +1,12 @@
 Container@LOBBY_MUSIC_BIN:
 	Logic: MusicPlayerLogic
-	Width: PARENT_RIGHT
-	Height: PARENT_BOTTOM
+	Width: PARENT_WIDTH
+	Height: PARENT_HEIGHT
 	Children:
 		LogicTicker@SONG_WATCHER:
 		Container@LABEL_CONTAINER:
 			Y: 0 - 23
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Children:
 				Label@MUSIC:
 					Width: 308
@@ -21,7 +21,7 @@ Container@LOBBY_MUSIC_BIN:
 					Text: Track
 					Font: Bold
 				Label@TYPE:
-					X: PARENT_RIGHT - 63
+					X: PARENT_WIDTH - 63
 					Height: 25
 					Width: 50
 					Text: Length
@@ -29,7 +29,7 @@ Container@LOBBY_MUSIC_BIN:
 		Background@CONTROLS:
 			Background: panel-transparent
 			Width: 308
-			Height: PARENT_BOTTOM
+			Height: PARENT_HEIGHT
 			Children:
 				Label@MUTE_LABEL:
 					X: 60
@@ -39,17 +39,17 @@ Container@LOBBY_MUSIC_BIN:
 					Font: Small
 				Label@TITLE_LABEL:
 					Y: 45
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 25
 					Align: Center
 					Font: Bold
 				Label@TIME_LABEL:
 					Y: 65
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 25
 					Align: Center
 				Container@BUTTONS:
-					X: (PARENT_RIGHT - WIDTH) / 2
+					X: (PARENT_WIDTH - WIDTH) / 2
 					Y: 100
 					Width: 131
 					Children:
@@ -126,7 +126,7 @@ Container@LOBBY_MUSIC_BIN:
 					Font: Regular
 					Text: Shuffle
 				Checkbox@REPEAT:
-					X: PARENT_RIGHT - 15 - WIDTH
+					X: PARENT_WIDTH - 15 - WIDTH
 					Y: 150
 					Width: 70
 					Height: 20
@@ -141,16 +141,16 @@ Container@LOBBY_MUSIC_BIN:
 				ExponentialSlider@MUSIC_SLIDER:
 					X: 70
 					Y: 186
-					Width: PARENT_RIGHT - 80
+					Width: PARENT_WIDTH - 80
 					Height: 20
 					Ticks: 7
 		ScrollPanel@MUSIC_LIST:
 			X: 307
-			Width: PARENT_RIGHT - 307
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH - 307
+			Height: PARENT_HEIGHT
 			Children:
 				ScrollItem@MUSIC_TEMPLATE:
-					Width: PARENT_RIGHT - 27
+					Width: PARENT_WIDTH - 27
 					Height: 25
 					X: 2
 					Visible: false
@@ -158,36 +158,36 @@ Container@LOBBY_MUSIC_BIN:
 					Children:
 						LabelWithTooltip@TITLE:
 							X: 10
-							Width: PARENT_RIGHT - 50
+							Width: PARENT_WIDTH - 50
 							Height: 25
 							TooltipContainer: TOOLTIP_CONTAINER
 							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@LENGTH:
-							X: PARENT_RIGHT - 60
+							X: PARENT_WIDTH - 60
 							Width: 50
 							Height: 25
 							Align: Right
 		Container@NO_MUSIC_LABEL:
 			X: 307
-			Width: PARENT_RIGHT - 307
+			Width: PARENT_WIDTH - 307
 			Visible: false
 			Children:
 				Label@TITLE:
 					Y: 75
-					Width: PARENT_RIGHT - 24
+					Width: PARENT_WIDTH - 24
 					Height: 25
 					Font: Bold
 					Align: Center
 					Text: Music Not Installed
 				Label@DESCA:
 					Y: 95
-					Width: PARENT_RIGHT - 24
+					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
 					Text: The game music can be installed
 				Label@DESCB:
 					Y: 115
-					Width: PARENT_RIGHT - 24
+					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
 					Text: from the "Manage Content" menu.

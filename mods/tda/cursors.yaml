@@ -227,6 +227,13 @@ Cursors:
 		powerdown:
 			Start: 269
 			Length: 3
+	mouse2.shp: chrome
+		assaultmove-blocked:
+			Start: 38
+			Length: 1
+		assaultmove-blocked-minimap:
+			Start: 40
+			Length: 1
 	ramouse.shp: chrome
 		heal:
 			Start: 160

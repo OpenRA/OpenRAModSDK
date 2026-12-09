@@ -1,19 +1,19 @@
 Container@NEW_MAP_BG:
 	Logic: NewMapLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 300
 	Height: 125
 	Children:
 		Label@TITLE:
 			Text: New Map
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 		Background@bg:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 90
 			Background: panel-black
 			Children:
@@ -67,7 +67,7 @@ Container@NEW_MAP_BG:
 			Font: Bold
 			Key: escape
 		Button@CREATE_BUTTON:
-			X: PARENT_RIGHT - WIDTH
+			X: PARENT_WIDTH - WIDTH
 			Y: 89
 			Width: 140
 			Height: 35
@@ -77,20 +77,20 @@ Container@NEW_MAP_BG:
 
 Container@SAVE_MAP_PANEL:
 	Logic: SaveMapLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 345
 	Height: 229
 	Children:
 		Label@LABEL_TITLE:
 			Text: Save Map
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 		Background@SAVE_MAP_BACKGROUND:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 195
 			Background: panel-black
 			Children:
@@ -167,15 +167,15 @@ Container@SAVE_MAP_PANEL:
 					Height: 25
 					Font: Regular
 		Button@BACK_BUTTON:
-			Y: PARENT_BOTTOM - 35
+			Y: PARENT_HEIGHT - 35
 			Width: 140
 			Height: 35
 			Text: Cancel
 			Font: Bold
 			Key: escape
 		Button@SAVE_BUTTON:
-			X: PARENT_RIGHT - 140
-			Y: PARENT_BOTTOM - 35
+			X: PARENT_WIDTH - 140
+			Y: PARENT_HEIGHT - 35
 			Width: 140
 			Height: 35
 			Text: Save
@@ -189,7 +189,7 @@ ScrollPanel@MAP_SAVE_VISIBILITY_PANEL:
 	Children:
 		Checkbox@VISIBILITY_TEMPLATE:
 			X: 5
-			Width: PARENT_RIGHT - 29
+			Width: PARENT_WIDTH - 29
 			Height: 20
 			Font: Regular
 
@@ -197,13 +197,14 @@ Container@EDITOR_ROOT:
 	Logic: LoadMapEditorLogic
 	Children:
 		LogicKeyListener@GLOBAL_KEYHANDLER:
-			Logic: MusicHotkeyLogic, ScreenshotHotkeyLogic, MuteHotkeyLogic
+			Logic: MusicHotkeyLogic, ScreenshotHotkeyLogic, MuteHotkeyLogic, EditorQuickSaveHotkeyLogic
 				StopMusicKey: StopMusic
 				PauseMusicKey: PauseMusic
 				PrevMusicKey: PrevMusic
 				NextMusicKey: NextMusic
 				TakeScreenshotKey: TakeScreenshot
 				MuteAudioKey: ToggleMute
+				QuickSaveKey: EditorQuickSave
 		LogicKeyListener@WORLD_KEYHANDLER:
 			Logic: ResetZoomHotkeyLogic
 				ResetZoomKey: ResetZoom
@@ -212,17 +213,22 @@ Container@EDITOR_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 
 Container@EDITOR_WORLD_ROOT:
-	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic
+	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic, MapOverlaysLogic, MapEditorSelectionLogic
+		ToggleGridOverlayKey: EditorToggleGridOverlay
+		ToggleBuildableOverlayKey: EditorToggleBuildableOverlay
+		ToggleMarkerOverlayKey: EditorToggleMarkerOverlay
 		EditPanelPadding: 5
 	Children:
+		LogicKeyListener@OVERLAY_KEYHANDLER:
 		Container@PERF_ROOT:
 		EditorViewportController@MAP_EDITOR:
-			Width: WINDOW_RIGHT
-			Height: WINDOW_BOTTOM
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
 			TooltipContainer: TOOLTIP_CONTAINER
 			TooltipTemplate: SIMPLE_TOOLTIP
 			Children:
 				Background@ACTOR_EDIT_PANEL:
+					Visible: false
 					Background: panel-black
 					Width: 269
 					Height: 89
@@ -254,19 +260,19 @@ Container@EDITOR_WORLD_ROOT:
 							TextColor: FF0000
 						Container@ACTOR_INIT_CONTAINER:
 							Y: 57
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Children:
 								Container@CHECKBOX_OPTION_TEMPLATE:
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 22
 									Children:
 										Checkbox@OPTION:
 											X: 67
 											Y: 1
-											Width: PARENT_RIGHT - 67
+											Width: PARENT_WIDTH - 67
 											Height: 20
 								Container@SLIDER_OPTION_TEMPLATE:
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 22
 									Children:
 										Label@LABEL:
@@ -280,7 +286,7 @@ Container@EDITOR_WORLD_ROOT:
 											Width: 207
 											Height: 20
 								Container@DROPDOWN_OPTION_TEMPLATE:
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 27
 									Children:
 										Label@LABEL:
@@ -316,8 +322,8 @@ Container@EDITOR_WORLD_ROOT:
 									Text: OK
 									Font: Bold
 		ViewportController:
-			Width: WINDOW_RIGHT
-			Height: WINDOW_BOTTOM
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
 			IgnoreMouseOver: True
 			ZoomInKey: ZoomIn
 			ZoomOutKey: ZoomOut
@@ -333,7 +339,7 @@ Container@EDITOR_WORLD_ROOT:
 			BookmarkRestoreKeyPrefix: MapBookmarkRestore
 			BookmarkKeyCount: 4
 		Background@RADAR_BG:
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 5
 			Width: 290
 			Height: 290
@@ -342,12 +348,12 @@ Container@EDITOR_WORLD_ROOT:
 				Radar@INGAME_RADAR:
 					X: 1
 					Y: 1
-					Width: PARENT_RIGHT - 2
-					Height: PARENT_BOTTOM - 2
+					Width: PARENT_WIDTH - 2
+					Height: PARENT_HEIGHT - 2
 		MenuButton@OPTIONS_BUTTON:
 			Logic: MenuButtonsChromeLogic
 			Key: escape
-			X: WINDOW_RIGHT - 294 - WIDTH
+			X: WINDOW_WIDTH - 294 - WIDTH
 			Y: 5
 			Width: 30
 			Height: 25
@@ -361,15 +367,15 @@ Container@EDITOR_WORLD_ROOT:
 					ImageName: options
 		Container@TILE_WIDGETS:
 			Logic: TileSelectorLogic
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 318
 			Width: 290
-			Height: WINDOW_BOTTOM - 410
+			Height: WINDOW_HEIGHT - 410
 			ClickThrough: false
 			Children:
 				Container@TILES_BG:
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Children:
 						Background:
 							Width: 61
@@ -378,38 +384,38 @@ Container@EDITOR_WORLD_ROOT:
 							Children:
 								Label@SEARCH_LABEL:
 									Y: 1
-									Width: PARENT_RIGHT - 5
+									Width: PARENT_WIDTH - 5
 									Height: 25
 									Text: Search:
 									Align: Right
 									Font: TinyBold
 								Label@CATEGORIES_LABEL:
 									Y: 25
-									Width: PARENT_RIGHT - 5
+									Width: PARENT_WIDTH - 5
 									Height: 25
 									Text: Filter:
 									Align: Right
 									Font: TinyBold
 						TextField@SEARCH_TEXTFIELD:
 							X: 60
-							Width: PARENT_RIGHT - 60
+							Width: PARENT_WIDTH - 60
 							Height: 25
 						DropDownButton@CATEGORIES_DROPDOWN:
 							X: 60
 							Y: 24
-							Width: PARENT_RIGHT - 60
+							Width: PARENT_WIDTH - 60
 							Height: 25
 							Font: Bold
 						ScrollPanel@TILETEMPLATE_LIST:
 							Y: 48
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM - 48
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT - 48
 							TopBottomSpacing: 4
 							ItemSpacing: 4
 							Children:
 								ScrollItem@TILEPREVIEW_TEMPLATE:
 									Visible: false
-									Width: PARENT_RIGHT - 35
+									Width: PARENT_WIDTH - 35
 									TooltipContainer: TOOLTIP_CONTAINER
 									Children:
 										TerrainTemplatePreview@TILE_PREVIEW:
@@ -417,19 +423,19 @@ Container@EDITOR_WORLD_ROOT:
 											Y: 4
 		Container@LAYER_WIDGETS:
 			Logic: LayerSelectorLogic
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 318
 			Width: 290
-			Height: WINDOW_BOTTOM - 410
+			Height: WINDOW_HEIGHT - 410
 			ClickThrough: false
 			Children:
 				Container@LAYERS_BG:
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Children:
 						ScrollPanel@LAYERTEMPLATE_LIST:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							TopBottomSpacing: 4
 							ItemSpacing: 4
 							Children:
@@ -438,21 +444,21 @@ Container@EDITOR_WORLD_ROOT:
 									IgnoreChildMouseOver: true
 									TooltipContainer: TOOLTIP_CONTAINER
 									Children:
-										Sprite@LAYER_PREVIEW:
+										ResourcePreview@LAYER_PREVIEW:
 											X: 4
 											Y: 4
 											Visible: false
 		Container@ACTOR_WIDGETS:
 			Logic: ActorSelectorLogic
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 318
 			Width: 290
-			Height: WINDOW_BOTTOM - 410
+			Height: WINDOW_HEIGHT - 410
 			ClickThrough: false
 			Children:
 				Container@ACTORS_BG:
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Children:
 						Background:
 							Width: 61
@@ -461,51 +467,51 @@ Container@EDITOR_WORLD_ROOT:
 							Children:
 								Label@SEARCH_LABEL:
 									Y: 1
-									Width: PARENT_RIGHT - 5
+									Width: PARENT_WIDTH - 5
 									Height: 25
 									Text: Search:
 									Align: Right
 									Font: TinyBold
 								Label@CATEGORIES_LABEL:
 									Y: 25
-									Width: PARENT_RIGHT - 5
+									Width: PARENT_WIDTH - 5
 									Height: 25
 									Text: Filter:
 									Align: Right
 									Font: TinyBold
 								Label@OWNERS_LABEL:
 									Y: 49
-									Width: PARENT_RIGHT - 5
+									Width: PARENT_WIDTH - 5
 									Height: 25
 									Text: Owner:
 									Align: Right
 									Font: TinyBold
 						TextField@SEARCH_TEXTFIELD:
 							X: 60
-							Width: PARENT_RIGHT - 60
+							Width: PARENT_WIDTH - 60
 							Height: 25
 						DropDownButton@CATEGORIES_DROPDOWN:
 							X: 60
 							Y: 24
-							Width: PARENT_RIGHT - 60
+							Width: PARENT_WIDTH - 60
 							Height: 25
 							Font: Bold
 						DropDownButton@OWNERS_DROPDOWN:
 							X: 60
 							Y: 48
-							Width: PARENT_RIGHT - 60
+							Width: PARENT_WIDTH - 60
 							Height: 25
 							Font: Bold
 						ScrollPanel@ACTORTEMPLATE_LIST:
 							Y: 72
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM - 50
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT - 50
 							TopBottomSpacing: 4
 							ItemSpacing: 4
 							Children:
 								ScrollItem@ACTORPREVIEW_TEMPLATE:
 									Visible: false
-									Width: PARENT_RIGHT - 35
+									Width: PARENT_WIDTH - 35
 									TooltipContainer: TOOLTIP_CONTAINER
 									TooltipTemplate: SIMPLE_TOOLTIP
 									IgnoreChildMouseOver: true
@@ -516,19 +522,19 @@ Container@EDITOR_WORLD_ROOT:
 											Visible: true
 		Container@HISTORY_WIDGETS:
 			Logic: HistoryLogLogic
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 318
 			Width: 290
-			Height: WINDOW_BOTTOM - 410
+			Height: WINDOW_HEIGHT - 410
 			ClickThrough: false
 			Children:
 				Container@HISTORY_BG:
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Children:
 						ScrollPanel@HISTORY_LIST:
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							CollapseHiddenChildren: True
 							TopBottomSpacing: 4
 							ItemSpacing: 4
@@ -536,7 +542,7 @@ Container@EDITOR_WORLD_ROOT:
 								ScrollItem@HISTORY_TEMPLATE:
 									X: 4
 									Visible: false
-									Width: PARENT_RIGHT - 31
+									Width: PARENT_WIDTH - 31
 									Height: 25
 									IgnoreChildMouseOver: true
 									TextColor: ffffff
@@ -544,42 +550,459 @@ Container@EDITOR_WORLD_ROOT:
 									Children:
 										Label@TITLE:
 											X: 5
-											Width: PARENT_RIGHT
+											Width: PARENT_WIDTH
 											Height: 25
 											Align: Left
+		Container@SELECT_WIDGETS:
+			X: WINDOW_WIDTH - 295
+			Y: 318
+			Width: 290
+			Height: WINDOW_HEIGHT - 410
+			Visible: false
+			Children:
+				Background@AREA_EDIT_PANEL:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Background: scrollpanel-bg
+					Children:
+						Label@AREA_EDIT_TITLE:
+							Y: 16
+							Width: PARENT_WIDTH
+							Height: 24
+							Align: Center
+							Font: Bold
+							Text: label-area-selection
+						Label@AREA_FILTERS_LABEL:
+							X: 7
+							Y: 45
+							Width: 150
+							Height: 25
+							Font: Bold
+							Align: Left
+							Text: label-selection-filters
+						Checkbox@COPY_FILTER_TERRAIN_CHECKBOX:
+							X: 7
+							Y: 70
+							Width: PARENT_WIDTH - 29
+							Height: 20
+							Text: label-filter-terrain
+						Checkbox@COPY_FILTER_RESOURCES_CHECKBOX:
+							X: 7
+							Y: 95
+							Width: PARENT_WIDTH - 29
+							Height: 20
+							Text: label-filter-resources
+						Checkbox@COPY_FILTER_ACTORS_CHECKBOX:
+							X: 7
+							Y: 120
+							Width: PARENT_WIDTH - 29
+							Height: 20
+							Text: label-filter-actors
+						Label@AREA_INFO_TITLE:
+							Y: 139
+							Width: PARENT_WIDTH
+							Height: 24
+							Align: Center
+							Font: Bold
+							Text: label-area-info
+						Label@DIAGONAL_LABEL:
+							X: 7
+							Y: 171
+							Width: 120
+							Height: 20
+							Font: Bold
+							Align: Left
+							Text: label-selected-area-diagonal
+						Label@RESOURCE_LABEL:
+							X: 7
+							Y: 193
+							Width: 120
+							Height: 25
+							Font: Bold
+							Align: Left
+							Text: label-selected-area-resources
+						Label@DIAGONAL_COUNTER_LABEL:
+							X: 140
+							Y: 170
+							Width: 55
+							Height: 22
+							Align: Left
+						Label@RESOURCES_COUNTER_LABEL:
+							X: 140
+							Y: 195
+							Width: 55
+							Height: 22
+							Align: Left
+						Button@SELECTION_DELETE_BUTTON:
+							X: 7
+							Y: 222
+							Width: 75
+							Height: 25
+							Text: button-delete-area.label
+							Font: Bold
+							Key: EditorDeleteSelection
+							TooltipTemplate: BUTTON_TOOLTIP
+							TooltipText: button-delete-area.tooltip
+							TooltipContainer: TOOLTIP_CONTAINER
+						Button@SELECTION_CANCEL_BUTTON:
+							X: 208
+							Y: 222
+							Width: 75
+							Height: 25
+							Text: button-cancel
+							Font: Bold
+				Background@ACTOR_EDIT_PANEL:
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
+					Background: scrollpanel-bg
+					Children:
+						Label@ACTOR_TYPE_LABEL:
+							Y: 6
+							Width: PARENT_WIDTH
+							Height: 24
+							Align: Center
+							Font: Bold
+						Label@ACTOR_ID_LABEL:
+							Y: 35
+							Width: 55
+							Height: 25
+							Text: label-actor-edit-panel-id
+							Align: Right
+						TextField@ACTOR_ID:
+							X: 69
+							Y: 35
+							Width: 213
+							Height: 25
+						Label@ACTOR_ID_ERROR_LABEL:
+							X: 69
+							Y: 35
+							Width: 213
+							Height: 25
+							Font: TinyBold
+							TextColor: FF0000
+						Container@ACTOR_INIT_CONTAINER:
+							Y: 63
+							Width: PARENT_WIDTH
+							Children:
+								Container@CHECKBOX_OPTION_TEMPLATE:
+									Width: PARENT_WIDTH
+									Height: 22
+									Children:
+										Checkbox@OPTION:
+											X: 60
+											Y: 1
+											Width: PARENT_WIDTH - 100
+											Height: 20
+								Container@SLIDER_OPTION_TEMPLATE:
+									Width: PARENT_WIDTH
+									Height: 22
+									Children:
+										Label@LABEL:
+											Y: 1
+											Width: 55
+											Height: 16
+											Align: Right
+										Slider@OPTION:
+											X: 60
+											Y: 1
+											Width: 170
+											Height: 20
+										TextField@VALUE:
+											X: 232
+											Y: 1
+											Width: 50
+											Height: 20
+											Type: Integer
+								Container@DROPDOWN_OPTION_TEMPLATE:
+									Width: PARENT_WIDTH
+									Height: 27
+									Children:
+										Label@LABEL:
+											Y: 2
+											Width: 55
+											Height: 24
+											Align: Right
+										DropDownButton@OPTION:
+											X: 69
+											Y: 1
+											Width: 213
+											Height: 25
+											Font: Bold
+						Container@BUTTON_CONTAINER:
+							Y: 70
+							Children:
+								Button@DELETE_BUTTON:
+									X: 7
+									Width: 75
+									Height: 25
+									Text: button-delete-actor.label
+									Font: Bold
+									Key: EditorDeleteSelection
+									TooltipTemplate: BUTTON_TOOLTIP
+									TooltipText: button-delete-actor.tooltip
+									TooltipContainer: TOOLTIP_CONTAINER
+								Button@CANCEL_BUTTON:
+									X: 127
+									Width: 75
+									Height: 25
+									Text: button-cancel
+									Font: Bold
+								Button@OK_BUTTON:
+									X: 208
+									Width: 75
+									Height: 25
+									Text: button-container-ok
+									Font: Bold
+		Container@TOOLS_WIDGETS:
+			X: WINDOW_WIDTH - 295
+			Y: 318
+			Width: 290
+			Height: WINDOW_HEIGHT - 410
+			Visible: false
+			Logic: MapToolsLogic
+			Children:
+				Background@TOOLS_EDIT_PANEL:
+					Width: PARENT_WIDTH
+					Height: 25
+					Background: panel-black
+					Children:
+						Label@TOOLS_LABEL:
+							Y: 1
+							Width: 55
+							Height: 25
+							Text: label-tool-bg-category
+							Align: Right
+							Font: TinyBold
+						DropDownButton@TOOLS_DROPDOWN:
+							X: 60
+							Width: PARENT_WIDTH - 60
+							Height: 25
+							Font: Bold
+				Background@MARKER_TOOL_PANEL:
+					Y: 25
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT - 25
+					Background: scrollpanel-bg
+					Logic: MapMarkerTilesLogic
+					Children:
+						ScrollPanel@TILE_COLOR_PANEL:
+							X: 6
+							Y: 6
+							Width: PARENT_WIDTH - 19
+							Height: 31
+							TopBottomSpacing: 1
+							ItemSpacing: 1
+							ScrollBar: Hidden
+							ScrollbarWidth: 0
+							ContentHeight: 31
+							Children:
+								ScrollItem@TILE_COLOR_TEMPLATE:
+									Visible: false
+									Height: 29
+									Width: 29
+									IgnoreChildMouseOver: true
+									Children:
+										ColorBlock@TILE_PREVIEW:
+											X: 2
+											Y: 2
+											Width: 26
+											Height: 26
+								ScrollItem@TILE_ICON_TEMPLATE:
+									Visible: false
+									Height: 29
+									Width: 29
+									IgnoreChildMouseOver: true
+									Children:
+										Image@TILE_ERASE:
+											X: 6
+											Y: 6
+											Width: 26
+											Height: 26
+											ImageCollection: editor
+											ImageName: erase
+						Button@CLEAR_CURRENT_BUTTON:
+							X: 6
+							Y: 42
+							Width: 100
+							Height: 25
+							Text: button-marker-tiles-clear-current
+							Font: Bold
+						Button@CLEAR_ALL_BUTTON:
+							X: 111
+							Y: 42
+							Width: 75
+							Height: 25
+							Text: button-marker-tiles-clear-all
+							Font: Bold
+						Label@ALPHA_LABEL:
+							X: 6
+							Y: 72
+							Width: 265
+							Height: 25
+							Align: Left
+							Text: label-marker-alpha
+						Slider@ALPHA_SLIDER:
+							X: 130
+							Y: 72
+							Width: 128
+							Height: 25
+						Label@ALPHA_VALUE:
+							X: 260
+							Y: 72
+							Width: 30
+							Height: 25
+							Align: Left
+						Label@MODE_LABEL:
+							X: 6
+							Y: 102
+							Width: 260
+							Height: 25
+							Align: Left
+							Text: label-marker-mirror-mode
+						DropDownButton@MODE_DROPDOWN:
+							X: 129
+							Y: 102
+							Width: 157
+							Height: 25
+						Label@NUM_SIDES_LABEL:
+							X: 6
+							Y: 132
+							Width: 256
+							Height: 25
+							Align: Left
+							Text: label-marker-layer-num-sides
+						Slider@ROTATE_NUM_SIDES_SLIDER:
+							X: 130
+							Y: 132
+							Width: 128
+							Height: 25
+							Visible: false
+						Label@ROTATE_NUM_SIDES_VALUE:
+							X: 260
+							Y: 132
+							Width: 30
+							Height: 25
+							Align: Left
+							Visible: false
+						DropDownButton@FLIP_NUM_SIDES_DROPDOWN:
+							X: 129
+							Y: 132
+							Width: 157
+							Height: 25
+						Label@AXIS_ANGLE_LABEL:
+							X: 6
+							Y: 162
+							Width: 256
+							Height: 25
+							Align: Left
+							Text: label-marker-axis-angle
+							Visible: false
+						Slider@AXIS_ANGLE_SLIDER:
+							X: 130
+							Y: 162
+							Width: 128
+							Height: 25
+							Visible: false
+						Label@AXIS_ANGLE_VALUE:
+							X: 260
+							Y: 162
+							Width: 30
+							Height: 25
+							Align: Left
+							Visible: false
 		Container@MAP_EDITOR_TAB_CONTAINER:
 			Logic: MapEditorTabsLogic
-			X: WINDOW_RIGHT - 295
+			X: WINDOW_WIDTH - 295
 			Y: 294
 			Width: 290
 			Height: 25
 			ClickThrough: false
 			Children:
+				Button@SELECT_TAB:
+					Width: 49
+					Height: 25
+					Key: EditorSelectTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-select-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 20
+							Y: 5
+							ImageCollection: editor
+							ImageName: select
 				Button@TILES_TAB:
-					Width: 71
+					X: 49
+					Width: 49
 					Height: 25
-					Text: Tiles
-					Font: Bold
+					Key: EditorTilesTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-tiles-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 17
+							Y: 5
+							ImageCollection: editor
+							ImageName: tiles
 				Button@OVERLAYS_TAB:
-					X: 70
-					Width: 80
+					X: 98
+					Width: 48
 					Height: 25
-					Text: Overlays
-					Font: Bold
+					Key: EditorOverlaysTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-overlays-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 17
+							Y: 5
+							ImageCollection: editor
+							ImageName: overlays
 				Button@ACTORS_TAB:
-					X: 149
-					Width: 71
+					X: 146
+					Width: 48
 					Height: 25
-					Text: Actors
-					Font: Bold
+					Key: EditorActorsTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-actors-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 16
+							Y: 5
+							ImageCollection: editor
+							ImageName: actors
+				Button@TOOLS_TAB:
+					X: 194
+					Width: 48
+					Height: 25
+					Key: EditorToolsTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-tools-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 16
+							Y: 5
+							ImageCollection: editor
+							ImageName: tools
 				Button@HISTORY_TAB:
-					X: 219
-					Width: 71
+					X: 241
+					Width: 48
 					Height: 25
-					Text: History
-					Font: Bold
+					Key: EditorHistoryTab
+					TooltipTemplate: BUTTON_TOOLTIP
+					TooltipText: button-map-editor-tab-container-history-tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					Children:
+						Image@ICON:
+							X: 16
+							Y: 5
+							ImageCollection: editor
+							ImageName: history
 		Button@UNDO_BUTTON:
-			X: WINDOW_RIGHT - 910
+			X: WINDOW_WIDTH - 910
 			Y: 5
 			Height: 25
 			Width: 100
@@ -590,7 +1013,7 @@ Container@EDITOR_WORLD_ROOT:
 			TooltipText: Undo last step
 			TooltipContainer: TOOLTIP_CONTAINER
 		Button@REDO_BUTTON:
-			X: WINDOW_RIGHT - 800
+			X: WINDOW_WIDTH - 800
 			Y: 5
 			Height: 25
 			Width: 100
@@ -600,34 +1023,35 @@ Container@EDITOR_WORLD_ROOT:
 			TooltipTemplate: BUTTON_TOOLTIP
 			TooltipText: Redo last step
 			TooltipContainer: TOOLTIP_CONTAINER
-		Button@GRID_BUTTON:
-			X: WINDOW_RIGHT - 690
+		DropDownButton@OVERLAY_BUTTON:
+			X: WINDOW_WIDTH - 690
 			Y: 5
 			Width: 100
 			Height: 25
-			Text: Grid
+			Text: Overlays
 			Font: Bold
-			Key: f1
-			TooltipTemplate: BUTTON_TOOLTIP
-			TooltipText: Toggle the terrain grid
-			TooltipContainer: TOOLTIP_CONTAINER
-		Button@COPYPASTE_BUTTON:
-			X: WINDOW_RIGHT - 580
+		Button@COPY_BUTTON:
+			X: WINDOW_WIDTH - 580
 			Y: 5
 			Width: 96
 			Height: 25
-			Text: Copy/Paste
-			Key: c ctrl
-			TooltipTemplate: BUTTON_TOOLTIP
-			TooltipText: Copy
-			TooltipContainer: TOOLTIP_CONTAINER
-		DropDownButton@COPYFILTER_BUTTON:
-			X: WINDOW_RIGHT - 475
-			Y: 5
-			Width: 140
-			Height: 25
-			Text: Copy Filters
+			Text: Copy
 			Font: Bold
+			Key: EditorCopy
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Copy the selected area
+			TooltipContainer: TOOLTIP_CONTAINER
+		Button@PASTE_BUTTON:
+			X: WINDOW_WIDTH - 475
+			Y: 5
+			Width: 96
+			Height: 25
+			Text: Paste
+			Font: Bold
+			Key: EditorPaste
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Paste the copied area
+			TooltipContainer: TOOLTIP_CONTAINER
 		Label@COORDINATE_LABEL:
 			X: 10
 			Width: 50
@@ -649,7 +1073,7 @@ ScrollPanel@CATEGORY_FILTER_PANEL:
 	ItemSpacing: 5
 	Children:
 		Container@SELECT_CATEGORIES_BUTTONS:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Height: 25
 			Children:
 				Button@SELECT_ALL:
@@ -666,7 +1090,20 @@ ScrollPanel@CATEGORY_FILTER_PANEL:
 					Text: None
 		Checkbox@CATEGORY_TEMPLATE:
 			X: 5
-			Width: PARENT_RIGHT - 29
+			Width: PARENT_WIDTH - 29
+			Height: 20
+			Visible: false
+
+ScrollPanel@OVERLAY_PANEL:
+	Width: 140
+	Height: 80
+	ItemSpacing: 5
+	TopBottomSpacing: 0
+	Children:
+		Checkbox@CATEGORY_TEMPLATE:
+			X: 5
+			Y: 5
+			Width: PARENT_WIDTH - 29
 			Height: 20
 			Visible: false
 
@@ -677,6 +1114,6 @@ ScrollPanel@COPY_FILTER_PANEL:
 		Checkbox@CATEGORY_TEMPLATE:
 			X: 5
 			Y: 5
-			Width: PARENT_RIGHT - 29
+			Width: PARENT_WIDTH - 29
 			Height: 20
 			Visible: false

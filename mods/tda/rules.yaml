@@ -167,61 +167,44 @@
 	Faction@gdi:
 		Name: GDI
 		InternalName: gdi
-		Description: Global Defense Initiative\nThe GDI is an international military branch of the United Nations tasked\nwith keeping world peace. Commanding the combined forces of the world's\nmost powerful nations, they possess an unmatched arsenal of high-tech weaponry.
+		Description: tda-desc-baseworld-faction-gdi
 	Faction@nod:
 		Name: Nod (GW)
 		InternalName: nod
-		Description: Brotherhood of Nod |Guerrilla Warfare|\n-Doctrine: stealth technology and guerilla tactics.\n-Special: Stealth Tank, SpecOps, Stealth Harverster, Vehicle Airdrop.\n\n-Background: The Brotherhood is a terrorist group centered around their leader Kane\nand the Unknown substance Tiberium.
+		Description: tda-desc-baseworld-faction-nod
 	Faction@nodda:
 		Name: Nod (DA)
 		InternalName: nodda
-		Description: Brotherhood of Nod |Direct Assault|\n-Doctrine: heavy weapons and blitzkrieg tactics.\n-Special: Heavy Tank, Demo Truck, Artilery Strike.\n\n-Background: The Brotherhood is a terrorist group centered around their leader Kane\nand the Unknown substance Tiberium.
-	ResourceType@green-tib:
-		ResourceType: 1
-		Palette: greentiberium
-		TerrainType: Tiberium
-		Sequences: ti1,ti2,ti3,ti4,ti5,ti6,ti7,ti8,ti9,ti10,ti11,ti12
-		MaxDensity: 12
-		ValuePerUnit: 70
-		Name: Tiberium
-		AllowedTerrainTypes: Clear
-		AllowUnderActors: true
-		Type: Tiberium
-	ResourceType@blue-tib:
-		ResourceType: 2
-		Palette: bluetiberium
-		TerrainType: BlueTiberium
-		Sequences: bti1,bti2,bti3,bti4,bti5,bti6,bti7,bti8,bti9,bti10,bti11,bti12
-		MaxDensity: 12
-		ValuePerUnit: 140
-		Name: Blue Tiberium
-		AllowedTerrainTypes: Clear
-		AllowUnderActors: true
-		Type: BlueTiberium
-	ResourceType@red-tib:
-		ResourceType: 3
-		Palette: redtiberium
-		TerrainType: RedTiberium
-		Sequences: bti1,bti2,bti3,bti4,bti5,bti6,bti7,bti8,bti9,bti10,bti11,bti12
-		MaxDensity: 12
-		ValuePerUnit: 280
-		Name: Red Tiberium
-		AllowedTerrainTypes: Clear
-		AllowUnderActors: true
-		Type: RedTiberium
+		Description: tda-desc-baseworld-faction-nodda
 	ResourceRenderer:
-		RenderTypes: Tiberium, BlueTiberium, RedTiberium
+		ResourceTypes:
+			Tiberium:
+				Sequences: ti1, ti2, ti3, ti4, ti5, ti6, ti7, ti8, ti9, ti10, ti11, ti12
+				Palette: greentiberium
+				Name: resource-tiberium
+			BlueTiberium:
+				Sequences: bti1, bti2, bti3, bti4, bti5, bti6, bti7, bti8, bti9, bti10, bti11, bti12
+				Palette: bluetiberium
+				Name: resource-blue-tiberium
+			RedTiberium:
+				Sequences: bti1, bti2, bti3, bti4, bti5, bti6, bti7, bti8, bti9, bti10, bti11, bti12
+				Palette: redtiberium
+				Name: resource-red-tiberium
 	# ----TDA ADDITIONS--- #
-	BuildableTerrainLayer:
-		Palette: terrain
-	GlobalLightingPaletteEffect:
+	TintPostProcessEffect:
 		Red: 1.000
 		Green: 1.000
 		Blue: 1.000
 		Ambient: 1.000
+	ControlGroups:
 
 World:
 	Inherits: ^BaseWorld
+	BuildableTerrainLayer:
+		Palette: terrain
+	ColorPickerManager:
+		PreviewActor: fact.colorpicker
+		PresetColors: f70606, ff7a22, f8d3b3, f8e947, b6f706, f335a0, a64d6c, ce08f9, f5b2db, 12b572, 380135, 1d06f7, 328dff, 78dbf8, cef6b1, 000000
 	ChatCommands:
 	DevCommands:
 	DebugVisualizationCommands:
@@ -233,7 +216,6 @@ World:
 		Bridges: bridge1, bridge2, bridge3, bridge4, br1, br2, br3, sbridge1, sbridge2, sbridge3, sbridge4
 	ProductionQueueFromSelection:
 		ProductionTabsWidget: PRODUCTION_TABS
-	DomainIndex:
 	SmudgeLayer@SCORCH:
 		Type: Scorch
 		Sequence: scorches
@@ -247,6 +229,23 @@ World:
 		SmokeImage: smoke_m
 		SmokeSequences: idle
 	ResourceLayer:
+		RecalculateResourceDensity: true
+		ResourceTypes:
+			Tiberium:
+				ResourceIndex: 1
+				TerrainType: Tiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
+			BlueTiberium:
+				ResourceIndex: 2
+				TerrainType: BlueTiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
+			RedTiberium:
+				ResourceIndex: 3
+				TerrainType: RedTiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
 	ResourceClaimLayer:
 	WarheadDebugOverlay:
 	CustomTerrainDebugOverlay:
@@ -262,116 +261,116 @@ World:
 		#ShortGameCheckboxDisplayOrder: 2
 		#TechLevelDropdownDisplayOrder: 2
 		#GameSpeedDropdownDisplayOrder: 3
-	MPStartLocations:
+	MapStartingLocations:
 		SeparateTeamSpawnsCheckboxEnabled: True
 		SeparateTeamSpawnsCheckboxLocked: True
 		SeparateTeamSpawnsCheckboxVisible: False
-	CreateMPPlayers:
-	MPStartUnits@1:
+	CreateMapPlayers:
+	StartingUnits@1:
 		Class: 1
 		ClassName: Sole Survivor
 		Factions: gdi, nod, nodda
 		BaseActor: solesurvivor
-	MPStartUnits@2:
+	StartingUnits@2:
 		Class: 2
 		ClassName: MCV
 		Factions: gdi, nod, nodda
 		BaseActor: mcv
-	MPStartUnits@3:
+	StartingUnits@3:
 		Class: 3
 		ClassName: MCV with soldier
 		Factions: gdi, nod, nodda
 		BaseActor: mcv
 		SupportActors: e1
-	MPStartUnits@4gdi1:
+	StartingUnits@4gdi1:
 		Class: 4
 		ClassName: MCV and scout
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: jeep
-	MPStartUnits@4nod1:
+	StartingUnits@4nod1:
 		Class: 4
 		ClassName: MCV and scout
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: bggy
-	MPStartUnits@5gdi1:
+	StartingUnits@5gdi1:
 		Class: 5
 		ClassName: Light Support
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e3,e3,jeep
-	MPStartUnits@5gdi2:
+	StartingUnits@5gdi2:
 		Class: 5
 		ClassName: Light Support
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e1,e3,apc
-	MPStartUnits@5nod1:
+	StartingUnits@5nod1:
 		Class: 5
 		ClassName: Light Support
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e3,bggy,bike
-	MPStartUnits@5nod2:
+	StartingUnits@5nod2:
 		Class: 5
 		ClassName: Light Support
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e3,e3,e3,bggy
-	MPStartUnits@6nod1:
+	StartingUnits@6nod1:
 		Class: 6
 		ClassName: Heavy Support
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e3,e3,ltnk,ltnk,ftnk
-	MPStartUnits@6nod2:
+	StartingUnits@6nod2:
 		Class: 6
 		ClassName: Heavy Support
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e3,e3,e3,ftnk,ftnk
-	MPStartUnits@6gdi1:
+	StartingUnits@6gdi1:
 		Class: 6
 		ClassName: Heavy Support
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e3,e3,jeep,mtnk,mtnk
-	MPStartUnits@6gdi2:
+	StartingUnits@6gdi2:
 		Class: 6
 		ClassName: Heavy Support
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e2,e2,e2,e3,e3,apc,mtnk
-	MPStartUnits@7nod:
+	StartingUnits@7nod:
 		Class: 7
 		ClassName: Invasion Force!
 		Factions: nod, nodda
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e3,e3,e3,e3,e3,e1,e1,e1,e1,e1,e3,e3,e3,e3,e3,3tnk,3tnk,3tnk,3tnk,3tnk,3tnk,ltnk,ltnk,ltnk,ltnk
-	MPStartUnits@7gdi:
+	StartingUnits@7gdi:
 		Class: 7
 		ClassName: Invasion Force!
 		Factions: gdi
 		BaseActor: mcv
 		SupportActors: e1,e1,e1,e1,e1,e3,e3,e3,e3,e3,e1,e1,e1,e1,e1,e3,e3,e3,e3,e3,mtnk,mtnk,mtnk,mtnk,mtnk,mtnk,mtnk,mtnk,mtnk,mtnk
-	MPStartUnits@specialops:
+	StartingUnits@specialops:
 		Class: specialops
 		ClassName: Special Ops
 		Factions: gdi, nod, nodda
 		BaseActor: flag_starting_units
 		SupportActors: e6,rmbo,e3,medi,specops,e6,rmbo,e3,medi,specops,tran
-	MPStartUnits@Barracksnod:
+	StartingUnits@Barracksnod:
 		Class: barracks
 		ClassName: Only barracks
 		Factions: nod, nodda
 		BaseActor: handsole
-	MPStartUnits@barracksgdi:
+	StartingUnits@barracksgdi:
 		Class: barracks
 		ClassName: Only barracks
 		Factions: gdi
 		BaseActor: pylesole
-	SpawnMPUnits:
+	SpawnStartingUnits:
 		#DropdownDisplayOrder: 0
 	CrateSpawner:
 		#Minimum: 1
@@ -400,15 +399,36 @@ World:
 		Types: TibShimmeringType
 	LuaScript:
 		Scripts: tda|data/environment/daynight.lua
+	PathFinderOverlay:
+	HierarchicalPathFinderOverlay:
 
 EditorWorld:
 	Inherits: ^BaseWorld
 	EditorActorLayer:
 	EditorCursorLayer:
 	EditorResourceLayer:
-	EditorSelectionLayer:
+		RecalculateResourceDensity: true
+		ResourceTypes:
+			Tiberium:
+				ResourceIndex: 1
+				TerrainType: Tiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
+			BlueTiberium:
+				ResourceIndex: 2
+				TerrainType: BlueTiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
+			RedTiberium:
+				ResourceIndex: 3
+				TerrainType: RedTiberium
+				AllowedTerrainTypes: Clear
+				MaxDensity: 12
 	LoadWidgetAtGameStart:
 	EditorActionManager:
+	MarkerLayerOverlay:
+	BuildableTerrainOverlay:
+		AllowedTerrainTypes: Clear, Road
 
 ^BasePlayer:
 	AlwaysVisible:
@@ -430,6 +450,12 @@ Player:
 	PowerManager:
 	AllyRepair:
 	PlayerResources:
+		CashTickUpNotification: CashTickUp
+		CashTickDownNotification: CashTickDown
+		ResourceValues:
+			Tiberium: 70
+			BlueTiberium: 140
+			RedTiberium: 280
 	DeveloperMode:
 		CheckboxDisplayOrder: 8
 	BaseAttackNotifier:
@@ -459,9 +485,11 @@ Player:
 	PlayerRadarTerrain:
 
 ^Palettes:
-	GlobalLightingPaletteEffect:
-		ExcludePalettes: ra2foricamos, flashyeffectra, flashyeffect, effect, effectra, alpha, chrome, lights_Red_Pal, lights_Red_50, lights_Red_05, lights_Blue_Pal, lights_Blue_50, lights_Blue_05, lights_Green_Pal, lights_Green_50, lights_Green_05, lights_Gray_Pal, lights_Gray_50, lights_Gray_05, PlayerColorLights, PlayerColorLights_RA, multicolor_white_icons
-	FlashPaletteEffect:
+	TintPostProcessEffect:
+		# The old GlobalLightingPaletteEffect had ExcludePalettes. The engine's replacement (TintPostProcessEffect) tints the finished screen
+		# and has no such option, so glow, lights, effect and chrome palettes now get the day/night tint too. Old list kept below for reference.
+		# ExcludePalettes: ra2foricamos, flashyeffectra, flashyeffect, effect, effectra, alpha, chrome, lights_Red_Pal, lights_Red_50, lights_Red_05, lights_Blue_Pal, lights_Blue_50, lights_Blue_05, lights_Green_Pal, lights_Green_50, lights_Green_05, lights_Gray_Pal, lights_Gray_50, lights_Gray_05, PlayerColorLights, PlayerColorLights_RA, multicolor_white_icons
+	FlashPostProcessEffect:
 	#LIGHTS PALETTES-------------------------------------------------------------------------------------------------------------------------------------------------
 	#GRAY
 	PaletteFromFile@lights_Gray_Pal:
@@ -733,8 +761,7 @@ Player:
 		BaseName: shipyard
 		BasePalette: shipyard
 		RemapIndex: 176, 178, 180, 182, 184, 186, 189, 191, 177, 179, 181, 183, 185, 187, 188, 190
-	PlayerHighlightPalette:
-	MenuPaletteEffect:
+	MenuPostProcessEffect:
 		MenuEffect: Desaturated
 	CloakPaletteEffect:
 	RotationPaletteEffect:
@@ -821,6 +848,7 @@ TibShimmering:
 	Wanders:
 		WanderMoveRadius: 2
 	AttackFrontal:
+		FacingTolerance: 0
 	Crushable:
 		WarnProbability: 0
 		CrushClasses: TibShimmeringEffect
@@ -891,7 +919,7 @@ TibShimmering:
 CRATEHEAL:
 	Inherits: ^Crate
 	Crate:
-		Lifetime: 60
+		Duration: 1500
 	Tooltip:
 		Name: Healing Crate
 	RenderSprites:
@@ -906,7 +934,7 @@ MINV:
 	RenderSprites:
 		PlayerPalette: playerRA
 		Image: minv
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ATMine
 
 MINP:
@@ -914,14 +942,14 @@ MINP:
 	RenderSprites:
 		PlayerPalette: playerRA
 		Image: minp
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: APMine
 
 CRATEUNIT:
 	#TimeDelay 1 hour = 90000, 30 min = 45000, 10 min=15000, 5 min=is=7500, 2 min = 3000, 1 min = 1500.
 	Inherits: ^Crate
 	Crate:
-		Lifetime: 60
+		Duration: 1500
 	Tooltip:
 		Name: Unit Crate
 	RenderSprites:
@@ -1025,7 +1053,7 @@ CRATEUNIT:
 		ValidFactions: gdi, nod, nodda
 		TimeDelay: 3000
 	#MCV
-	GiveMcvCrateAction:
+	GiveBaseBuilderCrateAction:
 		SelectionShares: 0
 		NoBaseSelectionShares: 120
 		Units: mcv
@@ -1040,7 +1068,7 @@ CRATEUNIT:
 CRATEWOOD:
 	Inherits: ^Crate
 	Crate:
-		Lifetime: 60
+		Duration: 1500
 	Tooltip:
 		Name: Special Crate
 	RenderSprites:
@@ -1069,7 +1097,7 @@ CRATEWOOD:
 CRATE:
 	Inherits: ^Crate
 	Crate:
-		Lifetime: 60
+		Duration: 1500
 	Tooltip:
 		Name: Aid Crate
 	GiveCashCrateAction:
@@ -1283,8 +1311,8 @@ FLAG_STARTING_UNITS:
 		ChargeInterval: 7500
 		SquadSize: 3
 		QuantizedFacings: 8
-		Description: Air Strike
-		LongDesc: Deploy an aerial napalm strike.\nBurns buildings and infantry along a line.
+		Name: Air Strike
+		Description: tda-desc-flag-starting-units-airstrikepower
 		EndChargeSpeechNotification: AirstrikeReady
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
@@ -1319,7 +1347,6 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Capturable@Building:
 		Types: Building
-		ValidRelationships: Enemy, Neutral
 		CancelActivity: False
 	CapturableProgressBlink:
 		Interval: 10
@@ -1330,7 +1357,6 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Capturable@Transport:
 		Types: Transport
-		ValidRelationships: Enemy, Neutral
 		CancelActivity: False
 	CapturableProgressBlink:
 		Interval: 10
@@ -1341,7 +1367,6 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Capturable@Husk:
 		Types: Husk
-		ValidRelationships: Enemy, Neutral, Ally
 		CancelActivity: False
 	CapturableProgressBlink:
 		Interval: 10
@@ -1352,6 +1377,7 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Captures@Building:
 		CaptureTypes: Building
+		ValidRelationships: Enemy, Neutral
 		PlayerExperience: 50
 		CaptureDelay: 100
 		ConsumedByCapture: True
@@ -1363,6 +1389,7 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Captures@Transport:
 		CaptureTypes: Transport
+		ValidRelationships: Enemy, Neutral
 		PlayerExperience: 50
 		CaptureDelay: 1
 		ConsumedByCapture: True
@@ -1374,6 +1401,7 @@ FLAG_STARTING_UNITS:
 	Inherits: ^CaptureManager
 	Captures@Husk:
 		CaptureTypes: Husk
+		ValidRelationships: Enemy, Neutral, Ally
 		PlayerExperience: 50
 		CaptureDelay: 1
 		ConsumedByCapture: True
@@ -1753,6 +1781,8 @@ FLAG_STARTING_UNITS:
 		CloakSound: trans1.aud
 		UncloakSound: trans1.aud
 		RequiresCondition: cloak-crate-collected && !cloak-force-disabled
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	ExternalCondition@CLOAK:
 		Condition: cloak-crate-collected
 	GrantConditionOnDamageState@UNCLOAK:
@@ -1786,7 +1816,7 @@ FLAG_STARTING_UNITS:
 		TurnSpeed: 20
 		RequiresCondition: !notmobile
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	Targetable:
 		TargetTypes: Ground, Vehicle, Repair
 	Repairable:
@@ -1797,7 +1827,7 @@ FLAG_STARTING_UNITS:
 	ActorLostNotification:
 	WithDamageOverlay:
 	WithFacingSpriteBody:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	Tooltip:
@@ -1939,7 +1969,7 @@ FLAG_STARTING_UNITS:
 		TargetTypes: Air
 		RequiresCondition: airborne
 	Selectable:
-		Bounds: 24,25
+		Bounds: 1024, 1066
 	Aircraft:
 		AirborneCondition: airborne
 		CruisingCondition: cruising
@@ -1949,7 +1979,7 @@ FLAG_STARTING_UNITS:
 		TakeOffOnCreation: False
 		CanSlide: True
 	ActorLostNotification:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	Tooltip:
@@ -1994,7 +2024,7 @@ FLAG_STARTING_UNITS:
 	Mobile:
 		Locomotor: foot
 	Selectable:
-		Bounds: 12,17,0,-6
+		Bounds: 512, 725, 0, -256
 	Targetable:
 		TargetTypes: Ground, Infantry, Disguise
 	QuantizeFacingsFromSequence:
@@ -2135,6 +2165,7 @@ FLAG_STARTING_UNITS:
 	Armament:
 		Weapon: Pistol
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 
@@ -2161,7 +2192,7 @@ FLAG_STARTING_UNITS:
 		Speed: 113
 		Voice: Move
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	Targetable:
 		TargetTypes: Ground, Creep
 	RenderSprites:
@@ -2178,6 +2209,7 @@ FLAG_STARTING_UNITS:
 		Voice: Attack
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	DeathSounds:
 	Voiced:
 		VoiceSet: DinoVoice
@@ -2200,7 +2232,7 @@ FLAG_STARTING_UNITS:
 	HiddenUnderFog:
 	ActorLostNotification:
 	WithDamageOverlay:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeShip
 		EmptyWeapon: UnitExplodeShip
 	Tooltip:
@@ -2246,7 +2278,7 @@ FLAG_STARTING_UNITS:
 		DamagedSounds: xplos.aud
 		DestroyedSounds: crumble.aud
 	WithSpriteBody:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: UnitExplodeSmall
 	CaptureNotification:
@@ -2260,6 +2292,7 @@ FLAG_STARTING_UNITS:
 		Types: Building, Player
 	MapEditorData:
 		Categories: Building
+	CommandBarBlacklist:
 	#GrantCondition@UnitType:
 	#	Condition: Building
 	WithDeathAnimation:
@@ -2294,7 +2327,7 @@ FLAG_STARTING_UNITS:
 		AreaTypes: building
 	SpawnActorsOnSell:
 		ActorTypes: e6,e1,e1,e1
-	EngineerRepairable:
+	InstantlyRepairable:
 	Sellable:
 		SellSounds: cashturn.aud
 		RequiresCondition: !build-incomplete || !being-demolished
@@ -2327,7 +2360,7 @@ FLAG_STARTING_UNITS:
 			TopLeft: -512, 598
 			BottomRight: 512, 1110
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 	Targetable:
 		TargetTypes: Ground, Water, Structure, C4, DetonateAttack
 	Building:
@@ -2363,7 +2396,7 @@ FLAG_STARTING_UNITS:
 		DeathSequence: damaged-idle
 		FallbackSequence: damaged-idle
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 10c0
 	RenderDetectionCircle:
 	ProductionFromMapEdge:
@@ -2395,7 +2428,7 @@ FLAG_STARTING_UNITS:
 		AreaTypes: building
 		Adjacent: 14
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	#GrantCondition@UnitType:
 	#	Condition: Defense
 
@@ -2440,7 +2473,7 @@ FLAG_STARTING_UNITS:
 		AreaTypes: building
 		Adjacent: 14
 	Interactable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	#GrantCondition@UnitType:
 	#	Condition: Wall
 
@@ -2508,7 +2541,7 @@ FLAG_STARTING_UNITS:
 		DamagedSounds: xplos.aud
 		DestroyedSounds: crumble.aud
 	WithSpriteBody:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: UnitExplodeSmall
 	CaptureNotification:
@@ -2557,7 +2590,7 @@ FLAG_STARTING_UNITS:
 	Inherits@Capturable: ^CapturableBuilding
 	CaptureNotification:
 		Notification: CivilianBuildingCaptured
-	EngineerRepairable:
+	InstantlyRepairable:
 	RevealsShroud:
 		Range: 3c0
 	Tooltip:
@@ -2753,9 +2786,9 @@ FLAG_STARTING_UNITS:
 	Tooltip:
 		GenericName: Destroyed Vehicle
 	WithColoredOverlay@IDISABLE:
-		Palette: disabled
+		Color: 000000B4
 	ScriptTriggers:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	WithIdleOverlay@Burns:
@@ -2817,7 +2850,7 @@ FLAG_STARTING_UNITS:
 	BodyOrientation:
 		QuantizedFacings: 1
 	Interactable:
-		Bounds: 96,48
+		Bounds: 4096, 2048
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -2864,7 +2897,7 @@ FLAG_STARTING_UNITS:
 	Inherits: ^SpriteActor
 	Inherits@handicaps: ^PlayerHandicaps
 	Interactable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	WithSpriteBody:
 	HiddenUnderFog:
 	Mine:
@@ -2880,9 +2913,9 @@ FLAG_STARTING_UNITS:
 	Cloak:
 		CloakSound:
 		UncloakSound:
-		Palette:
-		CloakTypes: Mine
+		DetectionTypes: Mine
 		InitialDelay: 0
+		CloakStyle: None
 	Tooltip:
 		Name: Mine
 	Targetable:
@@ -2899,7 +2932,7 @@ FLAG_STARTING_UNITS:
 ^DisableOnLowPower:
 	WithColoredOverlay@IDISABLE:
 		RequiresCondition: disabled
-		Palette: disabled
+		Color: 000000B4
 	GrantConditionOnPowerState@LOWPOWER:
 		Condition: lowpower
 		ValidPowerStates: Low, Critical
@@ -2930,7 +2963,7 @@ FLAG_STARTING_UNITS:
 ^DisabledByPowerOutage:
 	WithColoredOverlay@IDISABLE:
 		RequiresCondition: disabled
-		Palette: disabled
+		Color: 000000B4
 	GrantCondition@IDISABLE:
 		RequiresCondition: power-outage
 		Condition: disabled
@@ -2939,6 +2972,7 @@ FLAG_STARTING_UNITS:
 	InfiltrateForPowerOutage:
 		Duration: 500
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Power:
 		RequiresCondition: !disabled
 	#Special Tags
@@ -3074,7 +3108,7 @@ SBRIDGE1:
 		Actor: bridgehut.small
 		SpawnOffset: 1,1
 	Interactable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 
 SBRIDGE2:
 	Inherits: ^Bridge
@@ -3092,7 +3126,7 @@ SBRIDGE2:
 		Actor: bridgehut.small
 		SpawnOffset: 1,1
 	Interactable:
-		Bounds: 48,72
+		Bounds: 2048, 3072
 
 SBRIDGE3:
 	Inherits: ^Bridge
@@ -3180,7 +3214,7 @@ UPGRADE_ADV_NUKE:
 	Buildable:
 		Queue: PowerPlantUpgrade.Nod, PowerPlantUpgrade.Nodda, PowerPlantUpgrade.GDI
 		Prerequisites: anyhq
-		Description: Type: Upgeade\nSubject: Power\nDescription: Upgrade this power plant  to advance power plant\nNote: Chance for fail-safe failure 10%
+		Description: tda-desc-upgrade-adv-nuke
 	Valued:
 		Cost: 500
 	RenderSprites:
@@ -3217,7 +3251,7 @@ RESEARCH_ADV_NUKE:
 	Buildable:
 		Queue: Research.Nod, Research.Nodda, Research.GDI
 		Prerequisites: anyhq, ~disabled
-		Description: Type:Research\nSubject:Power\nDescription: Allows the construction of advance power plants
+		Description: tda-desc-research-adv-nuke
 	Valued:
 		Cost: 500
 	RenderSprites:
@@ -3237,7 +3271,7 @@ RESEARCH_STL_HARV:
 	Buildable:
 		Queue: Research.Nod
 		Prerequisites: anyhq, !HarvesterTruce
-		Description: Type: Research.\nSubject: Stealth\nDescription: Allows the construction of stealth harversters\n Stealth harversters carry less tiberium
+		Description: tda-desc-research-stl-harv
 	Valued:
 		Cost: 3000
 	RenderSprites:
@@ -3257,7 +3291,7 @@ RESEARCH_ARM_HARV:
 	Buildable:
 		Queue: Research.GDI
 		Prerequisites: anyhq, !HarvesterTruce
-		Description: Type: Research.\nSubject: Armor\nDescription: A reactive armor powered by tiberium\nThat Allows the construction of heavy harversters\n Armored harversters move slower
+		Description: tda-desc-research-arm-harv
 	Valued:
 		Cost: 2000
 	RenderSprites:
@@ -3277,7 +3311,7 @@ RESEARCH_HUMVEE_TOW:
 	Buildable:
 		Queue: Research.GDI
 		Prerequisites: anyhq
-		Description: Type: Upgrade.\nSubject: Weapon System\nDescription: Equips humvees with tow missile system\nThat Allows humvees to fire missiles against tanks and vehicles
+		Description: tda-desc-research-humvee-tow
 	Valued:
 		Cost: 500
 	RenderSprites:
@@ -3297,7 +3331,7 @@ RESEARCH_BIO_NOD:
 	Buildable:
 		Queue: Research.Nod, Research.Nodda
 		Prerequisites: anyhq
-		Description: Type: Doctrine.\nSubject: Weapons\nDescription: Select this doctrine to authorize the use of\nChem Tanks, Chem troopers, Chem Tower .\n\nWARNING Chem Tower upgrade will only work with "Direct Assault" doctrine.
+		Description: tda-desc-research-bio-nod
 	Valued:
 		Cost: 2000
 	RenderSprites:
@@ -3442,7 +3476,7 @@ FACT:
 	Targetable:
 		TargetTypes: Ground, C4, Structure, DetonateAttack, AItagCONS
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 	BaseProvider:
 		Range: 14c0
 
@@ -3514,6 +3548,9 @@ NUKE:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^2x2Shape
 	Inherits@POWER_OUTAGE: ^DisabledByPowerOutage
+	Tooltip:
+		# Template only. The real actors (NUKE_NOD, NUKE_GDI) set their own tooltip names.
+		Name: Nuclear Power Plant
 	ProvidesPrerequisite:
 		Prerequisite: anypower
 	Building:
@@ -3528,26 +3565,26 @@ NUKE:
 	ScalePowerWithHealth:
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagPP
-	Explodes@Faulty:
+	FireWarheadsOnDeath@Faulty:
 		LoadedChance: 100
 		Chance: 5
 		Type: CenterPosition
 		Weapon: FaultyFailSafe
 		EmptyWeapon: UnitExplodeSmall
 		RequiresCondition: !PowerPlantUpgrade.proximity
-	Explodes@NormalAlways:
+	FireWarheadsOnDeath@NormalAlways:
 		Chance: 100
 		Type: Footprint
 		Weapon: UnitExplodeSmall
 		RequiresCondition: !PowerPlantUpgrade.proximity
-	Explodes@FaultyUP:
+	FireWarheadsOnDeath@FaultyUP:
 		LoadedChance: 100
 		Chance: 10
 		Type: CenterPosition
 		Weapon: FaultyFailSafe
 		EmptyWeapon: UnitExplodeSmall
 		RequiresCondition: PowerPlantUpgrade.proximity
-	Explodes@NormalAlwaysUP:
+	FireWarheadsOnDeath@NormalAlwaysUP:
 		Chance: 100
 		Type: Footprint
 		Weapon: UnitExplodeSmall
@@ -3556,7 +3593,7 @@ NUKE:
 		VoiceSet: Buildings
 		Volume: 2
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 		Voice: PowerPlant
 	Production:
 		Produces: PowerPlantUpgrade.Nod, PowerPlantUpgrade.Nodda, PowerPlantUpgrade.GDI
@@ -3660,6 +3697,9 @@ NUK2:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^2x2Shape
 	Inherits@POWER_OUTAGE: ^DisabledByPowerOutage
+	Tooltip:
+		# Template only. The real actors (NUK2_NOD, NUK2_GDI) set their own tooltip names.
+		Name: Advanced Nuclear Power Plant
 	ProvidesPrerequisite:
 		Prerequisite: anypower
 	Building:
@@ -3675,18 +3715,18 @@ NUK2:
 	ScalePowerWithHealth:
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagPP
-	Explodes@Faulty:
+	FireWarheadsOnDeath@Faulty:
 		LoadedChance: 100
 		Chance: 10
 		Type: CenterPosition
 		Weapon: FaultyFailSafe
 		EmptyWeapon: UnitExplodeSmall
-	Explodes@NormalAlways:
+	FireWarheadsOnDeath@NormalAlways:
 		Chance: 100
 		Type: Footprint
 		Weapon: UnitExplodeSmall
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 	#too mutch sounds blocking other sounds. i need ambient sounds with range
 	#	AmbientSound:
 	#		SoundFiles: power2.aud
@@ -3712,7 +3752,7 @@ NUKE_NOD:
 		BuildPaletteOrder: 10
 		Prerequisites: fact
 		Queue: Building.Nod, Building.Nodda
-		Description: Generates nuclear power.\nChance for fail-safe failure 5%
+		Description: tda-desc-nuke-nod
 		BuildDuration: 150
 
 NUK2_NOD:
@@ -3729,7 +3769,7 @@ NUK2_NOD:
 		BuildPaletteOrder: 15
 		Prerequisites: ~anyhq, ~research_adv_nuke, ~techlevel.medium
 		Queue: Building.Nod, Building.Nodda
-		Description: Provides extra nuclear power\nthan its predecessor model.\nChance for fail-safe failure 10%
+		Description: tda-desc-nuk2-nod
 
 NUKE_GDI:
 	Inherits@powerplant: NUKE
@@ -3753,7 +3793,7 @@ NUKE_GDI:
 		BuildPaletteOrder: 10
 		Prerequisites: fact
 		Queue: Building.GDI
-		Description: Generates nuclear power.\nChance for fail-safe failure 5%
+		Description: tda-desc-nuke-gdi
 		BuildDuration: 150
 
 NUK2_GDI:
@@ -3770,7 +3810,7 @@ NUK2_GDI:
 		BuildPaletteOrder: 15
 		Prerequisites: ~anyhq, ~research_adv_nuke, ~techlevel.medium
 		Queue: Building.GDI
-		Description: Provides extra nuclear power\nthan its predecessor model.\nChance for fail-safe failure 10%
+		Description: tda-desc-nuk2-gdi
 
 PROC:
 	Inherits: ^BaseBuilding
@@ -3796,17 +3836,12 @@ PROC:
 		Range: 6c0
 	WithBuildingBib:
 	Refinery:
-		DockAngle: 448
-		DockOffset: 0,2
-		IsDragRequired: True
-		DragOffset: -554,512,0
-		DragLength: 12
 		TickRate: 15
-	StoresResources:
+	StoresPlayerResources:
 		Capacity: 5000
 	Selectable:
-		Bounds: 72,56
-		DecorationBounds: 73,72
+		Bounds: 3072, 2389
+		DecorationBounds: 3114, 3072
 	CustomSellValue:
 		Value: 500
 	WithResourceLevelOverlay:
@@ -3821,13 +3856,14 @@ PROC:
 		Percentage: 20
 		Minimum: 0
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagREF
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: ~anypower, ~original_rules_or_coop
 		Queue: Building.GDI, Building.Nod, Building.Nodda
-		Description: Processes raw Tiberium\ninto useable resources
+		Description: tda-desc-proc
 		BuildDuration: 900
 	FreeActorWithDelivery:
 		Actor: HARV
@@ -3838,6 +3874,13 @@ PROC:
 		Position: BottomLeft
 		RequiresSelection: true
 		PipCount: 5
+	DockHost:
+		Type: Unload
+		DockAngle: 448
+		IsDragRequired: True
+		DragOffset: -554,512,0
+		DragLength: 12
+		DockOffset: -1024,1024,0
 
 REF_TURBO_ON:
 	Inherits: PROC
@@ -3846,7 +3889,7 @@ REF_TURBO_ON:
 		BuildPaletteOrder: 20
 		Prerequisites: ~anypower, ~turbo_tiberium
 		Queue: Building.GDI, Building.Nod, Building.Nodda
-		Description: Processes raw Tiberium\ninto useable resources
+		Description: tda-desc-ref-turbo-on
 	FreeActorWithDelivery:
 		Actor: HARV_BOOST_ON
 		DeliveryOffset: 1,2
@@ -3862,7 +3905,7 @@ REF_TURBO_OFF:
 		BuildPaletteOrder: 20
 		Prerequisites: ~anypower, ~!turbo_tiberium
 		Queue: Building.GDI, Building.Nod, Building.Nodda
-		Description: Processes raw Tiberium\ninto useable resources
+		Description: tda-desc-ref-turbo-off
 	FreeActorWithDelivery:
 		Actor: HARV_BOOST_OFF
 		DeliveryOffset: 1,2
@@ -3899,7 +3942,7 @@ SILO:
 	-WithSpriteBody:
 	WithResourceLevelSpriteBody:
 		Sequence: stages
-	StoresResources:
+	StoresPlayerResources:
 		Capacity: 2000
 	#you are just full of the stuff arent you?
 	Power:
@@ -3908,8 +3951,8 @@ SILO:
 		RequiredForShortGame: false
 	SelectionDecorations:
 	Selectable:
-		Bounds: 48,24
-		DecorationBounds: 49,30
+		Bounds: 2048, 1024
+		DecorationBounds: 2090, 1280
 	WithResourceStoragePipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -3974,11 +4017,12 @@ PYLE:
 		VoiceSet: Buildings
 		Volume: 2
 	Selectable:
-		Bounds: 48,42,0,-5
+		Bounds: 2048, 1792, 0, -213
 		Voice: Barracks
 	InfiltrateForSupportPower:
 		Proxy: barracks.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagRAX
 	AmbientSound:
@@ -4089,13 +4133,14 @@ HAND:
 		VoiceSet: Buildings
 		Volume: 2
 	Selectable:
-		Bounds: 48,48
-		DecorationBounds: 48,68,0,-10
+		Bounds: 2048, 2048
+		DecorationBounds: 2048, 2901, 0, -426
 		Voice: Barracks
 	SelectionDecorations:
 	InfiltrateForSupportPower:
 		Proxy: barracks.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagRAX
 	AmbientSound:
@@ -4162,8 +4207,8 @@ WEAP:
 		Dimensions: 3,3
 		LocalCenterOffset: 0,-512,0
 	Selectable:
-		Bounds: 72,48
-		DecorationBounds: 72,64,0,-16
+		Bounds: 3072, 2048
+		DecorationBounds: 3072, 2730, 0, -682
 	SelectionDecorations:
 	Health:
 		HP: 10000
@@ -4201,6 +4246,7 @@ WEAP:
 	InfiltrateForSupportPower:
 		Proxy: vehicles.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagWF
 	GrantConditionOnPrerequisite@MACHINE_SHOP:
@@ -4230,7 +4276,7 @@ AFLD:
 		BuildPaletteOrder: 40
 		Prerequisites: ~proc, ~anypower
 		Queue: Building.Nod, Building.Nodda
-		Description: Provides a dropzone\nfor vehicle reinforcements
+		Description: tda-desc-afld
 		BuildDuration: 660
 	Building:
 		Footprint: XXX_ xxxx ====
@@ -4289,6 +4335,7 @@ AFLD:
 	InfiltrateForSupportPower:
 		Proxy: vehicles.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagWF
 	WithDeliveryOverlay@LIGHTS:
@@ -4296,7 +4343,7 @@ AFLD:
 		Palette: PlayerColorLights
 		IsPlayerPalette: true
 	Selectable:
-		Bounds: 96,48
+		Bounds: 4096, 2048
 	GrantConditionOnPrerequisite@MACHINE_SHOP:
 		Condition: machine_shop_repair
 		Prerequisites: fixn
@@ -4315,7 +4362,7 @@ SHIPYARD_GDI:
 		BuildPaletteOrder: 40
 		Queue: Building.GDI
 		Prerequisites: ~proc, ~anypower, ~techlevel.high, ~disabledfornow
-		Description: Produces and repairs\nNeval units.
+		Description: tda-desc-shipyard-gdi
 		BuildDuration: 300
 	ProductionQueue@GDIShip:
 		Type: Ship.GDI
@@ -4340,7 +4387,7 @@ SHIPYARD_NOD:
 		BuildPaletteOrder: 50
 		Queue: Building.Nod, Building.Nodda
 		Prerequisites: ~proc, ~anypower, ~techlevel.high, ~disabledfornow
-		Description: Produces and repairs\nNeval units.
+		Description: tda-desc-shipyard-nod
 		BuildDuration: 300
 	ProductionQueue@NodShip:
 		Type: Ship.Nod
@@ -4373,6 +4420,9 @@ SHIPYARD_NOD:
 HQ:
 	Inherits: ^BaseBuilding
 	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
+	Tooltip:
+		# Template only. The real actors (HQ_GDI, HQ_NOD_DA, HQ_NOD_GW) set their own tooltip names.
+		Name: Communications Center
 	HitShape:
 		TargetableOffsets: 0,0,0, 0,512,0, 420,-598,256
 		Type: Rectangle
@@ -4392,8 +4442,8 @@ HQ:
 		VoiceSet: Buildings
 		Volume: 2
 	Selectable:
-		Bounds: 48,40,0,9
-		DecorationBounds: 48,53,0,-4
+		Bounds: 2048, 1706, 0, 384
+		DecorationBounds: 2048, 2261, 0, -170
 		Voice: Radar
 	SelectionDecorations:
 	WithSpriteBody:
@@ -4410,6 +4460,7 @@ HQ:
 		InfiltratedTextNotification: Side mission failed: Protect our GPS and GIS data!
 		InfiltrationTextNotification: Side mission complete: Steal enemy GPS and GIS data!
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagHQ
 	AmbientSound:
@@ -4440,7 +4491,7 @@ HQ_GDI:
 		BuildPaletteOrder: 70
 		Prerequisites: ~proc, ~anypower, ~techlevel.medium
 		Queue: Building.GDI
-		Description: Provides radar and Air Strike support power.\nUnlocks higher-tech units and buildings.\nRequires power to operate.
+		Description: tda-desc-hq-gdi
 		BuildLimit: 1
 		BuildDuration: 480
 	AirstrikePower:
@@ -4450,8 +4501,8 @@ HQ_GDI:
 		ChargeInterval: 5250
 		SquadSize: 3
 		QuantizedFacings: 8
-		Description: Air Strike
-		LongDesc: Deploy an aerial napalm strike.\nBurns buildings and infantry along a line.
+		Name: Air Strike
+		Description: tda-desc-hq-gdi-airstrikepower
 		EndChargeSpeechNotification: AirstrikeReady
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
@@ -4497,7 +4548,7 @@ HQ_NOD_DA:
 		BuildPaletteOrder: 70
 		Prerequisites: ~proc, ~anypower, ~techlevel.medium
 		Queue: Building.Nodda
-		Description: Provides radar and Artilery Strike support power.\nUnlocks higher-tech units and buildings.\nRequires power to operate.
+		Description: tda-desc-hq-nod-da
 		BuildLimit: 1
 		BuildDuration: 480
 	AirstrikePower@ArtileryStrike:
@@ -4509,8 +4560,8 @@ HQ_NOD_DA:
 		SquadSize: 4
 		SquadOffset: -300,300,0
 		QuantizedFacings: 8
-		Description: Artilery Strike
-		LongDesc: Call in an artilery barrage.
+		Name: Artilery Strike
+		Description: Call in an artilery barrage.
 		EndChargeSpeechNotification:
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
@@ -4558,7 +4609,7 @@ HQ_NOD_GW:
 		BuildPaletteOrder: 70
 		Prerequisites: ~proc, ~anypower, ~techlevel.medium
 		Queue: Building.Nod
-		Description: Provides radar and AirDrop support power.\nUnlocks higher-tech units and buildings.\nRequires power to operate.
+		Description: tda-desc-hq-nod-gw
 		BuildLimit: 1
 		BuildDuration: 480
 	ParatroopersPower@paratroopers:
@@ -4567,8 +4618,8 @@ HQ_NOD_GW:
 		Prerequisites: anyhq, ~techlevel.superweapons
 		Icon: airdrop
 		ChargeInterval: 3500
-		Description: Airdrop
-		LongDesc: A C17 drops four armored vehicles\nanywhere on the map.
+		Name: Airdrop
+		Description: tda-desc-hq-nod-gw-paratrooperspower-paratroopers
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
 		IncomingSpeechNotification: EnemyAirdrop
@@ -4636,8 +4687,8 @@ FIX:
 		Footprint: _+_ +++ _+_
 		Dimensions: 3,3
 	Selectable:
-		Bounds: 64,34,0,3
-		DecorationBounds: 72,48
+		Bounds: 2730, 1450, 0, 128
+		DecorationBounds: 3072, 2048
 	SelectionDecorations:
 	Health:
 		HP: 2000
@@ -4749,7 +4800,7 @@ MISS_GDI:
 	RevealsShroud:
 		Range: 5c0
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 
 MISS_NOD:
 	Inherits: ^BaseBuilding
@@ -4797,7 +4848,7 @@ MISS_NOD:
 	RevealsShroud:
 		Range: 5c0
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 
 HPAD:
 	Inherits: ^BaseBuilding
@@ -4823,7 +4874,7 @@ HPAD:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anyhq
 		Queue: Building.GDI, Building.Nod
-		Description: Produces, rearms and\nrepairs helicopters
+		Description: tda-desc-hpad
 		BuildDuration: 330
 	Building:
 		Footprint: xx xx ==
@@ -4892,10 +4943,11 @@ HPAD:
 	InfiltrateForSupportPower:
 		Proxy: aircraft.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, DetonateAttack, SpyInfiltrate
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 
 AFLDRA:
 	Inherits: ^BaseBuilding
@@ -4944,7 +4996,7 @@ AFLDRA:
 		Produces: Aircraft.Nodda
 	Reservable:
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 	WithResupplyAnimation:
 	RepairsUnits:
 		Interval: 15
@@ -4992,6 +5044,7 @@ AFLDRA:
 	InfiltrateForSupportPower:
 		Proxy: aircraft.upgraded
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 
 EYE:
 	Inherits: ^BaseBuilding
@@ -5009,7 +5062,7 @@ EYE:
 		BuildPaletteOrder: 100
 		Prerequisites: ~anytech, ~techlevel.high
 		Queue: Defence.GDI
-		Description: Provides radar and Orbital Ion Cannon support power.\nRequires power to operate.
+		Description: tda-desc-eye
 		BuildLimit: 1
 		BuildDuration: 1500
 	Building:
@@ -5017,8 +5070,8 @@ EYE:
 		Dimensions: 2,3
 		LocalCenterOffset: 0,-512,0
 	Selectable:
-		Bounds: 48,40,0,9
-		DecorationBounds: 48,53,0,-4
+		Bounds: 2048, 1706, 0, 384
+		DecorationBounds: 2048, 2261, 0, -170
 	SelectionDecorations:
 	WithSpriteBody:
 		PauseOnCondition: disabled
@@ -5036,8 +5089,8 @@ EYE:
 		Icon: ioncannon
 		Cursor: ioncannon
 		ChargeInterval: 9000
-		Description: Ion Cannon
-		LongDesc: Initiate an Ion Cannon strike.\nApplies instant damage to a small area.
+		Name: Ion Cannon
+		Description: tda-desc-eye-ioncannonpower
 		BeginChargeSpeechNotification: IonCannonCharging
 		EndChargeSpeechNotification: IonCannonReady
 		LaunchSound: ion1.aud
@@ -5067,10 +5120,12 @@ EYE:
 		InfiltratedTextNotification: Side mission failed: Protect our GPS and GIS data!
 		InfiltrationTextNotification: Side mission complete: Steal enemy GPS and GIS data!
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	InfiltrateForSupportPowerReset:
 		InfiltratedTextNotification: Side mission failed: Protect our ion cannon access codes!
 		InfiltrationTextNotification: Side mission complete: Scramble enemy ion cannon access codes!
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	Targetable:
 		TargetTypes: Ground, C4, Structure, SpyInfiltrate, DetonateAttack, AItagSuperWeapon
 	AmbientSound:
@@ -5107,7 +5162,7 @@ TMPL:
 		BuildPaletteOrder: 100
 		Prerequisites: ~anytech, ~techlevel.high
 		Queue: Defence.Nod, Defence.Nodda
-		Description: Provides Nuclear Strike support power.\nRequires power to operate.
+		Description: tda-desc-tmpl
 		BuildLimit: 1
 		BuildDuration: 1500
 	Building:
@@ -5115,8 +5170,8 @@ TMPL:
 		Dimensions: 3,3
 		LocalCenterOffset: 0,-512,0
 	Selectable:
-		Bounds: 72,48
-		DecorationBounds: 72,68,0,-12
+		Bounds: 3072, 2048
+		DecorationBounds: 3072, 2901, 0, -512
 	SelectionDecorations:
 	Health:
 		HP: 20000
@@ -5127,8 +5182,8 @@ TMPL:
 		Icon: abomb
 		Cursor: nuke
 		ChargeInterval: 15000
-		Description: Nuclear Strike
-		LongDesc: Launch a tactical nuclear warhead.\nApplies heavy damage over a large area.
+		Name: Nuclear Strike
+		Description: tda-desc-tmpl-nukepower
 		EndChargeSpeechNotification: NuclearWeaponAvailable
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
@@ -5149,10 +5204,12 @@ TMPL:
 		CameraRelationships: Ally
 		CameraSpawnAdvance: 25
 		RevealGeneratedShroud: True
+		MissileImage: atomic
 	InfiltrateForSupportPowerReset:
 		InfiltratedTextNotification: Side mission failed: Protect our nuclear launch codes!
 		InfiltrationTextNotification: Side mission complete: Scramble enemy nuclear launch codes!
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	RevealsShroud@Ally:
 		Range: 6c0
 		ValidRelationships: Ally
@@ -5198,6 +5255,9 @@ MSLO:
 	Inherits: ^BaseBuilding
 	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
 	Inherits@shape: ^2x1Shape
+	WithDeathAnimation:
+		DeathSequence: damaged-idle
+		FallbackSequence: damaged-idle
 	Valued:
 		Cost: 5000
 	Tooltip:
@@ -5206,7 +5266,7 @@ MSLO:
 		BuildPaletteOrder: 100
 		Prerequisites: ~disabled, ~anytech, ~techlevel.high
 		Queue: Defence.Nod, Defence.Nodda
-		Description: Provides Chemical Strike support power.\nRequires power to operate.
+		Description: tda-desc-mslo
 		BuildLimit: 1
 		BuildDuration: 1500
 		IconPalette: multicolor_white_icons
@@ -5214,8 +5274,6 @@ MSLO:
 		Sequence: idle-overlay
 		RequiresCondition: !build-incomplete
 	WithDamageOverlay:
-		IdleSequence: damaged-idle-overlay
-		RequiresCondition: !build-incomplete
 	WithSupportPowerActivationOverlay:
 		Sequence: active-overlay
 		RequiresCondition: !build-incomplete
@@ -5238,8 +5296,8 @@ MSLO:
 		Icon: abomb
 		Cursor: nuke
 		ChargeInterval: 15000
-		Description: Chemical Strike
-		LongDesc: Launch a tactical nuclear warhead.\nApplies heavy damage over a large area.
+		Name: Chemical Strike
+		Description: tda-desc-mslo-nukepower
 		EndChargeSpeechNotification: NuclearWeaponAvailable
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
@@ -5260,10 +5318,12 @@ MSLO:
 		CameraRelationships: Ally
 		CameraSpawnAdvance: 25
 		RevealGeneratedShroud: True
+		MissileImage: atomic
 	InfiltrateForSupportPowerReset:
 		InfiltratedTextNotification: Side mission failed: Protect our bio launch codes!
 		InfiltrationTextNotification: Side mission complete: Scramble enemy bio launch codes!
 		Types: SpyInfiltrate
+		PlayerExperience: 100
 	HiddenUnderFog:
 		AlwaysVisibleRelationships: Ally, Enemy
 		Type: CenterPosition
@@ -5300,11 +5360,11 @@ ATWR:
 		BuildPaletteOrder: 60
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Defence.GDI
-		Description: All-purpose defensive structure.\n  Strong vs Aircraft, Tanks\n  Weak vs Infantry
+		Description: tda-desc-atwr
 		BuildDuration: 600
 	Selectable:
-		Bounds: 24,24
-		DecorationBounds: 22,48,0,-12
+		Bounds: 1024, 1024
+		DecorationBounds: 938, 2048, 0, -512
 	SelectionDecorations:
 	Health:
 		HP: 7000
@@ -5348,11 +5408,11 @@ OBLI:
 		BuildPaletteOrder: 60
 		Prerequisites: ~miss_nod, ~techlevel.high
 		Queue: Defence.Nod, Defence.Nodda
-		Description: Advanced base defense.\nRequires power to operate.\n  Strong vs all Ground units\n  Cannot target Aircraft
+		Description: tda-desc-obli
 		BuildDuration: 600
 	Selectable:
-		Bounds: 24,24
-		DecorationBounds: 22,44,0,-10
+		Bounds: 1024, 1024
+		DecorationBounds: 938, 1877, 0, -426
 	SelectionDecorations:
 	Health:
 		HP: 7500
@@ -5397,7 +5457,7 @@ GTWR:
 		BuildPaletteOrder: 55
 		Prerequisites: ~barracks
 		Queue: Defence.GDI
-		Description: Basic defensive structure.\nDetects Spies by scanning for biochip IDs.\n  Strong vs Infantry\n  Weak vs Tanks
+		Description: tda-desc-gtwr
 		BuildDuration: 180
 	Building:
 	Health:
@@ -5426,7 +5486,7 @@ GTWR:
 	IgnoresDisguise:
 	-QuantizeFacingsFromSequence:
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	RenderRangeCircle:
 		FallbackRange: 6c0
 	WithCargoPipsDecoration:
@@ -5450,7 +5510,7 @@ GUN:
 		BuildPaletteOrder: 55
 		Prerequisites: ~barracks
 		Queue: Defence.Nod, Defence.Nodda
-		Description: Basic Anti-Tank base defense.\n  Strong vs Tanks, vehicles\n  Weak vs Infantry
+		Description: tda-desc-gun
 		BuildDuration: 360
 	Building:
 	Health:
@@ -5477,7 +5537,7 @@ GUN:
 	Power:
 		Amount: -8
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 
 SAM:
 	Inherits: ^Defense
@@ -5496,7 +5556,7 @@ SAM:
 		BuildPaletteOrder: 56
 		Prerequisites: ~anyhq
 		Queue: Defence.Nod, Defence.Nodda
-		Description: Anti-Aircraft base defense.\n  Strong vs Aircraft\n  Cannot target Ground units.
+		Description: tda-desc-sam
 		BuildDuration: 180
 	Building:
 		Footprint: xx
@@ -5525,7 +5585,7 @@ SAM:
 	Targetable:
 		TargetTypes: Ground, C4, Structure, DetonateAttack, Defense, AItagAvoid
 	Selectable:
-		Bounds: 48,24
+		Bounds: 2048, 1024
 
 FTUR:
 	Inherits: ^Defense
@@ -5534,7 +5594,7 @@ FTUR:
 		BuildPaletteOrder: 50
 		Prerequisites: ~barracks, ~!research_bio_nod
 		Queue: Defence.Nodda
-		Description: Anti-Infantry base defense.\nCan detect cloaked units.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
+		Description: tda-desc-ftur
 		BuildDuration: 180
 	Valued:
 		Cost: 600
@@ -5574,11 +5634,11 @@ FTUR:
 		Weapon: ChemLauncher
 		LocalOffset: 512,0,0
 		RequiresCondition: bio_nod
-	Explodes@ChemUpgradeOff:
+	FireWarheadsOnDeath@ChemUpgradeOff:
 		Weapon: FlametankExplode
 		EmptyWeapon: FlametankExplode
 		RequiresCondition: !bio_nod
-	Explodes@ChemUpgradeOn:
+	FireWarheadsOnDeath@ChemUpgradeOn:
 		Weapon: ChemtankExplode
 		EmptyWeapon: ChemtankExplode
 		RequiresCondition: bio_nod
@@ -5600,7 +5660,7 @@ CTUR:
 		BuildPaletteOrder: 50
 		Prerequisites: ~barracks, ~research_bio_nod
 		Queue: Defence.Nodda
-		Description: Anti-Infantry base defense.\nCan detect cloaked units.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
+		Description: tda-desc-ctur
 		BuildDuration: 180
 	Valued:
 		Cost: 600
@@ -5628,7 +5688,7 @@ CTUR:
 		Amount: -6
 	DetectCloaked:
 		Range: 5c0
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ChemtankExplode
 		EmptyWeapon: ChemtankExplode
 
@@ -5643,7 +5703,7 @@ PBOX:
 		BuildPaletteOrder: 50
 		Prerequisites: ~barracks
 		Queue: Defence.Nod
-		Description: Static defense with a fireport for a\ngarrisoned soldier.\nCan detect cloaked units.\nDetects Spies by scanning for biochip IDs.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
+		Description: tda-desc-pbox
 		BuildDuration: 180
 	Valued:
 		Cost: 600
@@ -5696,7 +5756,7 @@ SBAG:
 		BuildPaletteOrder: 20
 		Prerequisites: ~barracks
 		Queue: Defence.GDI, Defence.Nod, Defence.Nodda
-		Description: Stops infantry and light vehicles.\nCan be crushed by tanks.
+		Description: tda-desc-sbag
 		BuildDurationModifier: 200
 	LineBuild:
 		Range: 28
@@ -5721,7 +5781,7 @@ CYCL:
 		BuildPaletteOrder: 10
 		Prerequisites: ~fact
 		Queue: Defence.GDI, Defence.Nod, Defence.Nodda
-		Description: Stops infantry.\nCan be crushed by vehicles and tanks.
+		Description: tda-desc-cycl
 		BuildDurationModifier: 200
 	Crushable:
 		CrushClasses: lightwall
@@ -5748,7 +5808,7 @@ BRIK:
 		BuildPaletteOrder: 30
 		Prerequisites: ~vehicleproduction
 		Queue: Defence.GDI, Defence.Nod, Defence.Nodda
-		Description: Stops infantry and most tanks.\nBlocks some projectiles.
+		Description: tda-desc-brik
 		BuildDurationModifier: 200
 	Health:
 		HP: 8000
@@ -5819,7 +5879,7 @@ TGD:
 		BuildPaletteOrder: 50
 		Prerequisites: ~proc, ~turbo_tiberium
 		Queue: Defence.GDI, Defence.Nod, Defence.Nodda
-		Description: Large chamber made for housing a\nsingle tiberium tree.\nDecelerates tiberium growth.\nCollects the surplus tiberium inside the chamber and\ngives a small percentage to the owner.\n Can't be sold
+		Description: tda-desc-tgd
 		BuildDuration: 150
 	RequiresBuildableArea:
 		AreaTypes: building
@@ -5889,7 +5949,7 @@ TGD:
 		DamageTypes: Tiberium
 		DamageInterval: 1
 		Terrain: BlueTibTreeTerrain, GreenTibTreeTerrain, RedTibTreeTerrain
-	-Explodes:
+	-FireWarheadsOnDeath:
 	-ActorLostNotification:
 	-ShakeOnDeath:
 	-SoundOnDamageTransition:
@@ -5902,7 +5962,7 @@ TGD:
 	SelectionDecorations:
 
 ^TGD_AFTER_DEATH_BASE:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: UnitExplodeSmall
 	ActorLostNotification:
@@ -6011,11 +6071,11 @@ MCV:
 		BuildPaletteOrder: 100
 		Prerequisites: ~anyfix, ~techlevel.medium
 		Queue: Vehicle.GDI, Vehicle.Nod, Vehicle.Nodda
-		Description: Deploys into another Construction Yard.\n  Unarmed
+		Description: tda-desc-mcv
 		BuildDuration: 1050
 	Selectable:
 		Priority: 4
-		DecorationBounds: 36,36
+		DecorationBounds: 1536, 1536
 	Mobile:
 		Speed: 40
 	Health:
@@ -6072,11 +6132,11 @@ MOV:
 		BuildPaletteOrder: 101
 		Prerequisites: ~outpost_on, ~techlevel.medium
 		Queue: Defence.GDI, Defence.Nod, Defence.Nodda
-		Description: Deploys into an Outpost.\n  Unarmed
+		Description: tda-desc-mov
 		BuildDuration: 450
 	Selectable:
 		Priority: 4
-		DecorationBounds: 36,36
+		DecorationBounds: 1536, 1536
 	Mobile:
 		Speed: 60
 	Health:
@@ -6117,7 +6177,7 @@ TRUK:
 		Queue: Vehicle.GDI, Vehicle.Nod, Vehicle.Nodda
 		BuildPaletteOrder: 20
 		Prerequisites: ~techlevel.low
-		Description: Transports cash to other players.\n  Unarmed
+		Description: tda-desc-truk
 		BuildDuration: 400
 	Valued:
 		Cost: 500
@@ -6137,7 +6197,6 @@ TRUK:
 	SpawnActorOnDeath:
 		Actor: moneycratemp
 	RenderSprites:
-		Scale: 0.9
 	-ProducibleWithLevel:
 
 HARV:
@@ -6155,6 +6214,8 @@ HARV:
 		CloakSound: trans1.aud
 		UncloakSound: trans1.aud
 		RequiresCondition: !cloak-force-disabled && stl_harv && cloak-crate-collected
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: cloak-force-disabled
 		ValidDamageStates: Critical
@@ -6199,7 +6260,7 @@ HARV:
 		Cost: 1600
 	Selectable:
 		Priority: 7
-		DecorationBounds: 36,36
+		DecorationBounds: 1536, 1536
 	Mobile:
 		Speed: 75
 	Health:
@@ -6209,7 +6270,7 @@ HARV:
 	RevealsShroud:
 		Range: 7c0
 	-ProducibleWithLevel:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: TiberiumExplosion
 	#Code below for when we can detect tiberium type thats being carried. Note to self: keep on dreaming
 	#	Explodes@Green:
@@ -6238,7 +6299,6 @@ HARV:
 	WithDockingAnimation:
 	Harvester:
 		Resources: Tiberium, BlueTiberium, RedTiberium
-		Capacity: 20
 		BaleLoadDelay: 12
 		BaleUnloadDelay: 6
 		SearchFromProcRadius: 25
@@ -6247,16 +6307,20 @@ HARV:
 		BuildPaletteOrder: 10
 		Prerequisites: ~proc, ~original_rules_or_coop
 		Queue: Vehicle.GDI, Vehicle.Nod, Vehicle.Nodda
-		Description: Collects Tiberium for processing.\n Obtainable upgrades\n  Stealth Generators, Tiberium Armor\n  Unarmed
+		Description: tda-desc-harv
 		BuildDuration: 480
 	SpawnActorOnDeath:
 		Actor: HARV.Husk
 		OwnerType: InternalName
 		EffectiveOwnerFromOwner: true
-	WithHarvesterPipsDecoration:
+	WithStoresResourcesPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
 		PipCount: 7
+	StoresResources:
+		Capacity: 20
+		Resources: Tiberium, BlueTiberium, RedTiberium
+	DockClientManager:
 
 HARV.Husk:
 	Inherits: ^Husk
@@ -6279,7 +6343,6 @@ HARV_BOOST_ON:
 		Image: harv
 	Harvester:
 		Resources: Tiberium, BlueTiberium, RedTiberium
-		Capacity: 24
 		BaleLoadDelay: 12
 		BaleUnloadDelay: 1
 		BaleUnloadAmount: 6
@@ -6291,17 +6354,21 @@ HARV_BOOST_ON:
 		BuildPaletteOrder: 10
 		Prerequisites: ~proc, ~turbo_tiberium
 		Queue: Vehicle.GDI, Vehicle.Nod, Vehicle.Nodda
-		Description: Collects Tiberium for processing.\n Obtainable upgrades\n  Stealth Generators, Tiberium Armor\n  Unarmed
+		Description: tda-desc-harv-boost-on
 		BuildDuration: 675
 		BuildDurationModifier: 100
 	SpawnActorOnDeath:
 		Actor: HARV_BOOST_ON.Husk
 		OwnerType: InternalName
 		EffectiveOwnerFromOwner: true
-	WithHarvesterPipsDecoration:
+	WithStoresResourcesPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
 		PipCount: 7
+	StoresResources:
+		Capacity: 24
+		Resources: Tiberium, BlueTiberium, RedTiberium
+	DockClientManager:
 HARV_BOOST_ON.Husk:
 	Inherits: ^Husk
 	Tooltip:
@@ -6323,7 +6390,6 @@ HARV_BOOST_OFF:
 		Image: harv
 	Harvester:
 		Resources: Tiberium, BlueTiberium, RedTiberium
-		Capacity: 20
 		BaleLoadDelay: 12
 		BaleUnloadDelay: 6
 		SearchFromProcRadius: 25
@@ -6332,17 +6398,21 @@ HARV_BOOST_OFF:
 		BuildPaletteOrder: 10
 		Prerequisites: ~proc, ~!turbo_tiberium
 		Queue: Vehicle.GDI, Vehicle.Nod, Vehicle.Nodda
-		Description: Collects Tiberium for processing.\n Obtainable upgrades\n  Stealth Generators, Tiberium Armor\n  Unarmed
+		Description: tda-desc-harv-boost-off
 		BuildDuration: 675
 		BuildDurationModifier: 100
 	SpawnActorOnDeath:
 		Actor: HARV_BOOST_OFF.Husk
 		OwnerType: InternalName
 		EffectiveOwnerFromOwner: true
-	WithHarvesterPipsDecoration:
+	WithStoresResourcesPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
 		PipCount: 7
+	StoresResources:
+		Capacity: 20
+		Resources: Tiberium, BlueTiberium, RedTiberium
+	DockClientManager:
 HARV_BOOST_OFF.Husk:
 	Inherits: ^Husk
 	Tooltip:
@@ -6387,7 +6457,7 @@ APC:
 		BuildPaletteOrder: 30
 		Prerequisites: ~pyle
 		Queue: Vehicle.GDI
-		Description: Armed infantry transport.\n  Strong vs Infantry\n  Weak vs Vehicles
+		Description: tda-desc-apc
 		BuildDuration: 210
 	Mobile:
 		TurnSpeed: 32
@@ -6404,6 +6474,7 @@ APC:
 		LocalOffset: 0,0,171
 		MuzzleSequence: muzzle
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
 	Cargo:
 		Types: Infantry, Doctor
@@ -6442,7 +6513,7 @@ JEEP:
 		BuildPaletteOrder: 20
 		Prerequisites: ~weap
 		Queue: Vehicle.GDI
-		Description: Fast scout and anti-infantry vehicle.\n  Strong vs Infantry\n  Weak vs Tanks
+		Description: tda-desc-jeep
 		BuildDuration: 210
 	Mobile:
 		TurnSpeed: 40
@@ -6496,7 +6567,7 @@ MTNK:
 		BuildPaletteOrder: 40
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.GDI
-		Description: General-Purpose GDI Tank.\n  Strong vs Tanks, Vehicles\n  Weak vs Infantry
+		Description: tda-desc-mtnk
 		BuildDuration: 330
 	Mobile:
 		Speed: 60
@@ -6521,7 +6592,7 @@ MTNK:
 		Actor: MTNK.Husk
 	SelectionDecorations:
 	Selectable:
-		DecorationBounds: 28,28
+		DecorationBounds: 1194, 1194
 MTNK.Husk:
 	Inherits: ^Husk
 	Tooltip:
@@ -6545,7 +6616,7 @@ HTNK:
 		BuildPaletteOrder: 60
 		Prerequisites: ~miss_gdi, ~techlevel.high
 		Queue: Vehicle.GDI
-		Description: Heavily armored GDI Tank.\nCan attack Aircraft.\n  Strong vs Everything
+		Description: tda-desc-htnk
 		BuildDuration: 750
 	Mobile:
 		Speed: 45
@@ -6584,7 +6655,7 @@ HTNK:
 	SelectionDecorations:
 	-Carryable:
 	Selectable:
-		DecorationBounds: 34,34,0,-3
+		DecorationBounds: 1450, 1450, 0, -128
 HTNK.Husk:
 	Inherits: ^Husk
 	Tooltip:
@@ -6609,7 +6680,7 @@ HARTY:
 		BuildPaletteOrder: 60
 		Prerequisites: ~anyhq, ~aprilfools, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Long-range artillery.\n  Strong vs Infantry, Vehicles and Buildings
+		Description: tda-desc-harty
 		BuildDuration: 450
 	Mobile:
 		Speed: 45
@@ -6630,8 +6701,9 @@ HARTY:
 		Delay: 0
 		DelayRelativeTo: Preparation
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ArtilleryShellExplode
 		EmptyWeapon: UnitExplode
 		LoadedChance: 75
@@ -6644,7 +6716,7 @@ HARTY:
 	SelectionDecorations:
 	-Carryable:
 	Selectable:
-		DecorationBounds: 34,34,0,-3
+		DecorationBounds: 1450, 1450, 0, -128
 HARTY.Husk:
 	Inherits: ^Husk
 	Tooltip:
@@ -6669,7 +6741,7 @@ MSAM: #spectere
 		BuildPaletteOrder: 50
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.GDI
-		Description: Long range rocket artillery.\n  Strong vs all Ground units.
+		Description: tda-desc-msam-spectere
 		BuildDuration: 450
 	Mobile:
 		Speed: 90
@@ -6690,6 +6762,7 @@ MSAM: #spectere
 		Weapon: MultipleMissiles
 		LocalOffset: 213,-128,0, 213,128,0
 	AttackFrontal:
+		FacingTolerance: 0
 	WithSpriteTurret:
 	SpawnActorOnDeath:
 		Actor: MSAM.Husk
@@ -6713,7 +6786,7 @@ MNLYGDI:
 		BuildPaletteOrder: 100
 		Prerequisites: ~anyfix, ~techlevel.medium
 		Queue: Vehicle.GDI
-		Description: Lays mines to destroy\nunwary enemy infantry.\nCan detect mines.\n  Unarmed
+		Description: tda-desc-mnlygdi
 		BuildDuration: 210
 	Valued:
 		Cost: 700
@@ -6741,9 +6814,9 @@ MNLYGDI:
 		RearmSound: minelay1.aud
 	DetectCloaked:
 		Range: 5c0
-		CloakTypes: Mine
+		DetectionTypes: Mine
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: APMine
 	WithAmmoPipsDecoration:
 		Position: BottomLeft
@@ -6756,7 +6829,7 @@ MNLYNOD:
 		BuildPaletteOrder: 100
 		Prerequisites: ~anyfix, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Lays mines to destroy\nunwary enemy tanks.\nCan detect mines.\n  Unarmed
+		Description: tda-desc-mnlynod
 		BuildDuration: 210
 	Valued:
 		Cost: 700
@@ -6783,9 +6856,9 @@ MNLYNOD:
 		RearmSound: minelay1.aud
 	DetectCloaked:
 		Range: 5c0
-		CloakTypes: Mine
+		DetectionTypes: Mine
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ATMine
 	WithAmmoPipsDecoration:
 		Position: BottomLeft
@@ -6804,7 +6877,7 @@ BGGY:
 		BuildPaletteOrder: 20
 		Prerequisites: ~afld
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Fast scout and anti-infantry vehicle.\n Can carry 1 infantry\n  Strong vs Infantry\n  Weak vs Tanks
+		Description: tda-desc-bggy
 		BuildDuration: 150
 	Mobile:
 		TurnSpeed: 40
@@ -6863,7 +6936,7 @@ BIKE:
 		BuildPaletteOrder: 30
 		Prerequisites: ~afld
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Fast scout vehicle, armed with\nrockets.\nCan attack Aircraft.\n  Strong vs Vehicles, Tanks\n  Weak vs Infantry
+		Description: tda-desc-bike
 		BuildDuration: 180
 	Mobile:
 		TurnSpeed: 40
@@ -6879,6 +6952,7 @@ BIKE:
 		LocalOffset: -128, -170, 170, -128, 170, 170
 		LocalYaw: 100, -100
 	AttackFrontal:
+		FacingTolerance: 0
 	SpawnActorOnDeath:
 		Actor: BIKE.Husk
 BIKE.Husk:
@@ -6903,7 +6977,7 @@ LTNK:
 		BuildPaletteOrder: 40
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Fast, light tank.\n  Strong vs Vehicles, Tanks\n  Weak vs Infantry
+		Description: tda-desc-ltnk
 		BuildDuration: 240
 	Mobile:
 		TurnSpeed: 28
@@ -6951,7 +7025,7 @@ MLRS: #mantis for lack of AA or until i make a new nod AA vehicle unit
 		BuildPaletteOrder: 70
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Powerful anti-air unit.\nCannot attack Ground units.
+		Description: tda-desc-mlrs-mantis-for-lack-of-aa-or-until-i-make-a-new-nod-aa-vehicle-unit
 		BuildDuration: 360
 	Mobile:
 		Speed: 100
@@ -7005,7 +7079,7 @@ ARTY: #specter
 		BuildPaletteOrder: 60
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Long-range artillery.\n  Strong vs Infantry, Vehicles and Buildings
+		Description: tda-desc-arty-specter
 		BuildDuration: 450
 	Mobile:
 		TurnSpeed: 16
@@ -7025,10 +7099,11 @@ ARTY: #specter
 		Delay: 0
 		DelayRelativeTo: Preparation
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
 	SpawnActorOnDeath:
 		Actor: ARTY.Husk
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ArtilleryShellExplode
 		EmptyWeapon: UnitExplode
 		LoadedChance: 75
@@ -7053,7 +7128,7 @@ FTNK:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Armored flame-throwing vehicle.\n  Strong vs Infantry, Buildings and Vehicles\n  Weak vs Tanks
+		Description: tda-desc-ftnk
 		BuildDuration: 360
 	Mobile:
 		TurnSpeed: 28
@@ -7069,8 +7144,9 @@ FTNK:
 		LocalOffset: 512,128,42, 512,-128,42
 		MuzzleSequence: muzzle
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: FlametankExplode
 		EmptyWeapon: FlametankExplode
 FTNK.Husk:
@@ -7094,7 +7170,7 @@ CTNK:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anytech, ~research_bio_nod, ~techlevel.medium
 		Queue: Vehicle.Nod, Vehicle.Nodda
-		Description: Heavily armored Chemical-throwing vehicle.\n  Strong vs Infantry, Buildings and Vehicles\n  Weak vs Defence
+		Description: tda-desc-ctnk
 		BuildDuration: 360
 	Mobile:
 		TurnSpeed: 28
@@ -7110,8 +7186,9 @@ CTNK:
 		LocalOffset: 512,128,42, 512,-128,42
 		MuzzleSequence: muzzle
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: ChemtankExplode
 		EmptyWeapon: ChemtankExplode
 
@@ -7124,7 +7201,7 @@ CTNK:
 		Prerequisites: ~anyfix, ~techlevel.medium
 		Queue: Vehicle.Nodda
 		BuildPaletteOrder: 130
-		Description: Nod Main Battle Tank, with dual cannons\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft
+		Description: tda-desc-3tnk
 		BuildDuration: 360
 	Valued:
 		Cost: 1250
@@ -7155,7 +7232,7 @@ CTNK:
 	ProducibleWithLevel:
 		Prerequisites: vehicles.upgraded
 	Selectable:
-		DecorationBounds: 28,28
+		DecorationBounds: 1194, 1194
 3TNK.Husk:
 	Inherits: ^HuskRApalette
 	Tooltip:
@@ -7176,7 +7253,7 @@ DTRK:
 		BuildPaletteOrder: 170
 		Prerequisites: ~miss_nod, ~techlevel.high
 		Queue: Vehicle.Nodda
-		Description: Demolition Truck, actively armed with\nnuclear explosives. Has very weak armor.
+		Description: tda-desc-dtrk
 		BuildDuration: 660
 	Valued:
 		Cost: 2200
@@ -7190,12 +7267,11 @@ DTRK:
 		Speed: 50
 	RevealsShroud:
 		Range: 4c0
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: MiniNukeDemo
 		EmptyWeapon: MiniNukeDemo
 		DamageSource: Killer
 	RenderSprites:
-		Scale: 0.9
 	-ProducibleWithLevel:
 	-Carryable:
 	AttackFrontal:
@@ -7222,7 +7298,7 @@ STNK:
 		BuildPaletteOrder: 90
 		Prerequisites: ~miss_nod, ~techlevel.high
 		Queue: Vehicle.Nod
-		Description: Long-range missile tank that can cloak.\nCan attack Aircraft.\nHas weak armor. Can be spotted by defense structures.\n  Strong vs Vehicles, Infantry\n  Weak vs Tanks and defences.
+		Description: tda-desc-stnk
 		BuildDuration: 540
 	Mobile:
 		TurnSpeed: 40
@@ -7239,6 +7315,8 @@ STNK:
 		CloakSound: trans1.aud
 		UncloakSound: trans1.aud
 		RequiresCondition: !cloak-force-disabled || cloak-crate-collected
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: cloak-force-disabled
 		ValidDamageStates: Critical
@@ -7246,6 +7324,7 @@ STNK:
 		Weapon: MultipleMissiles.stnk
 		LocalOffset: 213,43,128, 213,-43,128
 	AttackFrontal:
+		FacingTolerance: 0
 	Targetable:
 	SpawnActorOnDeath:
 		Actor: STNK.Husk
@@ -7271,7 +7350,7 @@ MRJ:
 		Prerequisites: ~miss_nod, ~techlevel.high
 		Queue: Vehicle.Nod
 		BuildDuration: 300
-		Description: Jams nearby enemy radar\nand deflects incoming missiles.\nCan detect cloaked units.\n  Unarmed
+		Description: tda-desc-mrj
 	Health:
 		HP: 3000
 	Armor:
@@ -7390,12 +7469,24 @@ C17D:
 	Contrail@4:
 		Offset: -261,650,0
 		TrailLength: 15
-	SmokeTrailWhenDamaged@0:
-		Offset: -432,560,0
-		Interval: 2
-	SmokeTrailWhenDamaged@1:
-		Offset: -432,-560,0
-		Interval: 2
+	LeavesTrails@0:
+		Offsets: -432,560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+		RequiresCondition: enable-smoke
+	LeavesTrails@1:
+		Offsets: -432,-560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+		RequiresCondition: enable-smoke
 	RejectsOrders:
 	GivesExperience:
 		Experience: 1000
@@ -7403,6 +7494,8 @@ C17D:
 		Actor: C17D.Husk
 	DamageMultiplier@NOT_INVULNERABLE:
 		Modifier: 100
+	GrantConditionOnDamageState@SmokeTrail:
+		Condition: enable-smoke
 C17D.Husk:
 	Inherits: ^PlaneHusk
 	Tooltip:
@@ -7415,10 +7508,14 @@ C17D.Husk:
 	Aircraft:
 		TurnSpeed: 20
 		Speed: 180
-	SmokeTrailWhenDamaged:
-		Offset: -853,0,171
-		Interval: 2
-		MinDamage: Undamaged
+	LeavesTrails:
+		Offsets: -853,0,171
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
 	RevealsShroud:
 		Range: 13c0
 		Type: GroundPosition
@@ -7433,7 +7530,7 @@ F22:
 		Queue: Aircraft.Nodda
 		BuildPaletteOrder: 50
 		Prerequisites: ~afldra, ~anytech, ~techlevel.high
-		Description: Fast Ground-Attack Plane.\n  Strong vs Buildings, Vehicles\n  Weak vs Infantry, Aircraft
+		Description: tda-desc-f22
 		BuildDuration: 450
 	Valued:
 		Cost: 1500
@@ -7493,17 +7590,23 @@ F22:
 		RearmActors: afldra
 		AmmoPools: primary, secondary, tertiary
 	Selectable:
-		Bounds: 36,28,0,2
-		DecorationBounds: 40,29,0,1
+		Bounds: 1536, 1194, 0, 85
+		DecorationBounds: 1706, 1237, 0, 42
 	Contrail@1:
 		Offset: -598,-683,0
 	Contrail@2:
 		Offset: -598,683,0
 	SpawnActorOnDeath:
 		Actor: F22.Husk
-	SmokeTrailWhenDamaged:
-		Offset: -853,0,171
-		Interval: 2
+	LeavesTrails:
+		Offsets: -853,0,171
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+		RequiresCondition: enable-smoke
 	RenderSprites:
 		PlayerPalette: playerRA
 	JamsMissiles:
@@ -7524,6 +7627,8 @@ F22:
 		Position: BottomLeft
 		RequiresSelection: true
 		FullSequence: pip-red
+	GrantConditionOnDamageState@SmokeTrail:
+		Condition: enable-smoke
 F22.Husk:
 	Inherits: ^PlaneHusk
 	Tooltip:
@@ -7536,10 +7641,14 @@ F22.Husk:
 	Aircraft:
 		TurnSpeed: 20
 		Speed: 180
-	SmokeTrailWhenDamaged:
-		Offset: -853,0,171
-		Interval: 2
-		MinDamage: Undamaged
+	LeavesTrails:
+		Offsets: -853,0,171
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
 	RevealsShroud:
 		Range: 13c0
 		Type: GroundPosition
@@ -7553,7 +7662,7 @@ TRANNODDA:
 		BuildPaletteOrder: 10
 		Prerequisites: afldra
 		Queue: Aircraft.Nodda
-		Description: Infantry Transport Helicopter.\n  Unarmed
+		Description: tda-desc-trannodda
 		BuildDuration: 150
 	RenderSprites:
 		Image: tran
@@ -7565,6 +7674,8 @@ ARTYFIRE:
 		Image: null
 	Tooltip:
 		Name:
+	EditorOnlyTooltip:
+		Name: Artillery Fire (dummy)
 	Valued:
 		Cost: 2000
 	Aircraft:
@@ -7578,6 +7689,7 @@ ARTYFIRE:
 		Type: AT-28
 	AttackBomber:
 		Armaments: gun
+		FacingTolerance: 8
 	Armament@GUNS:
 		Name: gun
 		Weapon: HeavyArtilleryShell
@@ -7607,7 +7719,7 @@ HELI:
 		BuildPaletteOrder: 20
 		Prerequisites: ~hpad, ~anyhq, ~techlevel.medium
 		Queue: Aircraft.Nod
-		Description: Attack Helicopter.\n  Strong vs Infantry, Light Vehicles and\n  Aircraft\n  Weak vs Tanks
+		Description: tda-desc-heli
 		BuildDuration: 270
 	Aircraft:
 		InitialFacing: 896
@@ -7668,12 +7780,12 @@ HELI:
 	AutoTarget:
 		InitialStance: HoldFire
 		InitialStanceAI: HoldFire
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	SelectionDecorations:
 	Selectable:
-		DecorationBounds: 30,24
+		DecorationBounds: 1280, 1024
 	WithAmmoPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -7705,7 +7817,7 @@ ORCA:
 		BuildPaletteOrder: 20
 		Prerequisites: ~hpad, ~anyhq, ~techlevel.medium
 		Queue: Aircraft.GDI
-		Description: Helicopter Gunship with AG Missiles.\n  Strong vs Buildings, Tanks\n  Weak vs Infantry
+		Description: tda-desc-orca
 		BuildDuration: 330
 	Aircraft:
 		InitialFacing: 896
@@ -7745,14 +7857,14 @@ ORCA:
 	AutoTarget:
 		InitialStance: HoldFire
 		InitialStanceAI: HoldFire
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	WithMoveAnimation:
 		MoveSequence: move
 	SelectionDecorations:
 	Selectable:
-		DecorationBounds: 30,24
+		DecorationBounds: 1280, 1024
 	WithAmmoPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -7785,6 +7897,7 @@ A10:
 		Type: AT-28
 	AttackBomber:
 		Armaments: gun, bombs
+		FacingTolerance: 8
 	Armament@GUNS:
 		Name: gun
 		Weapon: Vulcan
@@ -7823,10 +7936,14 @@ A10.Husk:
 	Aircraft:
 		TurnSpeed: 20
 		Speed: 180
-	SmokeTrailWhenDamaged:
-		Offset: -853,0,171
-		Interval: 2
-		MinDamage: Undamaged
+	LeavesTrails:
+		Offsets: -853,0,171
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
 	RevealsShroud:
 		Range: 13c0
 		Type: GroundPosition
@@ -7847,7 +7964,7 @@ TRAN:
 		BuildPaletteOrder: 10
 		Prerequisites: hpad
 		Queue: Aircraft.GDI, Aircraft.Nod
-		Description: Infantry Transport Helicopter.\n  Unarmed
+		Description: tda-desc-tran
 		BuildDuration: 150
 	Aircraft:
 		IdleBehavior: Land
@@ -7887,13 +8004,13 @@ TRAN:
 		PassengerFacing: 896
 	SpawnActorOnDeath:
 		Actor: TRAN.Husk
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	SelectionDecorations:
 	-ProducibleWithLevel:
 	Selectable:
-		DecorationBounds: 41,41
+		DecorationBounds: 1749, 1749
 		Class: Chinook
 	WithCargoPipsDecoration:
 		Position: BottomLeft
@@ -7938,7 +8055,7 @@ OSPREY:
 		BuildPaletteOrder: 10
 		Prerequisites: vehicleproduction
 		Queue: Aircraft.GDI, Aircraft.Nod, Aircraft.Nodda
-		Description: Vehicle And Infantry Transport Helicopter.\n  Unarmed
+		Description: tda-desc-osprey
 		BuildDuration: 150
 	Aircraft:
 		IdleBehavior: Land
@@ -7982,7 +8099,7 @@ OSPREY:
 		RequiresCondition: !airborne
 	SpawnActorOnDeath:
 		Actor: OSPREY.Husk
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	SelectionDecorations:
@@ -7994,7 +8111,7 @@ OSPREY:
 		MaxWeight: 5
 		PassengerFacing: 512
 	Selectable:
-		DecorationBounds: 66,52
+		DecorationBounds: 2816, 2218
 	WithCargoPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -8080,17 +8197,31 @@ C130:
 		Name: C-130
 	SpawnActorOnDeath:
 		Actor: C130.Husk
-	SmokeTrailWhenDamaged@0:
-		Offset: -432,560,0
-		Interval: 2
-	SmokeTrailWhenDamaged@1:
-		Offset: -432,-560,0
-		Interval: 2
+	LeavesTrails@0:
+		Offsets: -432,560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+		RequiresCondition: enable-smoke
+	LeavesTrails@1:
+		Offsets: -432,-560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+		RequiresCondition: enable-smoke
 	RejectsOrders:
 	Valued:
 		Cost: 100
 	RenderSprites:
 		PlayerPalette: playerRA
+	GrantConditionOnDamageState@SmokeTrail:
+		Condition: enable-smoke
 C130.Husk:
 	Inherits: ^PlaneHusk
 	Tooltip:
@@ -8098,14 +8229,22 @@ C130.Husk:
 	Aircraft:
 		TurnSpeed: 20
 		Speed: 149
-	SmokeTrailWhenDamaged@0:
-		Offset: -432,560,0
-		Interval: 2
-		MinDamage: Undamaged
-	SmokeTrailWhenDamaged@1:
-		Offset: -432,-560,0
-		Interval: 2
-		MinDamage: Undamaged
+	LeavesTrails@0:
+		Offsets: -432,560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
+	LeavesTrails@1:
+		Offsets: -432,-560,0
+		MovingInterval: 2
+		Image: smokey
+		StationaryInterval: 2
+		SpawnAtLastPosition: False
+		TrailWhileStationary: True
+		Type: CenterPosition
 	RenderSprites:
 		Image: c130
 		PlayerPalette: playerRA
@@ -8122,7 +8261,7 @@ SS:
 		BuildAtProductionType: Submarine
 		BuildPaletteOrder: 30
 		Prerequisites: ~shipyard_nod, ~shipyard_gdi, ~techlevel.low
-		Description: Submerged anti-ship unit\narmed with torpedoes.\nCan detect other submarines.\n  Strong vs Naval units\n  Weak vs Ground units, Aircraft\n  Special Ability: Submerge
+		Description: tda-desc-ss
 		BuildDuration: 210
 	Valued:
 		Cost: 700
@@ -8146,14 +8285,15 @@ SS:
 		TargetTypes: Underwater, Submarine
 		RequiresCondition: underwater
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 0
 		CloakDelay: 50
 		CloakSound: subshow1.aud
 		UncloakSound: subshow1.aud
 		CloakedCondition: underwater
-		Palette: submerged
+		CloakedPalette: submerged
 		PauseOnCondition: cloak-force-disabled
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: cloak-force-disabled
 		ValidDamageStates: Critical
@@ -8162,6 +8302,7 @@ SS:
 		LocalOffset: 0,-171,0, 0,171,0
 		FireDelay: 2
 	AttackFrontal:
+		FacingTolerance: 0
 	SelectionDecorations:
 	AutoTarget:
 		InitialStance: HoldFire
@@ -8170,15 +8311,15 @@ SS:
 	AutoTargetPriority@ATTACKANYTHING:
 		ValidTargets: Water, Underwater
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSubmarine
 		EmptyWeapon: UnitExplodeSubmarine
 	-MustBeDestroyed:
 	Selectable:
-		DecorationBounds: 38,38
+		DecorationBounds: 1621, 1621
 
 MSUB:
 	Inherits: ^Ship
@@ -8188,7 +8329,7 @@ MSUB:
 		BuildAtProductionType: Submarine
 		BuildPaletteOrder: 60
 		Prerequisites: ~shipyard_nod, ~shipyard_gdi, ~techlevel.high
-		Description: Submerged anti-ground siege unit\nwith anti-air capabilities.\nCan detect other submarines.\n  Strong vs Buildings, Ground units, Aircraft\n  Weak vs Naval units\n  Special Ability: Submerge
+		Description: tda-desc-msub
 		BuildDuration: 450
 	Valued:
 		Cost: 1500
@@ -8212,14 +8353,15 @@ MSUB:
 		TargetTypes: Underwater, Submarine
 		RequiresCondition: underwater
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 0
 		CloakDelay: 100
 		CloakSound: subshow1.aud
 		UncloakSound: subshow1.aud
 		CloakedCondition: underwater
-		Palette: submerged
+		CloakedPalette: submerged
 		PauseOnCondition: cloak-force-disabled
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: cloak-force-disabled
 		ValidDamageStates: Critical
@@ -8234,19 +8376,20 @@ MSUB:
 	AttackFrontal:
 		TargetFrozenActors: True
 		ForceFireIgnoresActors: True
+		FacingTolerance: 0
 	SelectionDecorations:
 	AutoTarget:
 		InitialStance: HoldFire
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSubmarine
 		EmptyWeapon: UnitExplodeSubmarine
 	-MustBeDestroyed:
 	Selectable:
-		DecorationBounds: 44,44
+		DecorationBounds: 1877, 1877
 
 PT:
 	Inherits: ^Ship
@@ -8256,7 +8399,7 @@ PT:
 		BuildAtProductionType: Boat
 		BuildPaletteOrder: 20
 		Prerequisites: ~shipyard_nod, ~shipyard_gdi, ~techlevel.low
-		Description: Light scout & support ship.\nCan detect submarines.\n  Strong vs Naval units\n  Weak vs Ground units, Aircraft
+		Description: tda-desc-pt
 		BuildDuration: 210
 	Valued:
 		Cost: 700
@@ -8292,11 +8435,11 @@ PT:
 	SelectionDecorations:
 	WithSpriteTurret:
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
 	Selectable:
-		DecorationBounds: 36,36
+		DecorationBounds: 1536, 1536
 
 GUNBOATX:
 	Inherits: ^Ship
@@ -8306,7 +8449,7 @@ GUNBOATX:
 		BuildAtProductionType: Boat
 		BuildPaletteOrder: 40
 		Prerequisites: ~shipyard_nod, ~shipyard_gdi, ~techlevel.medium
-		Description: Fast multi-role ship.\nCan detect submarines.\n  Strong vs Naval units, Vehicles, Aircraft\n  Weak vs Infantry
+		Description: tda-desc-gunboatx
 		BuildDuration: 330
 	Valued:
 		Cost: 1100
@@ -8340,11 +8483,11 @@ GUNBOATX:
 		Turret: primary
 		Sequence: primary
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
 	Selectable:
-		DecorationBounds: 38,38
+		DecorationBounds: 1621, 1621
 	RenderSprites:
 		PlayerPalette: playerRA
 
@@ -8356,7 +8499,7 @@ CA:
 		BuildAtProductionType: Boat
 		BuildPaletteOrder: 50
 		Prerequisites: ~shipyard_nod, ~shipyard_gdi, ~techlevel.high
-		Description: Very slow long-range ship.\n  Strong vs Buildings, Ground units\n  Weak vs Naval units, Aircraft
+		Description: tda-desc-ca
 		BuildDuration: 750
 	Valued:
 		Cost: 2500
@@ -8410,7 +8553,7 @@ CA:
 	WithSpriteTurret@SECONDARY:
 		Turret: secondary
 	Selectable:
-		DecorationBounds: 44,44
+		DecorationBounds: 1877, 1877
 
 LST:
 	Inherits: ^Ship
@@ -8441,7 +8584,8 @@ LST:
 	RevealsShroud:
 		Range: 7c0
 	WithFacingSpriteBody:
-	WithRoof:
+	WithIdleOverlay@roof:
+		Sequence: roof
 	WithCargo:
 		DisplayTypes: Infantry, Vehicle
 		LocalOffset: 390,-256,0, 390,256,0, 0,0,0, -390,-256,0, -390,256,0
@@ -8452,9 +8596,8 @@ LST:
 		LoadingCondition: notmobile
 	RenderSprites:
 		PlayerPalette: playerRA
-		Scale: 0.8
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 	WithCargoPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -8471,7 +8614,7 @@ LSTRA:
 		Queue: Ship, Ship.Nod, Ship.Nodda, Ship.GDI
 		BuildPaletteOrder: 10
 		Prerequisites: ~disabled, ~techlevel.low
-		Description: General-purpose naval transport.\nCan carry infantry and tanks.\n  Unarmed
+		Description: tda-desc-lstra
 	Valued:
 		Cost: 700
 	Tooltip:
@@ -8500,7 +8643,7 @@ LSTRA:
 		PassengerFacing: 0
 		LoadingCondition: notmobile
 	Selectable:
-		DecorationBounds: 36,36
+		DecorationBounds: 1536, 1536
 	WithCargoPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -8543,8 +8686,8 @@ BOAT:
 		Sequence: left # Just a work-around to avoid crash
 	-WithFacingSpriteBody:
 	Selectable:
-		Bounds: 42,24
-		DecorationBounds: 42,24
+		Bounds: 1792, 1024
+		DecorationBounds: 1792, 1024
 	AutoTarget:
 		AllowMovement: false
 	RejectsOrders:
@@ -8592,7 +8735,7 @@ GUNBOAT:
 	WithMuzzleOverlay:
 	SelectionDecorations:
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	WithSpriteTurret:
 	AutoTarget:
 	WithFacingSpriteBody:
@@ -8637,7 +8780,7 @@ SNIPER:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Infantry.GDI
-		Description: Sniper infantry.\n  Strong vs Infantry\n  Weak vs Vehicles
+		Description: tda-desc-sniper
 		BuildDuration: 150
 	Mobile:
 		Speed: 55
@@ -8659,6 +8802,7 @@ SNIPER:
 		Delay: 0
 		DelayRelativeTo: Attack
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 		-IdleSequences:
@@ -8690,7 +8834,7 @@ E2:
 		BuildPaletteOrder: 40
 		Prerequisites: ~anyhq, ~techlevel.medium, ~disabled
 		Queue: Infantry.GDI
-		Description: Fast infantry armed with grenades. \n  Strong vs Buildings, slow-moving targets
+		Description: tda-desc-e2
 		BuildDuration: 60
 	Mobile:
 		Speed: 48
@@ -8703,9 +8847,10 @@ E2:
 		LocalOffset: 0,0,427
 		FireDelay: 15
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: throw
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: GrenadierExplode
 		EmptyWeapon: GrenadierExplode
 		Chance: 50
@@ -8727,7 +8872,7 @@ MEDI:
 	Buildable:
 		Queue: Infantry.GDI
 		BuildPaletteOrder: 40
-		Description: Heals nearby infantry.\n  Unarmed
+		Description: tda-desc-medi
 		BuildDuration: 150
 	Valued:
 		Cost: 500
@@ -8750,6 +8895,7 @@ MEDI:
 		ForceTargetRelationships: Ally
 	AutoTarget:
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: heal
 		StandSequences: stand
@@ -8777,7 +8923,7 @@ MECH:
 		Queue: Infantry.GDI
 		BuildPaletteOrder: 40
 		Prerequisites: ~anyfix, ~techlevel.medium
-		Description: Repairs nearby vehicles and restores\nhusks to working condition by capturing them.\n  Unarmed
+		Description: tda-desc-mech
 		BuildDuration: 150
 	Valued:
 		Cost: 500
@@ -8804,6 +8950,7 @@ MECH:
 		ForceTargetRelationships: None
 	AttackFrontal:
 		Voice: Move
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: repair
 		StandSequences: stand
@@ -8824,7 +8971,7 @@ E1:
 	Buildable:
 		BuildPaletteOrder: 10
 		Queue: Infantry.GDI, Infantry.Nod, Infantry.Nodda
-		Description: General-purpose infantry.\n  Strong vs Infantry\n  Weak vs Vehicles
+		Description: tda-desc-e1
 		BuildDuration: 90
 	Mobile:
 		Speed: 57
@@ -8850,6 +8997,7 @@ E1:
 		LocalOffset: 0,0,427
 		FireDelay: 15
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		IdleSequences: idle1,idle2,idle3,idle4,idle5
 		AttackSequences:
@@ -8881,7 +9029,7 @@ E3:
 	Buildable:
 		BuildPaletteOrder: 20
 		Queue: Infantry.Nod, Infantry.Nodda, Infantry.GDI
-		Description: Anti-tank/Anti-aircraft infantry. \n  Strong vs Tanks, Aircraft\n  Weak vs Infantry
+		Description: tda-desc-e3
 		BuildDuration: 120
 	Mobile:
 		Speed: 55
@@ -8896,6 +9044,7 @@ E3:
 		LocalOffset: 256,43,341
 		FireDelay: 5
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 	Armament@PILLBOX:
@@ -8911,7 +9060,7 @@ E6:
 	Inherits@1: ^Infantry
 	Inherits@CanCaptureB: ^CanCaptureBuilding
 	Inherits@CanCaptureT: ^CanCaptureTransport
-	EngineerRepair:
+	InstantlyRepairs:
 	RepairsBridges:
 	CaptureNotification:
 		Notification: BuildingCaptured
@@ -8925,7 +9074,7 @@ E6:
 	Buildable:
 		BuildPaletteOrder: 30
 		Queue: Infantry.GDI, Infantry.Nod, Infantry.Nodda
-		Description: Damages and captures enemy structures.\n  Unarmed
+		Description: tda-desc-e6
 		BuildDuration: 150
 	Mobile:
 		Speed: 36
@@ -8950,7 +9099,7 @@ E4:
 		BuildPaletteOrder: 40
 		Prerequisites: ~anyhq, ~techlevel.medium
 		Queue: Infantry.Nod, Infantry.Nodda
-		Description: Advanced Anti-infantry unit.\n  Strong vs Infantry, Buildings\n  Weak vs Tanks
+		Description: tda-desc-e4
 		BuildDuration: 45
 		#BuildDuration: 270 (30 frames * 9 = 270) 270 / 6 squad members = 45
 		#contrary to 25 = 1 second, it seems that 30 is 1 second (with normal speed)
@@ -8966,6 +9115,7 @@ E4:
 		FireDelay: 1
 		MuzzleSequence: muzzle
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
@@ -8993,7 +9143,7 @@ E5:
 		BuildPaletteOrder: 50
 		Prerequisites: ~anytech, ~research_bio_nod, ~techlevel.high
 		Queue: Infantry.Nod, Infantry.Nodda
-		Description: Advanced general-purpose infantry.\n  Strong vs all Ground units
+		Description: tda-desc-e5
 		BuildDuration: 45
 	Mobile:
 		Speed: 40
@@ -9009,6 +9159,7 @@ E5:
 	GrantCondition@HasHazmat:
 		Condition: hazmatsuits
 	AttackFrontal:
+		FacingTolerance: 0
 	WithMuzzleOverlay:
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
@@ -9038,7 +9189,7 @@ ATSNIPER:
 		Prerequisites: ~disabled
 		BuildPaletteOrder: 10
 		Queue: Infantry.Nod
-		Description: Anti-Tank infantry.\n  Strong vs Tanks\n  Weak vs Anti-Infantry
+		Description: tda-desc-atsniper
 		BuildDuration: 90
 	Mobile:
 		Speed: 40
@@ -9050,6 +9201,7 @@ ATSNIPER:
 		Name: primary
 		Weapon: LaserS
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		IdleSequences: prone-stand2,prone-stand3,prone-stand4,prone-stand5,prone-stand6
 		AttackSequences:
@@ -9073,7 +9225,7 @@ SPECOPS:
 		BuildPaletteOrder: 65
 		Prerequisites: ~anytech, ~techlevel.high
 		Queue: Infantry.Nod
-		Description: Infiltrates enemy structures for intel or\nsabotage. Exact effect depends on the\nbuilding infiltrated.\nLoses disguise when attacking.\nCan detect cloaked units and other SpecOps.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft\n  Special Ability: Disguised
+		Description: tda-desc-specops
 		BuildDuration: 60
 	Valued:
 		Cost: 200
@@ -9090,7 +9242,6 @@ SPECOPS:
 		DisguisedCondition: disguise
 	Infiltrates:
 		EnterBehaviour: Dispose
-		PlayerExperience: 100
 		ValidRelationships: Enemy, Neutral
 		Types: SpyInfiltrate
 		Notification:
@@ -9113,6 +9264,7 @@ SPECOPS:
 	Armament:
 		Weapon: SilencedPPK
 	AttackFrontal:
+		FacingTolerance: 0
 	AttackMove:
 		Voice: Move
 	Voiced:
@@ -9201,7 +9353,7 @@ RMBO:
 		BuildPaletteOrder: 60
 		Prerequisites: ~anytech, ~techlevel.high
 		Queue: Infantry.GDI, Infantry.Nod, Infantry.Nodda
-		Description: Elite sniper infantry unit.\n  Strong vs Infantry, Buildings\n  Weak vs Vehicles
+		Description: tda-desc-rmbo
 		BuildLimit: 1
 		BuildDuration: 600
 	Mobile:
@@ -9227,6 +9379,7 @@ RMBO:
 		Weapon: Sniper
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AttackMove:
 		Voice: Attack
 	WithInfantryBody:
@@ -9258,7 +9411,7 @@ RENEGATE:
 		BuildPaletteOrder: 60
 		Prerequisites: ~anytech, ~techlevel.high
 		Queue: Infantry.GDI, Infantry.Nod, Infantry.Nodda
-		Description: Uncontrollable Lethal Commando Unit.\nIt will wonder around wreaking havoc\n Strong vs all ground targets\n Weak vs air and ani infantry units
+		Description: tda-desc-renegate
 		BuildLimit: 1
 		BuildDuration: 600
 	#\n Crates will give him new weapons
@@ -9280,6 +9433,7 @@ RENEGATE:
 		LocalOffset: 100,0,200
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AttackMove:
 		Voice: Attack
 	WithInfantryBody:
@@ -9311,7 +9465,7 @@ COMMANDER:
 	Buildable:
 		BuildPaletteOrder: 70
 		Queue: Infantry.Nod, Infantry.Nodda, Infantry.GDI
-		Description: Anti-tank/Anti-aircraft infantry. \n  Strong vs Tanks, Aircraft\n  Weak vs Infantry
+		Description: tda-desc-commander
 		Prerequisites: ~disabled
 		BuildDuration: 150
 	Mobile:
@@ -9325,6 +9479,7 @@ COMMANDER:
 	Armament:
 		Weapon: USP45
 	AttackFrontal:
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 		StandSequences: stand
@@ -9357,8 +9512,8 @@ TREX:
 	Armament:
 		Weapon: teeth
 	Selectable:
-		Bounds: 48,36,2,1
-		DecorationBounds: 52,38
+		Bounds: 2048, 1536, 85, 42
+		DecorationBounds: 2218, 1621
 	SelectionDecorations:
 	Buildable:
 		Description: Bipedal carnivore with a massive skull
@@ -9373,7 +9528,7 @@ TRIC:
 	Buildable:
 		Description: Quadruped with large bony frill and three horns
 	Selectable:
-		DecorationBounds: 34,24,0,2
+		DecorationBounds: 1450, 1024, 0, 85
 
 RAPT:
 	Inherits: ^DINO
@@ -9409,7 +9564,7 @@ VICE:
 		Speed: 71
 	SelectionDecorations:
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 	Targetable:
 		TargetTypes: Ground, Creep
 	AutoTarget:
@@ -9428,6 +9583,7 @@ VICE:
 		MuzzleSequence: muzzle
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	BodyOrientation:
 		QuantizedFacings: 8
 	WithSpriteBody:
@@ -9455,7 +9611,7 @@ PVICE:
 	Tooltip:
 	ActorLostNotification:
 	Buildable:
-		Description: Mutated abomination that spits liquid Tiberium.\n  Strong vs Infantry, Buildings\n  Weak vs Aircraft
+		Description: tda-desc-pvice
 	Sandworm:
 		WanderMoveRadius: 5
 
@@ -9521,7 +9677,7 @@ CIV_CHURCH:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^2x2Shape
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -9668,7 +9824,7 @@ MISS:
 		OwnerType: InternalName
 		InternalOwner: Neutral
 	Selectable:
-		Bounds: 72,48
+		Bounds: 3072, 2048
 
 BARR:
 	Inherits: ^TechBuilding
@@ -9702,7 +9858,8 @@ BARR:
 	ProductionQueue@nullfornow:
 		Type: Mercs
 		Group: Infantry
-		LowPowerModifier: 0
+		# The original value was 0. The engine now refuses to load with 0 (minimum is 1), and 1 is the closest legal value.
+		LowPowerModifier: 1
 	ProductionBar:
 		ProductionType: Mercs
 	Power:
@@ -9710,8 +9867,8 @@ BARR:
 	ProvidesPrerequisite@buildingname:
 	SelectionDecorations:
 	Selectable:
-		Bounds: 48,42,0,-5
-		DecorationBounds: 48,42,0,-5
+		Bounds: 2048, 1792, 0, -213
+		DecorationBounds: 2048, 1792, 0, -213
 	RenderSprites:
 		PlayerPalette: playerRA
 	SpawnActorOnDeath:
@@ -9736,8 +9893,8 @@ FIXN:
 		Amount: 0
 	SelectionDecorations:
 	Selectable:
-		Bounds: 72,48
-		DecorationBounds: 72,72,0,0
+		Bounds: 3072, 2048
+		DecorationBounds: 3072, 3072, 0, 0
 	WithIdleOverlay@ROOF:
 		Sequence: idle-roof
 	BodyOrientation:
@@ -9797,7 +9954,7 @@ PORT:
 		Amount: 0
 	MustBeDestroyed:
 		RequiredForShortGame: false
-	-EngineerRepairable:
+	-InstantlyRepairable:
 	Targetable:
 		TargetTypes: null
 		RequiresCondition: !being-demolished
@@ -9917,7 +10074,7 @@ BARR_DES:
 	EditorOnlyTooltip:
 		Name: Use this
 	Selectable:
-		DecorationBounds: 48,42,0,-5
+		DecorationBounds: 2048, 1792, 0, -213
 
 FIXN_DES:
 	Inherits: ^TechBuilding
@@ -9940,8 +10097,8 @@ FIXN_DES:
 		ForceHealthPercentage: 10
 		SkipMakeAnims: True
 	Selectable:
-		Bounds: 48,42,0,-5
-		DecorationBounds: 48,42,0,-5
+		Bounds: 2048, 1792, 0, -213
+		DecorationBounds: 2048, 1792, 0, -213
 	WithIdleOverlay@ROOF:
 		Sequence: idle-roof
 	WithBuildingBib:
@@ -11440,7 +11597,7 @@ BRIDGE1:
 		Actor: bridgehut
 		SpawnOffset: 0,2
 	Interactable:
-		Bounds: 96,96
+		Bounds: 4096, 4096
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -11460,7 +11617,7 @@ BRIDGE2:
 		Actor: bridgehut
 		SpawnOffset: 2,2
 	Interactable:
-		Bounds: 120,120
+		Bounds: 5120, 5120
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -11480,7 +11637,7 @@ BRIDGE3:
 		Actor: bridgehut
 		SpawnOffset: 1,2
 	Interactable:
-		Bounds: 144,120
+		Bounds: 6144, 5120
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -11500,7 +11657,7 @@ BRIDGE4:
 		Actor: bridgehut
 		SpawnOffset: 3,2
 	Interactable:
-		Bounds: 144,96
+		Bounds: 6144, 4096
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -11511,7 +11668,7 @@ BRIDGEHUT:
 		Footprint: __ __
 		Dimensions: 2,2
 	Selectable:
-		Bounds: 48,48
+		Bounds: 2048, 2048
 		Priority: 2
 	LegacyBridgeHut:
 	Targetable:
@@ -11523,7 +11680,7 @@ BRIDGEHUT.small:
 		Footprint: _
 		Dimensions: 1,1
 	Selectable:
-		Bounds: 24,24
+		Bounds: 1024, 1024
 		Priority: 2
 	LegacyBridgeHut:
 	Targetable:

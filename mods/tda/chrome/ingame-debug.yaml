@@ -1,14 +1,14 @@
 Container@DEBUG_PANEL:
 	Logic: DebugMenuLogic
-	Width: PARENT_RIGHT
-	Height: PARENT_BOTTOM
+	Width: PARENT_WIDTH
+	Height: PARENT_HEIGHT
 	Children:
 		Label@TITLE:
 			Y: 26
 			Font: Bold
 			Text: Debug Options
 			Align: Center
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 		Checkbox@INSTANT_BUILD:
 			X: 45
 			Y: 45
@@ -80,7 +80,7 @@ Container@DEBUG_PANEL:
 			Font: Bold
 			Text: Visualizations
 			Align: Center
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 		Checkbox@SHOW_UNIT_PATHS:
 			X: 45
 			Y: 275

@@ -1,38 +1,42 @@
 Container@MAINMENU_INTRODUCTION_PROMPT:
 	Logic: IntroductionPromptLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 600
 	Height: 350
 	Children:
+		ScrollPanel@SETTINGS_SCROLLPANEL:
+			Visible: false
+			Width: 1
+			Height: 1
 		Label@TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 25
 			Font: BigBold
 			Contrast: true
 			Align: Center
 			Text: Establishing Battlefield Control
 		Background@bg:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Background: panel-black
 			Children:
 				Label@DESC_A:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Y: 15
 					Height: 16
 					Font: Regular
 					Align: Center
 					Text: Welcome back Commander! Initialize combat parameters using the options below.
 				Label@DESC_B:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Y: 33
 					Height: 16
 					Font: Regular
 					Align: Center
 					Text: Additional options can be configured later from the Settings menu.
 				Label@PROFILE_TITLE:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Y: 60
 					Height: 25
 					Font: Bold
@@ -58,7 +62,6 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 					Height: 25
 					Text: Preferred Color:
 					Align: Right
-				ColorPreviewManager@COLOR_MANAGER:
 				DropDownButton@PLAYERCOLOR:
 					X: 415 + 60
 					Y: 90
@@ -70,10 +73,10 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 						ColorBlock@COLORBLOCK:
 							X: 5
 							Y: 6
-							Width: PARENT_RIGHT - 35
-							Height: PARENT_BOTTOM - 12
+							Width: PARENT_WIDTH - 35
+							Height: PARENT_HEIGHT - 12
 				Label@INPUT_TITLE:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Y: 120
 					Height: 25
 					Font: Bold
@@ -103,7 +106,7 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 				Container@MOUSE_CONTROL_DESC_CLASSIC:
 					X: 25
 					Y: 180
-					Width: PARENT_RIGHT - 50
+					Width: PARENT_WIDTH - 50
 					Children:
 						LabelWithHighlight@DESC_SELECTION:
 							Height: 16
@@ -157,7 +160,7 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 				Container@MOUSE_CONTROL_DESC_MODERN:
 					X: 25
 					Y: 180
-					Width: PARENT_RIGHT - 50
+					Width: PARENT_WIDTH - 50
 					Children:
 						LabelWithHighlight@DESC_SELECTION:
 							Height: 16
@@ -209,7 +212,7 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 							Font: Small
 							Text: or by moving the cursor to the edge of the screen
 				Label@INPUT_TITLE:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Y: 250
 					Height: 25
 					Font: Bold
@@ -249,8 +252,8 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 					Font: Regular
 					Text: Increase Cursor Size
 		Button@CONTINUE_BUTTON:
-			X: PARENT_RIGHT - WIDTH
-			Y: PARENT_BOTTOM - 1
+			X: PARENT_WIDTH - WIDTH
+			Y: PARENT_HEIGHT - 1
 			Width: 140
 			Height: 35
 			Text: Continue
@@ -259,41 +262,41 @@ Container@MAINMENU_INTRODUCTION_PROMPT:
 
 Container@MAINMENU_SYSTEM_INFO_PROMPT:
 	Logic: SystemInfoPromptLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 600
 	Height: 350
 	Children:
 		Label@TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 25
 			Font: BigBold
 			Contrast: true
 			Align: Center
 			Text: Establishing Battlefield Control
 		Background@bg:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Background: panel-black
 			Children:
 				Label@PROMPT_TEXT_A:
 					X: 15
 					Y: 15
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					Height: 16
 					Align: Center
 					Text: We would like to collect some details that will help us optimize OpenRA.
 				Label@PROMPT_TEXT_B:
 					X: 15
 					Y: 33
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					Height: 16
 					Align: Center
 					Text: With your permission, the following anonymous system data will be sent:
 				ScrollPanel@SYSINFO_DATA:
 					X: 15
 					Y: 63
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					TopBottomSpacing: 4
 					ItemSpacing: 4
 					Height: 240
@@ -311,8 +314,8 @@ Container@MAINMENU_SYSTEM_INFO_PROMPT:
 					Font: Regular
 					Text: Send System Information
 		Button@CONTINUE_BUTTON:
-			X: PARENT_RIGHT - WIDTH
-			Y: PARENT_BOTTOM - 1
+			X: PARENT_WIDTH - WIDTH
+			Y: PARENT_HEIGHT - 1
 			Width: 140
 			Height: 35
 			Text: Continue

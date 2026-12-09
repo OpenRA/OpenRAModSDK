@@ -1,6 +1,6 @@
 Container@SKIRMISH_STATS:
-	Height: PARENT_BOTTOM
-	Width: PARENT_RIGHT
+	Height: PARENT_HEIGHT
+	Width: PARENT_WIDTH
 	Logic: GameInfoStatsLogic
 	Children:
 		Container@OBJECTIVE:
@@ -16,7 +16,7 @@ Container@SKIRMISH_STATS:
 				Label@STATS_STATUS:
 					X: 100
 					Y: 12
-					Width: PARENT_RIGHT - 10
+					Width: PARENT_WIDTH - 10
 					Height: 25
 					Font: MediumBold
 				Checkbox@STATS_CHECKBOX:
@@ -55,6 +55,13 @@ Container@SKIRMISH_STATS:
 					Text: Score
 					Font: Bold
 					Align: Right
+				Label@ACTIONS:
+					X: 170
+					Y: 1
+					Width: 50
+					Height: 25
+					Text: label-stats-actions
+					Font: Bold
 		ScrollPanel@PLAYER_LIST:
 			X: 15
 			Y: 105
@@ -63,7 +70,7 @@ Container@SKIRMISH_STATS:
 			ItemSpacing: 5
 			Children:
 				ScrollItem@TEAM_TEMPLATE:
-					Width: PARENT_RIGHT - 27
+					Width: PARENT_WIDTH - 27
 					Height: 20
 					X: 2
 					Visible: false
@@ -82,7 +89,7 @@ Container@SKIRMISH_STATS:
 							Font: Bold
 							Align: Right
 				Container@PLAYER_TEMPLATE:
-					Width: PARENT_RIGHT - 27
+					Width: PARENT_WIDTH - 27
 					Height: 25
 					X: 2
 					Children:
@@ -109,19 +116,38 @@ Container@SKIRMISH_STATS:
 							Y: 4
 							Width: 32
 							Height: 16
-						Label@FACTION:
+						LabelWithTooltip@FACTION:
 							X: 264
 							Width: 86
 							Height: 25
 							Shadow: True
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@SCORE:
 							X: 360
 							Width: 75
 							Height: 25
 							Align: Right
 							Shadow: True
+						Checkbox@MUTE:
+							X: 171
+							Width: 25
+							Height: 25
+							Checkmark: mute
+							Background: checkbox-toggle
+							TooltipContainer: TOOLTIP_CONTAINER
+						Button@KICK:
+							X: 196
+							Width: 24
+							Height: 25
+							Children:
+								Image:
+									ImageCollection: lobby-bits
+									ImageName: kick
+									X: 6
+									Y: 8
 				Container@SPECTATOR_TEMPLATE:
-					Width: PARENT_RIGHT - 27
+					Width: PARENT_WIDTH - 27
 					Height: 25
 					X: 2
 					Children:
@@ -143,6 +169,13 @@ Container@SKIRMISH_STATS:
 							Width: 166
 							Height: 25
 							Shadow: True
+						Checkbox@MUTE:
+							X: 168
+							Width: 25
+							Height: 25
+							Checkmark: mute
+							Background: checkbox-toggle
+							TooltipContainer: TOOLTIP_CONTAINER
 						Button@KICK:
 							X: 195
 							Width: 24

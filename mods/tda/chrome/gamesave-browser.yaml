@@ -1,12 +1,12 @@
 Container@GAMESAVE_BROWSER_PANEL:
 	Logic: GameSaveBrowserLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - HEIGHT) / 2
 	Width: 600
 	Height: 400
 	Children:
 		Label@LOAD_TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
@@ -14,7 +14,7 @@ Container@GAMESAVE_BROWSER_PANEL:
 			Text: Load game
 			Visible: False
 		Label@SAVE_TITLE:
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
@@ -22,29 +22,29 @@ Container@GAMESAVE_BROWSER_PANEL:
 			Text: Save game
 			Visible: False
 		Background@bg:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Background: panel-black
 			Children:
 				ScrollPanel@GAME_LIST:
 					X: 10
 					Y: 10
-					Width: PARENT_RIGHT - 20
-					Height: PARENT_BOTTOM - 20
+					Width: PARENT_WIDTH - 20
+					Height: PARENT_HEIGHT - 20
 					Children:
 						ScrollItem@NEW_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 25
 							X: 2
 							Visible: false
 							Children:
 								Label@TITLE:
-									Width: PARENT_RIGHT
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH
+									Height: PARENT_HEIGHT
 									Align: Center
 									Text: [CREATE NEW FILE]
 						ScrollItem@GAME_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 25
 							X: 2
 							Visible: false
@@ -52,65 +52,65 @@ Container@GAMESAVE_BROWSER_PANEL:
 							Children:
 								LabelWithTooltip@TITLE:
 									X: 10
-									Width: PARENT_RIGHT - 200 - 10
+									Width: PARENT_WIDTH - 200 - 10
 									Height: 25
 									TooltipContainer: GAMESAVE_TOOLTIP_CONTAINER
 									TooltipTemplate: SIMPLE_TOOLTIP
 								Label@DATE:
-									X: PARENT_RIGHT - WIDTH - 10
+									X: PARENT_WIDTH - WIDTH - 10
 									Width: 200
 									Height: 25
 									Align: Right
 				Container@SAVE_WIDGETS:
 					X: 10
-					Y: PARENT_BOTTOM - 35
-					Width: PARENT_RIGHT - 20
+					Y: PARENT_HEIGHT - 35
+					Width: PARENT_WIDTH - 20
 					Height: 35
 					Visible: False
 					Children:
 						TextField@SAVE_TEXTFIELD:
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Type: Filename
 				Button@CANCEL_BUTTON:
 					Key: escape
 					X: 0
-					Y: PARENT_BOTTOM - 1
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Back
 				Button@DELETE_ALL_BUTTON:
-					X: PARENT_RIGHT - 330 - WIDTH
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - 330 - WIDTH
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Delete All
 				Button@DELETE_BUTTON:
-					X: PARENT_RIGHT - 220 - WIDTH
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - 220 - WIDTH
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Delete
 					Key: Delete
 				Button@RENAME_BUTTON:
-					X: PARENT_RIGHT - 110 - WIDTH
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - 110 - WIDTH
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Rename
 					Key: F2
 				Button@LOAD_BUTTON:
 					Key: return
-					X: PARENT_RIGHT - WIDTH
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - WIDTH
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Load
 					Visible: False
 				Button@SAVE_BUTTON:
 					Key: return
-					X: PARENT_RIGHT - WIDTH
-					Y: PARENT_BOTTOM - 1
+					X: PARENT_WIDTH - WIDTH
+					Y: PARENT_HEIGHT - 1
 					Width: 100
 					Height: 35
 					Text: Save

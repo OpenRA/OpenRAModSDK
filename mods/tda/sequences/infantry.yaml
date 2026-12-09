@@ -1,4 +1,6 @@
 commander:
+	Defaults:
+		Filename: commander.shp
 	stand:
 		Facings: 8
 	run:
@@ -42,14 +44,18 @@ commander:
 		Start: 249
 		Length: 11
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 1600
 		ZOffset: -511
-	icon: commandericon
+	icon:
+		Filename: commandericon.shp
 
 specops:
+	Defaults:
+		Filename: specops.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -90,7 +96,8 @@ specops:
 	die6:
 		Start: 193
 		Length: 7
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
@@ -112,9 +119,12 @@ specops:
 		Start: 192
 		Length: 8
 		Facings: 8
-	icon: specopsicon
+	icon:
+		Filename: specopsicon.shp
 
 medi:
+	Defaults:
+		Filename: medi.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -158,7 +168,8 @@ medi:
 	die6:
 		Start: 193
 		Length: 7
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
@@ -176,9 +187,12 @@ medi:
 		Length: 4
 		Facings: 8
 		Tick: 100
-	icon: mediicon
+	icon:
+		Filename: mediicon.shp
 
 mech:
+	Defaults:
+		Filename: mech.shp
 	stand:
 		Facings: 8
 	run:
@@ -220,7 +234,8 @@ mech:
 	die6:
 		Start: 193
 		Length: 7
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
@@ -234,40 +249,51 @@ mech:
 		Length: 4
 		Facings: 8
 		Tick: 100
-	icon: mechicon
+	icon:
+		Filename: mechicon.shp
 
 vice:
 	idle:
+		Filename: vice.shp
 		Length: *
 	muzzle:
 		Combine:
-			chem-n:
+			0:
+				Filename: chem-n.shp
 				Length: *
 				Offset: 1,2
-			chem-nw:
+			1:
+				Filename: chem-nw.shp
 				Length: *
 				Offset: 8,2
-			chem-w:
+			2:
+				Filename: chem-w.shp
 				Length: *
 				Offset: 8,-3
-			chem-sw:
+			3:
+				Filename: chem-sw.shp
 				Length: *
 				Offset: 7,-6
-			chem-s:
+			4:
+				Filename: chem-s.shp
 				Length: *
 				Offset: 1,-6
-			chem-se:
+			5:
+				Filename: chem-se.shp
 				Length: *
 				Offset: -5,-6
-			chem-e:
+			6:
+				Filename: chem-e.shp
 				Length: *
 				Offset: -7,-3
-			chem-ne:
+			7:
+				Filename: chem-ne.shp
 				Length: *
 				Offset: -3,2
 		Facings: 8
 		Length: 13
-	icon: viceicnh
+	icon:
+		Filename: viceicnh.shp
 
 sniper:
 	stand:
@@ -345,17 +371,31 @@ sniper:
 		Start: 366
 		Length: 11
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		TilesetFilenames:
+			DESERT: e1rot.des
+			WINTER: e1rot.win
+			SNOW: e1rot.sno
+			TEMPERAT: e1rot.tem
+			JUNGLE: e1rot.jun
 		Start: 16
 		Length: 4
 		Tick: 1600
 		ZOffset: -511
-	icon: snipericon.tem
-		AddExtension: False
+	icon:
+		Filename: snipericon.tem
+		TilesetFilenames:
 	Defaults:
-		UseTilesetExtension: true
+		TilesetFilenames:
+			DESERT: sniper.des
+			WINTER: sniper.win
+			SNOW: sniper.sno
+			TEMPERAT: sniper.tem
+			JUNGLE: sniper.jun
 
 atsniper:
+	Defaults:
+		Filename: atsniper.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -447,18 +487,23 @@ atsniper:
 		Start: 285
 		Length: 11
 		Tick: 80
-	die-crushed: e3rot
+	die-crushed:
+		Filename: e3rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: e1icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e1icnh.tem
 
 pvice:
 	Inherits: vice
+	Defaults:
+		Filename: pvice.shp
 
 e1:
+	Defaults:
+		Filename: e1.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -555,18 +600,22 @@ e1:
 		Start: 366
 		Length: 11
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 1600
 		ZOffset: -511
-	icon: e1icnh.tem
-		AddExtension: False
-	garrison-muzzle: minigun
+	icon:
+		Filename: e1icnh.tem
+	garrison-muzzle:
+		Filename: minigun.shp
 		Length: 6
 		Facings: 8
 
 e2:
+	Defaults:
+		Filename: e2.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -643,15 +692,18 @@ e2:
 		Start: 494
 		Length: 11
 		Tick: 80
-	die-crushed: e2rot
+	die-crushed:
+		Filename: e2rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: e2icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e2icnh.tem
 
 e3:
+	Defaults:
+		Filename: e3.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -728,15 +780,18 @@ e3:
 		Start: 382
 		Length: 11
 		Tick: 80
-	die-crushed: e3rot
+	die-crushed:
+		Filename: e3rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: e3icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e3icnh.tem
 
 e4:
+	Defaults:
+		Filename: e4.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -813,43 +868,55 @@ e4:
 		Start: 494
 		Length: 10
 		Tick: 80
-	die-crushed: e4rot
+	die-crushed:
+		Filename: e4rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
 	muzzle:
+		Filename:
 		Combine:
-			flame-n:
+			0:
+				Filename: flame-n.shp
 				Length: *
 				Offset: 1,6
-			flame-nw:
+			1:
+				Filename: flame-nw.shp
 				Length: *
 				Offset: 8,7
-			flame-w:
+			2:
+				Filename: flame-w.shp
 				Length: *
 				Offset: 8,2
-			flame-sw:
+			3:
+				Filename: flame-sw.shp
 				Length: *
 				Offset: 7,-2
-			flame-s:
+			4:
+				Filename: flame-s.shp
 				Length: *
 				Offset: 1,-2
-			flame-se:
+			5:
+				Filename: flame-se.shp
 				Length: *
 				Offset: -5,-2
-			flame-e:
+			6:
+				Filename: flame-e.shp
 				Length: *
 				Offset: -7,2
-			flame-ne:
+			7:
+				Filename: flame-ne.shp
 				Length: *
 				Offset: -7,8
 		Facings: 8
 		Length: 13
-	icon: e4icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e4icnh.tem
 
 e5:
+	Defaults:
+		Filename: e5.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -926,43 +993,55 @@ e5:
 		Start: 494
 		Length: 10
 		Tick: 80
-	die-crushed: e4rot
+	die-crushed:
+		Filename: e4rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
 	muzzle:
+		Filename:
 		Combine:
-			chem-n:
+			0:
+				Filename: chem-n.shp
 				Length: *
 				Offset: 1,2
-			chem-nw:
+			1:
+				Filename: chem-nw.shp
 				Length: *
 				Offset: 8,2
-			chem-w:
+			2:
+				Filename: chem-w.shp
 				Length: *
 				Offset: 8,-3
-			chem-sw:
+			3:
+				Filename: chem-sw.shp
 				Length: *
 				Offset: 7,-6
-			chem-s:
+			4:
+				Filename: chem-s.shp
 				Length: *
 				Offset: 1,-6
-			chem-se:
+			5:
+				Filename: chem-se.shp
 				Length: *
 				Offset: -5,-6
-			chem-e:
+			6:
+				Filename: chem-e.shp
 				Length: *
 				Offset: -7,-3
-			chem-ne:
+			7:
+				Filename: chem-ne.shp
 				Length: *
 				Offset: -3,2
 		Facings: 8
 		Length: 13
-	icon: e5icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e5icnh.tem
 
 e6:
+	Defaults:
+		Filename: e6.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -1031,15 +1110,18 @@ e6:
 		Start: 130
 		Length: 4
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: e6icnh.tem
-		AddExtension: False
+	icon:
+		Filename: e6icnh.tem
 
 e6a:
+	Defaults:
+		Filename: e6a.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -1108,15 +1190,18 @@ e6a:
 		Start: 130
 		Length: 4
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: e6aicnh.tem
-		AddExtension: False
+	icon:
+		Filename: e6aicnh.tem
 
 rmbo:
+	Defaults:
+		Filename: rmbo.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -1197,15 +1282,18 @@ rmbo:
 		Start: 308
 		Length: 4
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: rmboicnh.tem
-		AddExtension: False
+	icon:
+		Filename: rmboicnh.tem
 
 renegate:
+	Defaults:
+		Filename: renegate.shp
 	stand:
 		Facings: 8
 	stand2:
@@ -1286,10 +1374,11 @@ renegate:
 		Start: 308
 		Length: 4
 		Tick: 80
-	die-crushed: e1rot
+	die-crushed:
+		Filename: e1rot.shp
 		Start: 16
 		Length: 4
 		Tick: 8000
 		ZOffset: -511
-	icon: renegateicnh.tem
-		AddExtension: False
+	icon:
+		Filename: renegateicnh.tem

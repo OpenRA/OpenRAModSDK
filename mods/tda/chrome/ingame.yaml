@@ -10,8 +10,7 @@ Container@INGAME_ROOT:
 				TakeScreenshotKey: TakeScreenshot
 				MuteAudioKey: ToggleMute
 		LogicKeyListener@WORLD_KEYHANDLER:
-			Logic: CycleBasesHotkeyLogic, CycleProductionActorsHotkeyLogic, CycleHarvestersHotkeyLogic, JumpToLastEventHotkeyLogic, JumpToSelectedActorsHotkeyLogic, ResetZoomHotkeyLogic, TogglePlayerStanceColorHotkeyLogic, CycleStatusBarsHotkeyLogic, PauseHotkeyLogic, RemoveFromControlGroupHotkeyLogic
-				RemoveFromControlGroupKey: RemoveFromControlGroup
+			Logic: CycleBasesHotkeyLogic, CycleProductionActorsHotkeyLogic, CycleHarvestersHotkeyLogic, JumpToLastEventHotkeyLogic, JumpToSelectedActorsHotkeyLogic, ResetZoomHotkeyLogic, TogglePlayerStanceColorHotkeyLogic, CycleStatusBarsHotkeyLogic, PauseHotkeyLogic, SelectUnitsByTypeHotkeyLogic, SelectAllUnitsHotkeyLogic
 				CycleBasesKey: CycleBase
 				CycleProductionActorsKey: CycleProductionBuildings
 				CycleHarvestersKey: CycleHarvesters
@@ -21,13 +20,15 @@ Container@INGAME_ROOT:
 				TogglePlayerStanceColorKey: TogglePlayerStanceColor
 				CycleStatusBarsKey: CycleStatusBars
 				PauseKey: Pause
+				SelectAllUnitsKey: SelectAllUnits
+				SelectUnitsByTypeKey: SelectUnitsByType
 		Container@WORLD_ROOT:
 			Logic: LoadIngamePerfLogic
 			Children:
 				LogicTicker@DISCONNECT_WATCHER:
 					Logic: DisconnectWatcherLogic
 				Label@MISSION_TEXT:
-					X: WINDOW_RIGHT / 2 - 256
+					X: WINDOW_WIDTH / 2 - 256
 					Y: 22
 					Width: 512
 					Height: 25
@@ -35,14 +36,12 @@ Container@INGAME_ROOT:
 					Align: Center
 					Contrast: true
 				StrategicProgress@STRATEGIC_PROGRESS:
-					X: WINDOW_RIGHT / 2
+					X: WINDOW_WIDTH / 2
 					Y: 40
 				Container@PERF_ROOT:
 				WorldInteractionController@INTERACTION_CONTROLLER:
-					Width: WINDOW_RIGHT
-					Height: WINDOW_BOTTOM
-					SelectAllKey: SelectAllUnits
-					SelectSameTypeKey: SelectUnitsByType
+					Width: WINDOW_WIDTH
+					Height: WINDOW_HEIGHT
 				Container@PLAYER_ROOT:
 		Container@MENU_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
@@ -52,15 +51,15 @@ Container@PERF_WIDGETS:
 	Logic: PerfDebugLogic
 	Children:
 		Label@PERF_TEXT:
-			X: WINDOW_RIGHT - 200
-			Y: WINDOW_BOTTOM - 70
+			X: WINDOW_WIDTH - 200
+			Y: WINDOW_HEIGHT - 70
 			Width: 170
 			Height: 40
 			Contrast: true
 			VAlign: Top
 		Background@GRAPH_BG:
 			X: 5
-			Y: WINDOW_BOTTOM - HEIGHT - 56
+			Y: WINDOW_HEIGHT - HEIGHT - 56
 			Width: 220
 			Height: 220
 			Background: panel-black
@@ -72,11 +71,12 @@ Container@PERF_WIDGETS:
 					Height: 200
 
 Container@OBSERVER_WIDGETS:
-	Logic: MenuButtonsChromeLogic
+	Logic: MenuButtonsChromeLogic, LoadIngameChatLogic
 	Children:
+		Container@CHAT_ROOT:
 		ViewportController:
-			Width: WINDOW_RIGHT
-			Height: WINDOW_BOTTOM
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
 			TooltipContainer: TOOLTIP_CONTAINER
 			ZoomInKey: ZoomIn
 			ZoomOutKey: ZoomOut
@@ -93,12 +93,12 @@ Container@OBSERVER_WIDGETS:
 			BookmarkKeyCount: 4
 		Container@GAME_TIMER_BLOCK:
 			Logic: GameTimerLogic
-			X: WINDOW_RIGHT / 2 - WIDTH
+			X: WINDOW_WIDTH / 2 - WIDTH
 			Width: 100
 			Height: 55
 			Children:
 				LabelWithTooltip@GAME_TIMER:
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 30
 					Align: Center
 					Font: Title
@@ -107,27 +107,27 @@ Container@OBSERVER_WIDGETS:
 					TooltipTemplate: SIMPLE_TOOLTIP
 				Label@GAME_TIMER_STATUS:
 					Y: 35
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 15
 					Align: Center
 					Font: Bold
 					Contrast: true
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
-			X: WINDOW_RIGHT - WIDTH - 295
+			X: WINDOW_WIDTH - WIDTH - 295
 			Y: 5
 			Width: 200
 			Height: 25
 			Children:
 				Image@ICON:
-					X: PARENT_RIGHT - WIDTH
+					X: PARENT_WIDTH - WIDTH
 					Y: 1
 					Width: 24
 					Height: 24
 					ImageCollection: sidebar-bits
 					ImageName: indicator-muted
 				Label@LABEL:
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					Height: 25
 					Align: Right
 					Text: Audio Muted
@@ -135,7 +135,7 @@ Container@OBSERVER_WIDGETS:
 		LogicKeyListener@OBSERVER_KEY_LISTENER:
 		MenuButton@OPTIONS_BUTTON:
 			Key: escape
-			X: WINDOW_RIGHT - 260 - WIDTH
+			X: WINDOW_WIDTH - 260 - WIDTH
 			Y: 5
 			Width: 30
 			Height: 25
@@ -149,7 +149,7 @@ Container@OBSERVER_WIDGETS:
 					ImageCollection: order-icons
 					ImageName: options
 		Background@RADAR:
-			X: WINDOW_RIGHT - WIDTH - 5
+			X: WINDOW_WIDTH - WIDTH - 5
 			Y: 5
 			Width: 256
 			Height: 256
@@ -158,17 +158,17 @@ Container@OBSERVER_WIDGETS:
 				Radar:
 					X: 1
 					Y: 1
-					Width: PARENT_RIGHT - 2
-					Height: PARENT_BOTTOM - 2
-				VqaPlayer@PLAYER:
+					Width: PARENT_WIDTH - 2
+					Height: PARENT_HEIGHT - 2
+				VideoPlayer@PLAYER:
 					X: 1
 					Y: 1
-					Width: PARENT_RIGHT - 2
-					Height: PARENT_BOTTOM - 2
+					Width: PARENT_WIDTH - 2
+					Height: PARENT_HEIGHT - 2
 					Skippable: false
 		Background@REPLAY_PLAYER:
 			Logic: ReplayControlBarLogic
-			X: WINDOW_RIGHT - WIDTH - 5
+			X: WINDOW_WIDTH - WIDTH - 5
 			Y: 283
 			Width: 256
 			Height: 46
@@ -257,7 +257,7 @@ Container@OBSERVER_WIDGETS:
 			Logic: ObserverShroudSelectorLogic
 				CombinedViewKey: ObserverCombinedView
 				WorldViewKey: ObserverWorldView
-			X: WINDOW_RIGHT - WIDTH - 5
+			X: WINDOW_WIDTH - WIDTH - 5
 			Y: 260
 			Width: 256
 			Height: 25
@@ -276,7 +276,7 @@ Container@OBSERVER_WIDGETS:
 					Shadow: True
 				Label@NOFLAG_LABEL:
 					X: 5
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 25
 					Shadow: True
 		Container@INGAME_OBSERVERSTATS_BG:
@@ -306,33 +306,33 @@ Container@OBSERVER_WIDGETS:
 				Container@GRAPH_BG:
 					Y: 30
 					X: 0
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 24
 					Children:
 						Container@BASIC_STATS_HEADERS:
 							X: 0
 							Y: 0
 							Width: 705
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -341,7 +341,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Cash
 									Align: Right
@@ -350,7 +350,7 @@ Container@OBSERVER_WIDGETS:
 									X: 240
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Power
 									Align: Center
@@ -359,7 +359,7 @@ Container@OBSERVER_WIDGETS:
 									X: 320
 									Y: 0
 									Width: 40
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Kills
 									Align: Right
@@ -368,7 +368,7 @@ Container@OBSERVER_WIDGETS:
 									X: 360
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Deaths
 									Align: Right
@@ -377,7 +377,7 @@ Container@OBSERVER_WIDGETS:
 									X: 420
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Destroyed
 									Align: Right
@@ -386,7 +386,7 @@ Container@OBSERVER_WIDGETS:
 									X: 500
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Lost
 									Align: Right
@@ -395,7 +395,7 @@ Container@OBSERVER_WIDGETS:
 									X: 580
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Score
 									Align: Right
@@ -404,7 +404,7 @@ Container@OBSERVER_WIDGETS:
 									X: 640
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: APM
 									Align: Right
@@ -413,32 +413,32 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 730
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Shadow: True
 								Label@CASH_HEADER:
 									X: 160
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Cash
 									Align: Right
@@ -446,7 +446,7 @@ Container@OBSERVER_WIDGETS:
 								Label@INCOME_HEADER:
 									X: 240
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Income
 									Align: Right
@@ -454,7 +454,7 @@ Container@OBSERVER_WIDGETS:
 								Label@ASSETS_HEADER:
 									X: 320
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Assets
 									Align: Right
@@ -462,7 +462,7 @@ Container@OBSERVER_WIDGETS:
 								Label@EARNED_HEADER:
 									X: 400
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Earned
 									Align: Right
@@ -470,7 +470,7 @@ Container@OBSERVER_WIDGETS:
 								Label@SPENT_HEADER:
 									X: 480
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Spent
 									Align: Right
@@ -478,7 +478,7 @@ Container@OBSERVER_WIDGETS:
 								Label@HARVESTERS_HEADER:
 									X: 560
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Harvesters
 									Align: Right
@@ -486,7 +486,7 @@ Container@OBSERVER_WIDGETS:
 								Label@DERRICKS_HEADER:
 									X: 650
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Oil Derricks
 									Align: Right
@@ -495,26 +495,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 400
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -523,7 +523,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 100
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Production
 									Shadow: True
@@ -531,26 +531,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 400
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -559,7 +559,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 100
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Support Powers
 									Shadow: True
@@ -567,26 +567,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 400
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -595,7 +595,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 100
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Army
 									Shadow: True
@@ -603,26 +603,26 @@ Container@OBSERVER_WIDGETS:
 							X: 0
 							Y: 0
 							Width: 730
-							Height: PARENT_BOTTOM
+							Height: PARENT_HEIGHT
 							Children:
 								ColorBlock@HEADER_COLOR:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@HEADER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@PLAYER_HEADER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Player
 									Align: Left
@@ -631,7 +631,7 @@ Container@OBSERVER_WIDGETS:
 									X: 160
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Destroyed
 									Align: Right
@@ -640,7 +640,7 @@ Container@OBSERVER_WIDGETS:
 									X: 235
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Lost
 									Align: Right
@@ -649,7 +649,7 @@ Container@OBSERVER_WIDGETS:
 									X: 310
 									Y: 0
 									Width: 90
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Units Killed
 									Align: Right
@@ -658,7 +658,7 @@ Container@OBSERVER_WIDGETS:
 									X: 400
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Units Lost
 									Align: Right
@@ -667,7 +667,7 @@ Container@OBSERVER_WIDGETS:
 									X: 480
 									Y: 0
 									Width: 85
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Bldg Killed
 									Align: Right
@@ -676,7 +676,7 @@ Container@OBSERVER_WIDGETS:
 									X: 565
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Bldg Lost
 									Align: Right
@@ -685,7 +685,7 @@ Container@OBSERVER_WIDGETS:
 									X: 640
 									Y: 0
 									Width: 85
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Text: Army Value
 									Align: Right
@@ -693,7 +693,7 @@ Container@OBSERVER_WIDGETS:
 				ScrollPanel@PLAYER_STATS_PANEL:
 					X: 0
 					Y: 54
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 240
 					TopBottomSpacing: 0
 					BorderWidth: 0
@@ -711,20 +711,20 @@ Container@OBSERVER_WIDGETS:
 									X: 0
 									Y: 0
 									Color: 00000090
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@TEAM_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									TopLeftColor: 00000090
 									BottomLeftColor: 00000090
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Label@TEAM:
 									X: 10
 									Y: 0
-									Width: PARENT_RIGHT
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 						ScrollItem@BASIC_PLAYER_TEMPLATE:
@@ -732,86 +732,86 @@ Container@OBSERVER_WIDGETS:
 							Y: 0
 							Width: 705
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@CASH:
 									X: 160
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@POWER:
 									X: 240
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Center
 									Shadow: True
 								Label@KILLS:
 									X: 320
 									Y: 0
 									Width: 40
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@DEATHS:
 									X: 360
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ASSETS_DESTROYED:
 									X: 420
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ASSETS_LOST:
 									X: 500
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@EXPERIENCE:
 									X: 580
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ACTIONS_MIN:
 									X: 640
 									Y: 0
 									Width: 60
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 						ScrollItem@ECONOMY_PLAYER_TEMPLATE:
@@ -819,79 +819,79 @@ Container@OBSERVER_WIDGETS:
 							Y: 0
 							Width: 730
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@CASH:
 									X: 160
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@INCOME:
 									X: 240
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ASSETS:
 									X: 320
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@EARNED:
 									X: 400
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@SPENT:
 									X: 480
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@HARVESTERS:
 									X: 560
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@DERRICKS:
 									X: 650
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 						ScrollItem@PRODUCTION_PLAYER_TEMPLATE:
@@ -899,210 +899,216 @@ Container@OBSERVER_WIDGETS:
 							Y: 0
 							Width: 400
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								ObserverProductionIcons@PRODUCTION_ICONS:
 									X: 160
 									Y: 0
 									Width: 0
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									TooltipContainer: TOOLTIP_CONTAINER
 						ScrollItem@SUPPORT_POWERS_PLAYER_TEMPLATE:
 							X: 0
 							Y: 0
 							Width: 400
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								ObserverSupportPowerIcons@SUPPORT_POWER_ICONS:
 									X: 160
 									Y: 0
 									Width: 0
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									TooltipContainer: TOOLTIP_CONTAINER
 						ScrollItem@ARMY_PLAYER_TEMPLATE:
 							X: 0
 							Y: 0
 							Width: 400
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								ObserverArmyIcons@ARMY_ICONS:
 									X: 160
 									Y: 0
 									Width: 0
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									TooltipContainer: TOOLTIP_CONTAINER
 						ScrollItem@COMBAT_PLAYER_TEMPLATE:
 							X: 0
 							Y: 0
 							Width: 730
 							Height: 24
-							BaseName: scrollitem-nohover
+							Background: scrollitem-nohover
 							Children:
 								ColorBlock@PLAYER_COLOR:
 									X: 0
 									Y: 0
-									Width: PARENT_RIGHT - 200
-									Height: PARENT_BOTTOM
+									Width: PARENT_WIDTH - 200
+									Height: PARENT_HEIGHT
 								GradientColorBlock@PLAYER_GRADIENT:
-									X: PARENT_RIGHT - 200
+									X: PARENT_WIDTH - 200
 									Y: 0
 									Width: 200
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 								Image@FLAG:
 									X: 5
 									Y: 4
 									Width: 35
-									Height: PARENT_BOTTOM - 4
+									Height: PARENT_HEIGHT - 4
 									ImageName: random
 									ImageCollection: flags
 								Label@PLAYER:
 									X: 40
 									Y: 0
 									Width: 120
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Font: Bold
 									Shadow: True
 								Label@ASSETS_DESTROYED:
 									X: 160
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ASSETS_LOST:
 									X: 235
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@UNITS_KILLED:
 									X: 310
 									Y: 0
 									Width: 90
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@UNITS_DEAD:
 									X: 400
 									Y: 0
 									Width: 80
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@BUILDINGS_KILLED:
 									X: 480
 									Y: 0
 									Width: 85
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@BUILDINGS_DEAD:
 									X: 565
 									Y: 0
 									Width: 75
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
 								Label@ARMY_VALUE:
 									X: 640
 									Y: 0
 									Width: 85
-									Height: PARENT_BOTTOM
+									Height: PARENT_HEIGHT
 									Align: Right
 									Shadow: True
+								Label@VISION:
+									Visible: False
+									X: 700
+									Y: 0
+									Width: 30
+									Height: PARENT_HEIGHT
 				Container@INCOME_GRAPH_CONTAINER:
 					X: 0
 					Y: 30
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Visible: False
 					Children:
 						ColorBlock@GRAPH_BACKGROUND:
 							X: 0
 							Y: 0
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							Color: 00000090
 						LineGraph@INCOME_GRAPH:
 							X: 0
 							Y: 0
-							Width: PARENT_RIGHT - 5
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH - 5
+							Height: PARENT_HEIGHT
 							ValueFormat: ${0}
 							YAxisValueFormat: ${0:F0}
 							XAxisSize: 40
@@ -1114,21 +1120,21 @@ Container@OBSERVER_WIDGETS:
 				Container@ARMY_VALUE_GRAPH_CONTAINER:
 					X: 0
 					Y: 30
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Visible: False
 					Children:
 						ColorBlock@GRAPH_BACKGROUND:
 							X: 0
 							Y: 0
-							Width: PARENT_RIGHT
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH
+							Height: PARENT_HEIGHT
 							Color: 00000090
 						LineGraph@ARMY_VALUE_GRAPH:
 							X: 0
 							Y: 0
-							Width: PARENT_RIGHT - 5
-							Height: PARENT_BOTTOM
+							Width: PARENT_WIDTH - 5
+							Height: PARENT_HEIGHT
 							ValueFormat: ${0}
 							YAxisValueFormat: ${0:F0}
 							XAxisSize: 40
@@ -1139,10 +1145,12 @@ Container@OBSERVER_WIDGETS:
 							AxisFont: TinyBold
 
 Container@PLAYER_WIDGETS:
+	Logic: LoadIngameChatLogic
 	Children:
+		Container@CHAT_ROOT:
 		ViewportController:
-			Width: WINDOW_RIGHT
-			Height: WINDOW_BOTTOM
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
 			TooltipContainer: TOOLTIP_CONTAINER
 			ZoomInKey: ZoomIn
 			ZoomOutKey: ZoomOut
@@ -1157,8 +1165,15 @@ Container@PLAYER_WIDGETS:
 			BookmarkSaveKeyPrefix: MapBookmarkSave
 			BookmarkRestoreKeyPrefix: MapBookmarkRestore
 			BookmarkKeyCount: 4
-		LogicKeyListener@CONTROLGROUP_KEYHANDLER:
-			Logic: ControlGroupLogic
+		LogicKeyListener@PLAYER_KEYHANDLER:
+			Logic: RemoveFromControlGroupHotkeyLogic
+				RemoveFromControlGroupKey: RemoveFromControlGroup
+		ControlGroups@CONTROLGROUPS:
+			SelectGroupKeyPrefix: ControlGroupSelect
+			CreateGroupKeyPrefix: ControlGroupCreate
+			AddToGroupKeyPrefix: ControlGroupAddTo
+			CombineWithGroupKeyPrefix: ControlGroupCombineWith
+			JumpToGroupKeyPrefix: ControlGroupJumpTo
 		LogicTicker@SIDEBAR_TICKER:
 		Container@SUPPORT_POWERS:
 			Logic: SupportPowerBinLogic
@@ -1188,7 +1203,7 @@ Container@PLAYER_WIDGETS:
 		Background@COMMAND_BAR:
 			Logic: CommandBarLogic
 			X: 5
-			Y: WINDOW_BOTTOM - HEIGHT - 5
+			Y: WINDOW_HEIGHT - HEIGHT - 5
 			Background: panel-black
 			Width: 276
 			Height: 36
@@ -1203,7 +1218,7 @@ Container@PLAYER_WIDGETS:
 					Key: AttackMove
 					DisableKeySound: true
 					TooltipText: Attack Move
-					TooltipDesc: Selected units will move to the desired location\nand attack any enemies they encounter en route.\n\nHold {(Ctrl)} while targeting to order an Assault Move\nthat attacks any units or structures encountered en route.\n\nLeft-click icon then right-click on target location.
+					TooltipDesc: button-command-bar-attack-move.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -1220,7 +1235,7 @@ Container@PLAYER_WIDGETS:
 					Background: command-button
 					DisableKeySound: true
 					TooltipText: Force Move
-					TooltipDesc: Selected units will move to the desired location\n - Default activity for the target is suppressed\n - Vehicles will attempt to crush enemies at the target location\n - Units entering transports will consider nearby alternatives\n\nLeft-click icon then right-click on target.\nHold {(Alt)} to activate temporarily while commanding units.
+					TooltipDesc: button-command-bar-force-move.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -1237,7 +1252,7 @@ Container@PLAYER_WIDGETS:
 					Background: command-button
 					DisableKeySound: true
 					TooltipText: Force Attack
-					TooltipDesc: Selected units will attack the targeted unit or location\nignoring their default activity for the target.\n\nLeft-click icon then right-click on target.\nHold {(Ctrl)} to activate temporarily while commanding units.
+					TooltipDesc: button-command-bar-force-attack.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -1255,7 +1270,7 @@ Container@PLAYER_WIDGETS:
 					Key: Guard
 					DisableKeySound: true
 					TooltipText: Guard
-					TooltipDesc: Selected units will follow the targeted unit.\n\nLeft-click icon then right-click on target unit.
+					TooltipDesc: button-command-bar-guard.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1273,7 +1288,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Deploy
-					TooltipDesc: Selected units will perform their default deploy activity\n - MCVs will unpack into a Construction Yard\n - Construction Yards will re-pack into a MCV\n - Transports will unload their passengers\n - Helicopters will return to base\n\nActs immediately on selected units.
+					TooltipDesc: button-command-bar-deploy.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1291,7 +1306,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Scatter
-					TooltipDesc: Selected units will stop their current activity\nand move to a nearby location.\n\nActs immediately on selected units.
+					TooltipDesc: button-command-bar-scatter.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1309,7 +1324,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Stop
-					TooltipDesc: Selected units will stop their current activity.\n\nActs immediately on selected units.
+					TooltipDesc: button-command-bar-stop.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1325,7 +1340,7 @@ Container@PLAYER_WIDGETS:
 					Background: command-button
 					DisableKeySound: true
 					TooltipText: Waypoint Mode
-					TooltipDesc: Use Waypoint Mode to give multiple linking commands\nto the selected units. Units will execute the commands\nimmediately upon receiving them.\n\nLeft-click icon then give commands in the game world.\nHold {(Shift)} to activate temporarily while commanding units.
+					TooltipDesc: button-command-bar-queue-orders.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -1337,7 +1352,7 @@ Container@PLAYER_WIDGETS:
 		Background@COMMAND_BAR:
 			Logic: StanceSelectorLogic
 			X: 280
-			Y: WINDOW_BOTTOM - HEIGHT - 5
+			Y: WINDOW_HEIGHT - HEIGHT - 5
 			Background: panel-black
 			Width: 138
 			Height: 28
@@ -1352,7 +1367,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Attack Anything Stance
-					TooltipDesc: Set the selected units to Attack Anything stance:\n - Units will attack enemy units and structures on sight\n - Units will pursue attackers across the battlefield
+					TooltipDesc: button-stance-bar-attackanything.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1370,7 +1385,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Defend Stance
-					TooltipDesc: Set the selected units to Defend stance:\n - Units will attack enemy units on sight\n - Units will not move or pursue enemies
+					TooltipDesc: button-stance-bar-defend.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1388,7 +1403,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Return Fire Stance
-					TooltipDesc: Set the selected units to Return Fire stance:\n - Units will retaliate against enemies that attack them\n - Units will not move or pursue enemies
+					TooltipDesc: button-stance-bar-returnfire.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1406,7 +1421,7 @@ Container@PLAYER_WIDGETS:
 					DisableKeyRepeat: true
 					DisableKeySound: true
 					TooltipText: Hold Fire Stance
-					TooltipDesc: Set the selected units to Hold Fire stance:\n - Units will not fire upon enemies\n - Units will not move or pursue enemies
+					TooltipDesc: button-stance-bar-holdfire.tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -1416,27 +1431,27 @@ Container@PLAYER_WIDGETS:
 							ImageName: hold-fire
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
-			X: WINDOW_RIGHT - WIDTH - 240
+			X: WINDOW_WIDTH - WIDTH - 240
 			Y: 5
 			Width: 200
 			Height: 25
 			Children:
 				Image@ICON:
-					X: PARENT_RIGHT - WIDTH
+					X: PARENT_WIDTH - WIDTH
 					Y: 1
 					Width: 24
 					Height: 24
 					ImageCollection: sidebar-bits
 					ImageName: indicator-muted
 				Label@LABEL:
-					Width: PARENT_RIGHT - 30
+					Width: PARENT_WIDTH - 30
 					Height: 25
 					Align: Right
 					Text: Audio Muted
 					Contrast: true
 		Background@SIDEBAR_BACKGROUND:
 			Logic: MenuButtonsChromeLogic
-			X: WINDOW_RIGHT - 297
+			X: WINDOW_WIDTH - 297
 			Y: 1
 			Width: 296
 			Height: 709
@@ -1446,7 +1461,7 @@ Container@PLAYER_WIDGETS:
 					Logic: GameTimerLogic
 					X: 0
 					Y: 234
-					Width: PARENT_RIGHT
+					Width: PARENT_WIDTH
 					Height: 22
 					Align: Center
 					Font: TinyBold
@@ -1646,7 +1661,7 @@ Container@PLAYER_WIDGETS:
 							Logic: IngameCashCounterLogic
 							X: 126
 							Y: 7
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 17
 							TextColor: D4F461
 							Font: CashSmall
@@ -1662,16 +1677,16 @@ Container@PLAYER_WIDGETS:
 							Logic: IngameRadarDisplayLogic
 							X: 1
 							Y: 1
-							Width: PARENT_RIGHT - 2
-							Height: PARENT_BOTTOM - 2
+							Width: PARENT_WIDTH - 2
+							Height: PARENT_HEIGHT - 2
 							WorldInteractionController: INTERACTION_CONTROLLER
 							Children:
 								LogicTicker@RADAR_TICKER:
-						VqaPlayer@PLAYER:
+						VideoPlayer@PLAYER:
 							X: 1
 							Y: 1
-							Width: PARENT_RIGHT - 2
-							Height: PARENT_BOTTOM - 2
+							Width: PARENT_WIDTH - 2
+							Height: PARENT_HEIGHT - 2
 							Skippable: false
 				Background@POWERBAR_PANEL:
 					Logic: IngamePowerBarLogic
@@ -1684,8 +1699,8 @@ Container@PLAYER_WIDGETS:
 						ResourceBar@POWERBAR:
 							X: 1
 							Y: 1
-							Width: PARENT_RIGHT - 2
-							Height: PARENT_BOTTOM - 2
+							Width: PARENT_WIDTH - 2
+							Height: PARENT_HEIGHT - 2
 							TooltipContainer: TOOLTIP_CONTAINER
 							TooltipTemplate: SIMPLE_TOOLTIP
 							IndicatorImage: indicator-left
@@ -1700,20 +1715,20 @@ Container@PLAYER_WIDGETS:
 						ResourceBar@SILOBAR:
 							X: 1
 							Y: 1
-							Width: PARENT_RIGHT - 2
-							Height: PARENT_BOTTOM - 2
+							Width: PARENT_WIDTH - 2
+							Height: PARENT_HEIGHT - 2
 							TooltipContainer: TOOLTIP_CONTAINER
 							TooltipTemplate: SIMPLE_TOOLTIP
 							IndicatorImage: indicator-right
 		Container@PRODUCTION_BACKGROUND:
-			X: WINDOW_RIGHT - 258
+			X: WINDOW_WIDTH - 258
 			Y: 297
 			Children:
 				Background@ICON_TEMPLATE:
 					Y: 32
 					Background: transparent
 		ProductionPalette@PRODUCTION_PALETTE:
-			X: WINDOW_RIGHT - 213
+			X: WINDOW_WIDTH - 213
 			Y: 364
 			TooltipContainer: TOOLTIP_CONTAINER
 			ReadyText: Ready
@@ -1727,18 +1742,18 @@ Container@PLAYER_WIDGETS:
 			BackgroundContainer: transparent
 			PreviousProductionTabKey: PreviousProductionTab
 			NextProductionTabKey: NextProductionTab
-			X: WINDOW_RIGHT - 246
+			X: WINDOW_WIDTH - 246
 			Y: 280
 			Width: 194
 			Height: 24
 
 Background@FMVPLAYER:
-	Width: WINDOW_RIGHT
-	Height: WINDOW_BOTTOM
+	Width: WINDOW_WIDTH
+	Height: WINDOW_HEIGHT
 	Background: panel-allblack
 	Children:
-		VqaPlayer@PLAYER:
+		VideoPlayer@PLAYER:
 			X: 0
 			Y: 0
-			Width: WINDOW_RIGHT
-			Height: WINDOW_BOTTOM
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT

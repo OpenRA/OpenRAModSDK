@@ -1,11 +1,14 @@
 v19_des:
 	idle:
+		Filename: v19_des.shp
 		Length: *
-	fire-start: flmspt
+	fire-start:
+		Filename: flmspt.shp
 		Length: *
 		Offset: 7,-15
 		ZOffset: 1
-	fire-loop: flmspt
+	fire-loop:
+		Filename: flmspt.shp
 		Start: 50
 		Length: *
 		Offset: 7,-15
@@ -13,51 +16,56 @@ v19_des:
 
 hosp_des:
 	idle:
+		Filename: hosp_des.shp
 		Start: 0
 		Offset: 0,-2
-	bib: mbHOSP
-		UseTilesetExtension: true
-		TilesetOverrides:
-			WINTER: TEMPERAT
-			JUNGLE: TEMPERAT
-			SNOW: TEMPERAT
+	bib:
+		Filename: mbHOSP.tem
+		TilesetFilenames:
+			DESERT: mbHOSP.des
 		Length: *
 		Offset: 0,1
 
 bio_des:
 	idle:
+		Filename: bio_des.shp
 		Start: 0
 
 miss_des:
 	idle:
+		Filename: miss_des.shp
 		Start: 0
 		Offset: 0,-1
-	bib: mbMISS
-		UseTilesetExtension: true
-		TilesetOverrides:
-			WINTER: TEMPERAT
-			JUNGLE: TEMPERAT
-			SNOW: TEMPERAT
+	bib:
+		Filename: mbMISS.tem
+		TilesetFilenames:
+			DESERT: mbMISS.des
 		Length: *
 		Offset: 0,1
 
 barr_des:
 	idle:
+		Filename: barr_des.shp
 		Start: 0
 		Offset: 0,-6
-	bib: bib3
-		UseTilesetExtension: true
-		TilesetOverrides:
-			WINTER: TEMPERAT
-			JUNGLE: TEMPERAT
-			SNOW: TEMPERAT
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			DESERT: bib3.des
 		Length: *
 
 fixn_des:
 	idle:
+		Filename: fixn_des.shp
 		Start: 0
-	idle-roof: fixn2_des
+	idle-roof:
+		Filename: fixn2_des.shp
 		Start: 0
-	bib: bib2
-		UseTilesetExtension: true
+	bib:
+		TilesetFilenames:
+			DESERT: bib2.des
+			WINTER: bib2.win
+			SNOW: bib2.sno
+			TEMPERAT: bib2.tem
+			JUNGLE: bib2.jun
 		Length: *

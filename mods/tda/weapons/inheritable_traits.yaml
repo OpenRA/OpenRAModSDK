@@ -206,17 +206,17 @@
 	Inherits@1: ^ImpactSoundsShell
 	Projectile: Bullet
 		ContrailLength: 6
-		ContrailWidth: 32
+		ContrailStartWidth: 32
 		LaunchAngle: 1
-		ContrailColor: FFCE82
+		ContrailStartColor: FFCE82
 
 ^FireTrailS:
 	Inherits@1: ^ImpactSoundsBullet
 	Projectile: Bullet
 		ContrailLength: 6
-		ContrailWidth: 16
+		ContrailStartWidth: 16
 		LaunchAngle: 1
-		ContrailColor: FFCE82
+		ContrailStartColor: FFCE82
 		ContrailZOffset: 1000
 		ContrailDelay: 0
 

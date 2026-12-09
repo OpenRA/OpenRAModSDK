@@ -1,27 +1,27 @@
 Container@MULTIPLAYER_PANEL:
 	Logic: MultiplayerLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - 560) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - 560) / 2
 	Width: 800
 	Height: 575
 	Children:
 		Label@TITLE:
 			Text: Multiplayer
-			Width: PARENT_RIGHT
+			Width: PARENT_WIDTH
 			Y: 0 - 22
 			Font: BigBold
 			Contrast: true
 			Align: Center
 		Background@bg:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM - 35
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT - 35
 			Background: panel-black
 			Children:
 				Container@LABEL_CONTAINER:
 					X: 15
 					Y: 6
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
+					Width: PARENT_WIDTH
+					Height: PARENT_HEIGHT
 					Children:
 						Label@NAME:
 							X: 5
@@ -56,27 +56,27 @@ Container@MULTIPLAYER_PANEL:
 					Height: 19
 					Children:
 						Background@bg:
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 20
 							Background: panel-black
 							Children:
 								Label@OUTDATED_VERSION_LABEL:
 									X: 5
-									Width: PARENT_RIGHT-10
+									Width: PARENT_WIDTH - 10
 									Height: 20
 									Align: Center
 									Text: You are running an outdated version of OpenRA. Download the latest version from www.openra.net
 									Font: TinyBold
 								Label@UNKNOWN_VERSION_LABEL:
 									X: 5
-									Width: PARENT_RIGHT-10
+									Width: PARENT_WIDTH - 10
 									Height: 20
 									Align: Center
 									Text: You are running an unrecognized version of OpenRA. Download the latest version from www.openra.net
 									Font: TinyBold
 								Label@PLAYTEST_AVAILABLE_LABEL:
 									X: 5
-									Width: PARENT_RIGHT-10
+									Width: PARENT_WIDTH - 10
 									Height: 20
 									Align: Center
 									Text: A preview of the next OpenRA release is available for testing. Download the playtest from www.openra.net
@@ -85,22 +85,22 @@ Container@MULTIPLAYER_PANEL:
 					X: 15
 					Y: 30
 					Width: 582
-					Height: PARENT_BOTTOM - 75
+					Height: PARENT_HEIGHT - 75
 					TopBottomSpacing: 2
 					Children:
 						ScrollItem@HEADER_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 20
 							X: 2
 							Visible: false
 							Children:
 								Label@LABEL:
 									Font: TinyBold
-									Width: PARENT_RIGHT
+									Width: PARENT_WIDTH
 									Height: 20
 									Align: Center
 						ScrollItem@SERVER_TEMPLATE:
-							Width: PARENT_RIGHT - 27
+							Width: PARENT_WIDTH - 27
 							Height: 25
 							X: 2
 							EnableChildMouseOver: True
@@ -145,78 +145,80 @@ Container@MULTIPLAYER_PANEL:
 									Height: 25
 				Label@PROGRESS_LABEL:
 					X: 15
-					Y: 31 + (PARENT_BOTTOM - 75 - HEIGHT) / 2
+					Y: 31 + (PARENT_HEIGHT - 75 - HEIGHT) / 2
 					Width: 582
 					Height: 25
 					Font: Bold
 					Align: Center
 					Visible: false
 				Container@SELECTED_SERVER:
-					X: PARENT_RIGHT - WIDTH - 15
+					X: PARENT_WIDTH - WIDTH - 15
 					Y: 30
 					Width: 174
 					Height: 280
 					Children:
 						Background@MAP_BG:
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 174
 							Background: panel-gray
 							Children:
 								MapPreview@SELECTED_MAP_PREVIEW:
 									X: 1
 									Y: 1
-									Width: PARENT_RIGHT - 2
-									Height: PARENT_BOTTOM - 2
+									Width: PARENT_WIDTH - 2
+									Height: PARENT_HEIGHT - 2
 									TooltipContainer: TOOLTIP_CONTAINER
-						Label@SELECTED_MAP:
+						LabelWithTooltip@SELECTED_MAP:
 							Y: 173
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Font: Bold
 							Align: Center
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@SELECTED_IP:
 							Y: 188
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Font: Tiny
 							Align: Center
 						Label@SELECTED_STATUS:
 							Y: 204
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Font: TinyBold
 							Align: Center
 						Label@SELECTED_MOD_VERSION:
 							Y: 217
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Font: Tiny
 							Align: Center
 						Label@SELECTED_PLAYERS:
 							Y: 230
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Font: TinyBold
 							Align: Center
 						Container@CLIENT_LIST_CONTAINER:
 							Y: 240
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 230
 						Button@JOIN_BUTTON:
 							Key: return
 							Y: 255
-							Width: PARENT_RIGHT
+							Width: PARENT_WIDTH
 							Height: 25
 							Text: Join
 				DropDownButton@FILTERS_DROPDOWNBUTTON:
 					X: 15
-					Y: PARENT_BOTTOM - 40
+					Y: PARENT_HEIGHT - 40
 					Width: 152
 					Height: 25
 					Text: Filter Games
 				Button@RELOAD_BUTTON:
 					X: 172
-					Y: PARENT_BOTTOM - 40
+					Y: PARENT_HEIGHT - 40
 					Width: 26
 					Height: 25
 					Children:
@@ -232,27 +234,27 @@ Container@MULTIPLAYER_PANEL:
 								LogicTicker@ANIMATION:
 				Label@PLAYER_COUNT:
 					X: 198
-					Y: PARENT_BOTTOM - 40
+					Y: PARENT_HEIGHT - 40
 					Width: 189
 					Height: 25
 					Align: Center
 					Font: Bold
 				Button@DIRECTCONNECT_BUTTON:
 					X: 387
-					Y: PARENT_BOTTOM - 40
+					Y: PARENT_HEIGHT - 40
 					Width: 100
 					Height: 25
 					Text: Direct IP
 				Button@CREATE_BUTTON:
 					X: 492
-					Y: PARENT_BOTTOM - 40
+					Y: PARENT_HEIGHT - 40
 					Width: 105
 					Height: 25
 					Text: Create
 		Button@BACK_BUTTON:
 			Key: escape
 			X: 0
-			Y: PARENT_BOTTOM - 36
+			Y: PARENT_HEIGHT - 36
 			Width: 140
 			Height: 35
 			Text: Back

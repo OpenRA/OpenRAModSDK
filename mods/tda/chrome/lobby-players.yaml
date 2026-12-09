@@ -1,43 +1,50 @@
 Container@LOBBY_PLAYER_BIN:
-	Width: PARENT_RIGHT
-	Height: PARENT_BOTTOM
+	Width: PARENT_WIDTH
+	Height: PARENT_HEIGHT
 	Children:
 		Container@LABEL_CONTAINER:
 			X: 5
 			Y: 0 - 24
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			Children:
 				Label@NAME:
-					Width: 200
+					Width: 160
 					Height: 25
 					Text: Player
 					Align: Center
 					Font: Bold
 				Label@COLOR:
-					X: 210
-					Width: 76
+					X: 165
+					Width: 60
 					Height: 25
 					Text: Color
 					Align: Center
 					Font: Bold
 				Label@FACTION:
-					X: 291
+					X: 230
 					Width: 120
 					Height: 25
 					Text: Faction
 					Align: Center
 					Font: Bold
 				Label@TEAM:
-					X: 416
-					Width: 50
+					X: 355
+					Width: 45
 					Height: 25
 					Text: Team
 					Align: Center
 					Font: Bold
+				Label@HANDICAP:
+					X: 405
+					Width: 65
+					Height: 25
+					Text: Handicap
+					Align: Center
+					Font: Bold
 				Label@SPAWN:
-					X: 471
-					Width: 50
+					X: 475
+					Width: 45
 					Height: 25
 					Text: Spawn
 					Align: Left
@@ -50,8 +57,8 @@ Container@LOBBY_PLAYER_BIN:
 					Align: Left
 					Font: Bold
 		ScrollPanel@LOBBY_PLAYERS:
-			Width: PARENT_RIGHT
-			Height: PARENT_BOTTOM
+			Width: PARENT_WIDTH
+			Height: PARENT_HEIGHT
 			TopBottomSpacing: 5
 			ItemSpacing: 5
 			Children:
@@ -71,8 +78,8 @@ Container@LOBBY_PLAYER_BIN:
 								ColorBlock@LATENCY_COLOR:
 									X: 2
 									Y: 2
-									Width: PARENT_RIGHT - 4
-									Height: PARENT_BOTTOM - 4
+									Width: PARENT_WIDTH - 4
+									Height: PARENT_HEIGHT - 4
 						ClientTooltipRegion@LATENCY_REGION:
 							Width: 11
 							Height: 25
@@ -101,14 +108,14 @@ Container@LOBBY_PLAYER_BIN:
 									Template: ANONYMOUS_PLAYER_TOOLTIP
 						DropDownButton@SLOT_OPTIONS:
 							X: 15
-							Width: 190
+							Width: 145
 							Height: 25
 							Text: Name
 							Font: Regular
 							Visible: false
 						DropDownButton@COLOR:
-							X: 210
-							Width: 76
+							X: 165
+							Width: 60
 							Height: 25
 							Font: Regular
 							IgnoreChildMouseOver: true
@@ -116,10 +123,10 @@ Container@LOBBY_PLAYER_BIN:
 								ColorBlock@COLORBLOCK:
 									X: 5
 									Y: 6
-									Width: PARENT_RIGHT - 35
-									Height: PARENT_BOTTOM - 12
+									Width: PARENT_WIDTH - 35
+									Height: PARENT_HEIGHT - 12
 						DropDownButton@FACTION:
-							X: 291
+							X: 230
 							Width: 120
 							Height: 25
 							Font: Regular
@@ -138,20 +145,20 @@ Container@LOBBY_PLAYER_BIN:
 									Height: 25
 									Text: Faction
 						DropDownButton@TEAM_DROPDOWN:
-							X: 416
-							Width: 50
+							X: 355
+							Width: 45
 							Height: 25
 							Font: Regular
 						DropDownButton@HANDICAP_DROPDOWN:
-							X: 491
-							Width: 75
+							X: 405
+							Width: 65
 							Height: 25
 							Font: Regular
 							TooltipContainer: TOOLTIP_CONTAINER
 							TooltipText: A handicap decreases the combat effectiveness of the player's forces
 						DropDownButton@SPAWN_DROPDOWN:
-							X: 471
-							Width: 50
+							X: 475
+							Width: 45
 							Height: 25
 							Font: Regular
 						Image@STATUS_IMAGE:
@@ -184,8 +191,8 @@ Container@LOBBY_PLAYER_BIN:
 								ColorBlock@LATENCY_COLOR:
 									X: 2
 									Y: 2
-									Width: PARENT_RIGHT - 4
-									Height: PARENT_BOTTOM - 4
+									Width: PARENT_WIDTH - 4
+									Height: PARENT_HEIGHT - 4
 						ClientTooltipRegion@LATENCY_REGION:
 							Width: 11
 							Height: 25
@@ -205,11 +212,11 @@ Container@LOBBY_PLAYER_BIN:
 							Template: ANONYMOUS_PLAYER_TOOLTIP
 						Label@NAME:
 							X: 39
-							Width: 161
+							Width: 121
 							Height: 25
 						DropDownButton@PLAYER_ACTION:
 							X: 15
-							Width: 190
+							Width: 145
 							Height: 25
 							Font: Regular
 							Visible: false
@@ -229,12 +236,12 @@ Container@LOBBY_PLAYER_BIN:
 									TooltipContainer: TOOLTIP_CONTAINER
 									Template: ANONYMOUS_PLAYER_TOOLTIP
 						ColorBlock@COLORBLOCK:
-							X: 215
+							X: 170
 							Y: 6
-							Width: 41
+							Width: 50
 							Height: 13
 						Container@FACTION:
-							X: 291
+							X: 230
 							Width: 120
 							Height: 25
 							Children:
@@ -249,36 +256,36 @@ Container@LOBBY_PLAYER_BIN:
 									Height: 25
 									Text: Faction
 						Label@TEAM:
-							X: 416
-							Width: 25
+							X: 355
+							Width: 45
 							Height: 25
 							Align: Center
 						Label@SPAWN:
-							X: 471
-							Width: 25
+							X: 475
+							Width: 45
 							Height: 25
 							Align: Center
 						DropDownButton@TEAM_DROPDOWN:
-							X: 416
-							Width: 50
+							X: 355
+							Width: 45
 							Height: 25
 							Font: Regular
 							Visible: false
 						Label@HANDICAP:
-							X: 491
-							Width: 50
+							X: 405
+							Width: 65
 							Height: 25
 							Align: Center
 						DropDownButton@HANDICAP_DROPDOWN:
-							X: 491
-							Width: 75
+							X: 405
+							Width: 65
 							Height: 25
 							Font: Regular
 							TooltipContainer: TOOLTIP_CONTAINER
 							TooltipText: A handicap decreases the combat effectiveness of the player's forces
 						DropDownButton@SPAWN_DROPDOWN:
-							X: 471
-							Width: 50
+							X: 475
+							Width: 45
 							Height: 25
 							Font: Regular
 							Visible: false
@@ -330,8 +337,8 @@ Container@LOBBY_PLAYER_BIN:
 								ColorBlock@LATENCY_COLOR:
 									X: 2
 									Y: 2
-									Width: PARENT_RIGHT - 4
-									Height: PARENT_BOTTOM - 4
+									Width: PARENT_WIDTH - 4
+									Height: PARENT_HEIGHT - 4
 						ClientTooltipRegion@LATENCY_REGION:
 							Width: 11
 							Height: 25
@@ -394,8 +401,8 @@ Container@LOBBY_PLAYER_BIN:
 								ColorBlock@LATENCY_COLOR:
 									X: 2
 									Y: 2
-									Width: PARENT_RIGHT - 4
-									Height: PARENT_BOTTOM - 4
+									Width: PARENT_WIDTH - 4
+									Height: PARENT_HEIGHT - 4
 						ClientTooltipRegion@LATENCY_REGION:
 							Width: 11
 							Height: 25
